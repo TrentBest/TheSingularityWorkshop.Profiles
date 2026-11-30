@@ -41,7 +41,11 @@ The documentation separates consumer tasks, domain contracts, architecture, priv
 - [Publishing and package metadata](PUBLISHING.md) — procedural package guidance; does not authorize publication.
 - [Branch reconciliation](BRANCH_RECONCILIATION.md) — historical branch snapshot; refresh before relying on commit/run details.
 
-## 04 — See it in a minute
+## 04 — Enter the experience
+
+[**Begin the live Profiles experience ↗**](https://trentbest.github.io/TheSingularityWorkshop.Profiles/) — a cinematic introduction followed by an interactive observer chamber. Change who is looking and watch the representation change. This is a browser-side teaching simulation of the documented domain behavior, not a substitute for authentication or host-side authorization.
+
+### See it in code
 
 The [README's minimal example](../README.md#-04-see-it-in-a-minute) creates a Profile, adds a typed claim, applies a public disclosure rule, and requests an observer-specific representation. The consumer guide contains fuller setup and task examples.
 
