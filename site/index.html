@@ -333,6 +333,7 @@
           osc.start(); ambience = gain;
         }
         if (audioContext.state === 'suspended') audioContext.resume();
+        if (ambience) ambience.gain.setTargetAtTime(.018, audioContext.currentTime, .35);
       }
       function speakScene() {
         if (!enabled || !('speechSynthesis' in window)) return;
