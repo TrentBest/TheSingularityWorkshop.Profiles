@@ -1,6 +1,8 @@
 name: Profiles Pages
 
 on:
+  push:
+    branches: [development]
   pull_request:
     branches: [development]
   workflow_dispatch:
@@ -82,7 +84,7 @@ jobs:
               "runAttempt": int(os.environ["RUN_ATTEMPT"]),
               "runUrl": f'{os.environ["SERVER_URL"]}/{os.environ["REPOSITORY"]}/actions/runs/{os.environ["RUN_ID"]}',
           }
-          Path("_site/build.json").write_text(json.dumps(record, indent=2) + "\\n", encoding="utf-8")
+          Path("_site/build.json").write_text(json.dumps(record, indent=2) + chr(10), encoding="utf-8")
           Path("_site/.nojekyll").touch()
           print("PASS: Profiles Pages entry point and exact-build provenance validated.")
           PY
