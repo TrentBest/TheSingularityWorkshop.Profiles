@@ -14,6 +14,8 @@
 
 *The same entity can be represented differently to different observers—without confusing identity with what each observer is allowed to see.*
 
+> **[Enter the live Profiles experience ↗](https://trentbest.github.io/TheSingularityWorkshop.Profiles/)** — begin in the dark, then step into the interactive observer chamber. The browser demo is an illustrative simulation of the documented disclosure behavior; it does not authenticate users or secure a host application.
+
 ## 🟦 01 The problem—and our response
 
 Applications often mix an entity's identity, private information, public persona, audience rules, and presentation into one application-specific user record. That makes it difficult to reuse concepts across applications—and easy to disclose more information than a particular interaction needs.
