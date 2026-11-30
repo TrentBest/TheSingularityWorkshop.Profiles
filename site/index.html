@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090e18">
+  <meta name="description" content="Profiles: identity, persona, and observer-specific disclosure in The Singularity Workshop.">
+  <title>Profiles — The Identity Observatory</title>
+  <style>
+    :root{color-scheme:dark;--bg:#090e18;--panel:#111b2a;--line:#34445b;--ink:#edf4fb;--muted:#a9b8ca;--cyan:#7ddce5;--violet:#b8a1ff;--gold:#f0cb83;--max:1080px}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 50% -10%,#273956 0,transparent 42rem),var(--bg);color:var(--ink);font:16px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif}
+    a{color:var(--cyan);text-underline-offset:4px}a:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
+    .wrap{width:min(calc(100% - 2rem),var(--max));margin:auto}.mast{padding:1.2rem 0;border-bottom:1px solid var(--line);letter-spacing:.16em;text-transform:uppercase;font-size:.76rem;color:var(--muted)}
+    main{padding:5rem 0 4rem}.eyebrow{color:var(--cyan);font-size:.75rem;font-weight:800;letter-spacing:.2em;text-transform:uppercase}
+    h1{font-size:clamp(2.8rem,8vw,6.5rem);line-height:.96;letter-spacing:-.06em;margin:1rem 0 1.4rem;max-width:900px}
+    h1 span{color:var(--violet)}.lead{font-size:clamp(1.08rem,2.3vw,1.35rem);color:#c6d3e2;max-width:760px}
+    .threshold{margin:4rem 0 2rem;padding:1.2rem;border:1px solid var(--line);border-radius:1.2rem;background:linear-gradient(145deg,#172438dd,#0d1522ee);box-shadow:0 24px 80px #0006}
+    .threshold-head{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;color:var(--muted);font-size:.78rem;letter-spacing:.12em;text-transform:uppercase}
+    .doors{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;margin-top:1.2rem}
+    .door{min-height:230px;padding:1.3rem;border:1px solid #52647d;border-radius:.8rem;background:linear-gradient(180deg,#25364e,#111b2a 78%);display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden}
+    .door:before{content:"";position:absolute;inset:12px;border:1px solid #8194ad55;border-radius:.45rem;pointer-events:none}
+    .door>*{position:relative}.number{font-size:.72rem;color:var(--gold);letter-spacing:.18em}.door h2{font-size:1.35rem;margin:1.5rem 0 .5rem}.door p{color:var(--muted);font-size:.93rem;margin:0}
+    .door a{margin-top:1.2rem;font-weight:700;text-decoration:none}.door a:hover{text-decoration:underline}
+    .note{border-left:3px solid var(--gold);padding:.8rem 1rem;background:#171e2b;color:#c4cfdd;margin-top:1.5rem}
+    .proof{display:flex;gap:1rem;flex-wrap:wrap;margin-top:2rem;font-size:.9rem}.proof a{padding:.6rem .8rem;border:1px solid var(--line);border-radius:.5rem;text-decoration:none}
+    footer{border-top:1px solid var(--line);padding:1.5rem 0 2.5rem;color:var(--muted);font-size:.85rem}
+    @media(max-width:720px){main{padding-top:3rem}.doors{grid-template-columns:1fr}.door{min-height:180px}}
+    @media(prefers-reduced-motion:no-preference){.door{animation:arrive .8s both}.door:nth-child(2){animation-delay:.12s}.door:nth-child(3){animation-delay:.24s}@keyframes arrive{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}}
+  </style>
+</head>
+<body>
+  <header class="mast"><div class="wrap">The Singularity Workshop <span aria-hidden="true">/</span> Profiles</div></header>
+  <main class="wrap">
+    <div class="eyebrow">A domain observatory · development experience</div>
+    <h1>Who are you<br>when <span>someone</span> is looking?</h1>
+    <p class="lead">Identity is not the same as a persona. A persona is not the same as what an observer may learn. Step through the three thresholds of the Profiles domain and examine the boundaries between them.</p>
+    <section class="threshold" aria-labelledby="threshold-title">
+      <div class="threshold-head"><span id="threshold-title">The first threshold</span><span>Three doors · one domain</span></div>
+      <div class="doors">
+        <article class="door"><div><div class="number">01 / ENTITY</div><h2>Identity</h2><p>Which entity does this profile represent? Examine stable identity separately from credentials and proof.</p></div><a href="https://github.com/TrentBest/TheSingularityWorkshop.Profiles/blob/development/docs/DOMAIN_DEFINITION.md">Inspect the domain →</a></article>
+        <article class="door"><div><div class="number">02 / OBSERVER</div><h2>Projection</h2><p>The same profile can yield different representations. Disclosure rules determine which claims cross the boundary.</p></div><a href="https://github.com/TrentBest/TheSingularityWorkshop.Profiles/blob/development/docs/PRIVACY.md">Inspect the privacy model →</a></article>
+        <article class="door"><div><div class="number">03 / TRUST</div><h2>Trust boundary</h2><p>Disclosure is not authentication, verification, authorization, or licensing. The host remains responsible for enforcement.</p></div><a href="https://github.com/TrentBest/TheSingularityWorkshop.Profiles/blob/development/docs/ARCHITECTURE.md">Inspect ownership →</a></article>
+      </div>
+    </section>
+    <p class="note"><strong>Experience status:</strong> this is the initial Pages threshold and engineering entry point, not the completed StoryBuilder-authored dungeon. The room sequence and narrative canon are awaiting coordination with StoryBuilder. No real or private profile data is used here.</p>
+    <div class="proof" aria-label="Engineering evidence">
+      <a href="https://github.com/TrentBest/TheSingularityWorkshop.Profiles">Source repository</a>
+      <a href="https://github.com/TrentBest/TheSingularityWorkshop.Profiles/actions">Build evidence</a>
+      <a href="./build.json">This artifact's provenance</a>
+      <a href="https://github.com/TrentBest/StoryBuilder/issues/20">Story coordination</a>
+    </div>
+  </main>
+  <footer><div class="wrap">Profiles · The Singularity Workshop · Identity without conflating disclosure with trust.</div></footer>
+</body>
+</html>
