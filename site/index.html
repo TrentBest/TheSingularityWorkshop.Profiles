@@ -69,11 +69,12 @@
       <div class="arrival-kicker"><span>THE SINGULARITY WORKSHOP</span><span>AN ENCOUNTER IN IDENTITY</span></div>
       <div class="arrival-mark" aria-hidden="true"><div class="arrival-line"></div><div class="arrival-core"></div></div>
       <div class="arrival-copy" aria-live="polite" aria-atomic="true">
-        <div class="arrival-scene current" data-scene="0"><div class="arrival-whisper">A voice in the dark</div><div class="arrival-title">Pssst…<br><span class="accent">who are you?</span></div><p class="arrival-sub">The question hangs in the dark. You know the answer is not that simple.</p><div class="arrival-audio" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+        <div class="arrival-scene current" data-scene="0"><div class="arrival-whisper">A voice in the dark</div><div class="arrival-title">Pssst…<br><span class="accent">who are you?</span></div><p class="arrival-sub">The question hangs in the dark. You know the answer is not that simple.</p><div class="arrival-audio" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
         <div class="arrival-scene" data-scene="1"><div class="arrival-whisper">Look closer</div><div class="arrival-title">You are more<br>than a <span class="accent">name.</span></div><p class="arrival-sub">More than a username. More than an account. More than the first thing a stranger can find.</p></div>
         <div class="arrival-scene" data-scene="2"><div class="arrival-whisper">Every relationship is different</div><div class="arrival-title">Not everyone<br>needs to know <span class="accent">everything.</span></div><p class="arrival-sub">A friend. A visitor. A community. An application. Each meets a different part of your world.</p></div>
         <div class="arrival-scene" data-scene="3"><div class="arrival-whisper">Your information. Your boundaries.</div><div class="arrival-title">Being known<br>is not being <span class="accent">exposed.</span></div><p class="arrival-sub">Your identity can remain yours while each observer receives only the representation intended for them.</p></div>
         <div class="arrival-scene" data-scene="4"><div class="arrival-whisper">This is why Profiles exists</div><div class="arrival-title">Your identity.<br><span class="accent">Your terms.</span></div><p class="arrival-sub">Profiles gives software a way to describe you without pretending every relationship deserves the whole picture.</p></div>
+        <div class="arrival-scene" data-scene="5"><div class="arrival-whisper">And the choice stays with you</div><div class="arrival-title">Your data.<br><span class="accent">Your control.</span></div><p class="arrival-sub">Profiles is built around a simple idea: your information belongs to you, and sharing it should be intentional.</p></div>
       </div>
       <div class="arrival-progress" id="arrival-progress" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
       <div class="arrival-actions"><button class="arrival-button primary" id="arrival-next" type="button">Stay with the signal</button><button class="arrival-button text" id="arrival-enter" type="button">Step inside now ↗</button></div>
@@ -290,7 +291,7 @@
         window.setTimeout(() => { overlay.remove(); document.querySelector('#experience')?.scrollIntoView({behavior: reduced ? 'auto' : 'smooth'}); }, reduced ? 0 : 1050);
       }
       function advance() { if (current < scenes.length - 1) { current++; render(); schedule(); } else finish(); }
-      function schedule() { if (timer) clearTimeout(timer); if (!reduced && current < scenes.length - 1) timer = setTimeout(advance, 3300); }
+      function schedule() { if (timer) clearTimeout(timer); if (!reduced && current < scenes.length - 1) timer = setTimeout(advance, 4100); }
       next.addEventListener('click', advance);
       enter.addEventListener('click', finish);
       skip.addEventListener('click', finish);
