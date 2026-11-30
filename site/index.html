@@ -3,53 +3,220 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#090e18">
-  <meta name="description" content="Profiles: identity, persona, and observer-specific disclosure in The Singularity Workshop.">
-  <title>Profiles — The Identity Observatory</title>
+  <meta name="theme-color" content="#080d17">
+  <meta name="description" content="Meet Profiles: one identity, many possible representations, and control over what each observer may learn. An interactive introduction to The Singularity Workshop Profiles domain.">
+  <title>Profiles — Your Identity, Your Terms</title>
   <style>
-    :root{color-scheme:dark;--bg:#090e18;--panel:#111b2a;--line:#34445b;--ink:#edf4fb;--muted:#a9b8ca;--cyan:#7ddce5;--violet:#b8a1ff;--gold:#f0cb83;--max:1080px}
-    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 50% -10%,#273956 0,transparent 42rem),var(--bg);color:var(--ink);font:16px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif}
-    a{color:var(--cyan);text-underline-offset:4px}a:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
-    .wrap{width:min(calc(100% - 2rem),var(--max));margin:auto}.mast{padding:1.2rem 0;border-bottom:1px solid var(--line);letter-spacing:.16em;text-transform:uppercase;font-size:.76rem;color:var(--muted)}
-    main{padding:5rem 0 4rem}.eyebrow{color:var(--cyan);font-size:.75rem;font-weight:800;letter-spacing:.2em;text-transform:uppercase}
-    h1{font-size:clamp(2.8rem,8vw,6.5rem);line-height:.96;letter-spacing:-.06em;margin:1rem 0 1.4rem;max-width:900px}
-    h1 span{color:var(--violet)}.lead{font-size:clamp(1.08rem,2.3vw,1.35rem);color:#c6d3e2;max-width:760px}
-    .threshold{margin:4rem 0 2rem;padding:1.2rem;border:1px solid var(--line);border-radius:1.2rem;background:linear-gradient(145deg,#172438dd,#0d1522ee);box-shadow:0 24px 80px #0006}
-    .threshold-head{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;color:var(--muted);font-size:.78rem;letter-spacing:.12em;text-transform:uppercase}
-    .doors{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;margin-top:1.2rem}
-    .door{min-height:230px;padding:1.3rem;border:1px solid #52647d;border-radius:.8rem;background:linear-gradient(180deg,#25364e,#111b2a 78%);display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden}
-    .door:before{content:"";position:absolute;inset:12px;border:1px solid #8194ad55;border-radius:.45rem;pointer-events:none}
-    .door>*{position:relative}.number{font-size:.72rem;color:var(--gold);letter-spacing:.18em}.door h2{font-size:1.35rem;margin:1.5rem 0 .5rem}.door p{color:var(--muted);font-size:.93rem;margin:0}
-    .door a{margin-top:1.2rem;font-weight:700;text-decoration:none}.door a:hover{text-decoration:underline}
-    .note{border-left:3px solid var(--gold);padding:.8rem 1rem;background:#171e2b;color:#c4cfdd;margin-top:1.5rem}
-    .proof{display:flex;gap:1rem;flex-wrap:wrap;margin-top:2rem;font-size:.9rem}.proof a{padding:.6rem .8rem;border:1px solid var(--line);border-radius:.5rem;text-decoration:none}
-    footer{border-top:1px solid var(--line);padding:1.5rem 0 2.5rem;color:var(--muted);font-size:.85rem}
-    @media(max-width:720px){main{padding-top:3rem}.doors{grid-template-columns:1fr}.door{min-height:180px}}
-    @media(prefers-reduced-motion:no-preference){.door{animation:arrive .8s both}.door:nth-child(2){animation-delay:.12s}.door:nth-child(3){animation-delay:.24s}@keyframes arrive{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}}
+    :root{color-scheme:dark;--bg:#080d17;--surface:#101a2a;--surface2:#152238;--line:#2b405b;--ink:#f1f6fc;--muted:#a9bad0;--cyan:#75e2e8;--violet:#b8a2ff;--gold:#f1cc83;--rose:#ff9fae;--green:#9de0ba;--max:1160px}
+    *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:5rem}body{margin:0;background:radial-gradient(ellipse at 50% -12%,#263c5d 0,transparent 44rem),var(--bg);color:var(--ink);font:16px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif}
+    a{color:var(--cyan);text-underline-offset:4px}a:hover{color:#c1fbff}a:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
+    button{font:inherit}.wrap{width:min(calc(100% - 2rem),var(--max));margin-inline:auto}
+    .topbar{position:sticky;top:0;z-index:10;background:#080d17eF;backdrop-filter:blur(16px);border-bottom:1px solid #2b405b}.nav{min-height:64px;display:flex;align-items:center;justify-content:space-between;gap:1rem}.brand{font-size:.76rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}.brand b{color:var(--cyan)}.navlinks{display:flex;gap:1.1rem;flex-wrap:wrap}.navlinks a{font-size:.84rem;text-decoration:none;color:var(--muted)}.navlinks a:hover{color:var(--ink)}
+    .hero{padding:clamp(4.5rem,10vw,8.5rem) 0 4rem;position:relative;overflow:hidden}.hero:after{content:"";position:absolute;width:32rem;height:32rem;border:1px solid #75e2e81a;border-radius:50%;right:-12rem;top:2rem;box-shadow:0 0 0 3rem #75e2e809,0 0 0 7rem #75e2e805;pointer-events:none}
+    .eyebrow{color:var(--cyan);font-size:.74rem;font-weight:850;letter-spacing:.2em;text-transform:uppercase}.hero h1{font-size:clamp(3.2rem,9vw,7.8rem);line-height:.91;letter-spacing:-.075em;max-width:950px;margin:1.3rem 0}.hero h1 span{color:var(--violet)}.hero .lead{font-size:clamp(1.12rem,2.5vw,1.42rem);color:#c5d4e6;max-width:770px}.hero-actions{display:flex;gap:.8rem;flex-wrap:wrap;margin-top:2rem}
+    .button{display:inline-flex;align-items:center;justify-content:center;gap:.55rem;border:1px solid #52708d;border-radius:999px;padding:.78rem 1.1rem;text-decoration:none;font-weight:750;background:#14243a;color:var(--ink);cursor:pointer}.button.primary{background:var(--cyan);border-color:var(--cyan);color:#07121b}.button:hover{transform:translateY(-1px);filter:brightness(1.08)}.button:active{transform:translateY(0)}
+    .signal{display:flex;align-items:center;gap:.7rem;margin-top:2.2rem;color:var(--muted);font-size:.82rem}.signal i{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 14px var(--green)}
+    section{padding:5rem 0;border-top:1px solid #26364b}.section-head{max-width:760px;margin-bottom:2.2rem}.kicker{color:var(--gold);font-size:.72rem;font-weight:850;letter-spacing:.18em;text-transform:uppercase}.section-head h2{font-size:clamp(2.1rem,5vw,4rem);line-height:1.04;letter-spacing:-.055em;margin:.65rem 0 1rem}.section-head p{color:var(--muted);font-size:1.08rem;margin:0}
+    .lab{border:1px solid #425a76;border-radius:1.4rem;background:linear-gradient(145deg,#14243a,#0d1523 70%);box-shadow:0 28px 100px #0007;overflow:hidden}.lab-head{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;padding:1.15rem 1.4rem;border-bottom:1px solid var(--line);background:#ffffff05}.lab-title{font-weight:850;letter-spacing:.04em}.lab-title small{display:block;color:var(--muted);font-size:.72rem;font-weight:500;letter-spacing:.12em;text-transform:uppercase}.live-tag{font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--green);border:1px solid #9de0ba66;border-radius:999px;padding:.35rem .65rem}
+    .lab-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(300px,.9fr)}.profile-side{padding:clamp(1.2rem,3vw,2rem);border-right:1px solid var(--line)}.observer-side{padding:clamp(1.2rem,3vw,2rem);background:#080e19a8}
+    .step-label{font-size:.7rem;letter-spacing:.17em;text-transform:uppercase;color:var(--muted);font-weight:800}.profile-card{margin-top:1rem;padding:1.2rem;border:1px solid #435a75;border-radius:1rem;background:linear-gradient(135deg,#1c2c43,#101a29);position:relative;overflow:hidden}.profile-card:after{content:"IDENTITY";position:absolute;right:-.3rem;bottom:-1.2rem;font-size:4.4rem;font-weight:950;letter-spacing:-.08em;color:#ffffff06;pointer-events:none}.identity-row{display:flex;align-items:center;gap:1rem}.avatar{width:62px;height:62px;display:grid;place-items:center;border-radius:1.1rem;background:linear-gradient(145deg,#8be7e8,#9c8ce9);color:#101626;font-size:1.45rem;font-weight:950;box-shadow:0 8px 30px #0005}.identity-name{font-size:1.35rem;font-weight:850;line-height:1.2}.identity-sub{color:var(--muted);font-size:.82rem}.owner-note{margin-top:1.1rem;padding:.75rem .9rem;border-left:2px solid var(--gold);background:#ffffff08;color:#c5d2e1;font-size:.88rem;position:relative;z-index:1}
+    .claim-list{display:grid;gap:.55rem;margin-top:1rem}.claim{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.5rem;align-items:center;padding:.72rem .85rem;border:1px solid #30445d;border-radius:.7rem;background:#0b1422}.claim-name{font-weight:750;font-size:.9rem}.claim-value{color:#c4d2e2;font-size:.83rem}.scope{font-size:.65rem;letter-spacing:.08em;text-transform:uppercase;border-radius:999px;padding:.2rem .5rem;border:1px solid #65778c;color:var(--muted);white-space:nowrap}.scope.public{color:var(--green);border-color:#9de0ba66}.scope.group{color:var(--violet);border-color:#b8a2ff66}.scope.explicit{color:var(--gold);border-color:#f1cc8366}.scope.private{color:var(--rose);border-color:#ff9fae66}
+    .observer-prompt{color:var(--muted);font-size:.9rem;margin:.35rem 0 1rem}.observer-choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem}.observer-choice{border:1px solid #425773;background:#142137;color:var(--ink);border-radius:.75rem;padding:.8rem;text-align:left;cursor:pointer;transition:border-color .2s,background .2s}.observer-choice strong{display:block;font-size:.9rem}.observer-choice span{display:block;color:var(--muted);font-size:.75rem;margin-top:.15rem}.observer-choice[aria-pressed=true]{border-color:var(--cyan);background:#183447;box-shadow:inset 0 0 0 1px #75e2e855}.observer-choice:hover{border-color:var(--cyan)}
+    .result{margin-top:1.2rem;border:1px solid #3c526e;border-radius:1rem;background:#101c2d;overflow:hidden}.result-head{padding:.9rem 1rem;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:.7rem}.result-head strong{font-size:.9rem}.result-state{font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--green)}.result-body{padding:1rem}.result-person{display:flex;align-items:center;gap:.8rem;padding-bottom:.9rem;border-bottom:1px solid #2b405b}.result-avatar{width:42px;height:42px;display:grid;place-items:center;border-radius:.8rem;background:#283b55;font-weight:900;color:var(--cyan)}.result-name{font-weight:850}.result-caption{font-size:.75rem;color:var(--muted)}.result-claims{display:grid;gap:.5rem;margin-top:.9rem}.result-claim{display:flex;justify-content:space-between;gap:1rem;font-size:.83rem}.result-claim span:first-child{color:var(--muted)}.empty{padding:1rem;border:1px dashed #596b80;border-radius:.7rem;color:#c1cddd;font-size:.88rem;margin-top:.8rem}.decision{margin-top:1rem;color:var(--muted);font-size:.82rem;min-height:3.5rem}.decision b{color:var(--cyan)}.lab-foot{padding:1rem 1.4rem;border-top:1px solid var(--line);color:var(--muted);font-size:.78rem;background:#ffffff04}.lab-foot strong{color:var(--gold)}
+    .why-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}.why-card{padding:1.3rem;border:1px solid var(--line);border-radius:1rem;background:linear-gradient(155deg,#142239,#0d1522)}.icon{font-size:1.5rem}.why-card h3{font-size:1.12rem;margin:.7rem 0 .4rem}.why-card p{color:var(--muted);font-size:.91rem;margin:0}.quote{font-size:clamp(1.4rem,3vw,2.1rem);line-height:1.35;letter-spacing:-.025em;border-left:3px solid var(--violet);padding:.4rem 0 .4rem 1.3rem;margin:2rem 0 0;max-width:900px}
+    .distinctions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}.distinction{padding:1.25rem;border:1px solid var(--line);border-radius:1rem;background:#101a29}.distinction h3{margin:0 0 .4rem;font-size:1.05rem}.distinction p{margin:0;color:var(--muted);font-size:.9rem}.not-equal{color:var(--gold);font-weight:900;margin:0 .25rem}
+    .journey{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.7rem;counter-reset:journey}.journey article{counter-increment:journey;padding:1rem;border:1px solid var(--line);border-radius:.9rem;background:#101a29}.journey article:before{content:"0" counter(journey);font-size:.72rem;letter-spacing:.15em;color:var(--cyan);font-weight:900}.journey h3{font-size:1rem;margin:.6rem 0 .3rem}.journey p{color:var(--muted);font-size:.84rem;margin:0}
+    .boundary{border:1px solid #7c6383;border-radius:1.2rem;background:linear-gradient(120deg,#261d32,#111a2a);padding:clamp(1.2rem,3vw,2rem)}.boundary h3{margin:0 0 .6rem;font-size:1.35rem}.boundary p{color:#d1c8df;margin:.4rem 0}.boundary strong{color:#fff}.boundary-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem 1.5rem;margin:1rem 0 0;padding-left:1.2rem;color:#c5bfd2;font-size:.9rem}
+    .next-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}.next-card{display:flex;flex-direction:column;align-items:flex-start;padding:1.2rem;border:1px solid var(--line);border-radius:1rem;background:#101a29}.next-card small{color:var(--gold);font-size:.68rem;font-weight:850;letter-spacing:.15em;text-transform:uppercase}.next-card h3{margin:.5rem 0;font-size:1.08rem}.next-card p{color:var(--muted);font-size:.86rem;margin:0 0 1rem}.next-card a{margin-top:auto;font-size:.87rem;font-weight:750}
+    footer{border-top:1px solid var(--line);padding:2rem 0 3rem;color:var(--muted);font-size:.84rem}.footer-row{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}.footer-row strong{color:var(--ink)}
+    @media(max-width:850px){.lab-grid{grid-template-columns:1fr}.profile-side{border-right:0;border-bottom:1px solid var(--line)}.why-grid{grid-template-columns:1fr}.journey{grid-template-columns:repeat(2,minmax(0,1fr))}.next-grid{grid-template-columns:1fr}}
+    @media(max-width:560px){.nav{align-items:flex-start;padding:.8rem 0;flex-direction:column}.navlinks{gap:.8rem}.hero{padding-top:4rem}.observer-choices{grid-template-columns:1fr 1fr}.distinctions,.boundary-list{grid-template-columns:1fr}.claim{grid-template-columns:1fr auto}.journey{grid-template-columns:1fr 1fr}}
+    @media(prefers-reduced-motion:no-preference){.hero h1{animation:rise .8s both}.lab{animation:rise .8s .12s both}@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}}
   </style>
 </head>
 <body>
-  <header class="mast"><div class="wrap">The Singularity Workshop <span aria-hidden="true">/</span> Profiles</div></header>
-  <main class="wrap">
-    <div class="eyebrow">A domain observatory · development experience</div>
-    <h1>Who are you<br>when <span>someone</span> is looking?</h1>
-    <p class="lead">Identity is not the same as a persona. A persona is not the same as what an observer may learn. Step through the three thresholds of the Profiles domain and examine the boundaries between them.</p>
-    <section class="threshold" aria-labelledby="threshold-title">
-      <div class="threshold-head"><span id="threshold-title">The first threshold</span><span>Three doors · one domain</span></div>
-      <div class="doors">
-        <article class="door"><div><div class="number">01 / ENTITY</div><h2>Identity</h2><p>Which entity does this profile represent? Examine stable identity separately from credentials and proof.</p></div><a href="https://github.com/TrentBest/TheSingularityWorkshop.Profiles/blob/development/docs/DOMAIN_DEFINITION.md">Inspect the domain →</a></article>
-        <article class="door"><div><div class="number">02 / OBSERVER</div><h2>Projection</h2><p>The same profile can yield different representations. Disclosure rules determine which claims cross the boundary.</p></div><a href="https://github.com/TrentBest/TheSingularityWorkshop.Profiles/blob/development/docs/PRIVACY.md">Inspect the privacy model →</a></article>
-        <article class="door"><div><div class="number">03 / TRUST</div><h2>Trust boundary</h2><p>Disclosure is not authentication, verification, authorization, or licensing. The host remains responsible for enforcement.</p></div><a href="https://github.com/TrentBest/TheSingularityWorkshop.Profiles/blob/development/docs/ARCHITECTURE.md">Inspect ownership →</a></article>
+  <header class="topbar"><div class="wrap nav"><div class="brand">The Singularity Workshop <b>/ Profiles</b></div><nav class="navlinks" aria-label="Main navigation"><a href="#experience">Experience</a><a href="#why">Why it matters</a><a href="#boundaries">Trust boundary</a><a href="#explore">Explore</a></nav></div></header>
+  <main>
+    <div class="wrap hero">
+      <div class="eyebrow">The identity layer · The Singularity Workshop</div>
+      <h1>Your identity.<br><span>Your terms.</span></h1>
+      <p class="lead">You are not one data record. You are a person with different relationships, contexts, and boundaries. Profiles gives applications a way to represent that complexity—without handing every observer the whole picture.</p>
+      <div class="hero-actions"><a class="button primary" href="#experience">Meet your observers <span aria-hidden="true">↓</span></a><a class="button" href="#why">Why should I care?</a></div>
+      <div class="signal"><i aria-hidden="true"></i> An interactive, fictional demonstration. Nothing you enter is collected or sent.</div>
+    </div>
+
+    <section id="experience">
+      <div class="wrap">
+        <div class="section-head"><div class="kicker">01 · Step inside</div><h2>One you. Different windows.</h2><p>Imagine your profile belongs to Mara. The information is hers. Now change the person looking. Watch how the representation changes—not because Mara became someone else, but because each observer has a different relationship to her information.</p></div>
+        <div class="lab" aria-label="Interactive observer disclosure demonstration">
+          <div class="lab-head"><div class="lab-title">The observer chamber<small>Illustrative Profiles domain model</small></div><span class="live-tag">● Live simulation</span></div>
+          <div class="lab-grid">
+            <div class="profile-side">
+              <div class="step-label">The source · Information owned by Mara</div>
+              <div class="profile-card">
+                <div class="identity-row"><div class="avatar" aria-hidden="true">M</div><div><div class="identity-name">Mara's profile</div><div class="identity-sub">One entity · One canonical profile</div></div></div>
+                <div class="owner-note">Mara decides how her information is classified. A claim does not become public merely because it exists.</div>
+              </div>
+              <div class="claim-list" aria-label="Mara's claims and their disclosure rules">
+                <div class="claim"><div><div class="claim-name">Preferred language</div><div class="claim-value">English · Spanish</div></div><span class="scope public">Public</span></div>
+                <div class="claim"><div><div class="claim-name">Display name</div><div class="claim-value">Mara Chen</div></div><span class="scope group">Trusted circle</span></div>
+                <div class="claim"><div><div class="claim-name">Interests</div><div class="claim-value">Trail running · Making</div></div><span class="scope group">Trusted circle</span></div>
+                <div class="claim"><div><div class="claim-name">Contact window</div><div class="claim-value">Weekends</div></div><span class="scope explicit">Chosen contact</span></div>
+                <div class="claim"><div><div class="claim-name">Personal note</div><div class="claim-value">A private thought</div></div><span class="scope private">Private</span></div>
+              </div>
+            </div>
+            <div class="observer-side">
+              <div class="step-label">The observer · Who is looking?</div>
+              <p class="observer-prompt">Choose a relationship. The right-hand panel is the representation that observer receives in this demonstration.</p>
+              <div class="observer-choices" role="group" aria-label="Choose an observer">
+                <button class="observer-choice" type="button" data-observer="visitor" aria-pressed="true"><strong>👋 A visitor</strong><span>No special relationship</span></button>
+                <button class="observer-choice" type="button" data-observer="circle" aria-pressed="false"><strong>✦ Trusted circle</strong><span>Group membership</span></button>
+                <button class="observer-choice" type="button" data-observer="contact" aria-pressed="false"><strong>🔑 Chosen contact</strong><span>Explicit permission</span></button>
+                <button class="observer-choice" type="button" data-observer="excluded" aria-pressed="false"><strong>⛔ Excluded observer</strong><span>Owner exclusion applies</span></button>
+              </div>
+              <div class="result" aria-live="polite" aria-atomic="true">
+                <div class="result-head"><strong id="result-title">What the visitor receives</strong><span class="result-state" id="result-state">Filtered view</span></div>
+                <div class="result-body">
+                  <div class="result-person"><div class="result-avatar" id="result-avatar" aria-hidden="true">M</div><div><div class="result-name" id="result-name">Anonymous profile</div><div class="result-caption" id="result-caption">A public-facing representation</div></div></div>
+                  <div class="result-claims" id="result-claims"><div class="result-claim"><span>Preferred language</span><strong>English · Spanish</strong></div></div>
+                  <div class="empty" id="result-empty" hidden>No claims are included in this representation. The observer exclusion takes precedence—even over otherwise public information.</div>
+                </div>
+              </div>
+              <p class="decision" id="decision" aria-live="polite">The visitor receives the public language claim. The display name stays hidden because its separate rule is limited to Mara's trusted circle.</p>
+            </div>
+          </div>
+          <div class="lab-foot"><strong>What you're seeing:</strong> a browser-side teaching simulation that mirrors the documented disclosure concepts. It does not execute the .NET package, authenticate observers, or secure a real application.</div>
+        </div>
       </div>
     </section>
-    <p class="note"><strong>Experience status:</strong> this is the initial Pages threshold and engineering entry point, not the completed StoryBuilder-authored dungeon. The room sequence and narrative canon are awaiting coordination with StoryBuilder. No real or private profile data is used here.</p>
-    <div class="proof" aria-label="Engineering evidence">
-      <a href="https://github.com/TrentBest/TheSingularityWorkshop.Profiles">Source repository</a>
-      <a href="https://github.com/TrentBest/TheSingularityWorkshop.Profiles/actions">Build evidence</a>
-      <a href="./build.json">This artifact's provenance</a>
-      <a href="https://github.com/TrentBest/StoryBuilder/issues/20">Story coordination</a>
-    </div>
+
+    <section id="why">
+      <div class="wrap">
+        <div class="section-head"><div class="kicker">02 · Why this matters to you</div><h2>Privacy is not disappearing.<br>It's having a say.</h2><p>Most software asks for a lot because it's easier to move a whole record around than to think carefully about what is actually needed. Profiles gives developers a domain model for making that decision explicit.</p></div>
+        <div class="why-grid">
+          <article class="why-card"><div class="icon" aria-hidden="true">🎭</div><h3>Be known without being exposed</h3><p>Use a public persona, creator identity, or community presence without making every private detail part of that presentation. Identity and persona do not have to be the same thing.</p></article>
+          <article class="why-card"><div class="icon" aria-hidden="true">🧩</div><h3>Share the useful piece—not the whole file</h3><p>A service that needs a language preference should not automatically receive unrelated interests, relationships, or personal notes. Each claim can have its own audience rule.</p></article>
+          <article class="why-card"><div class="icon" aria-hidden="true">🧭</div><h3>Keep context where it belongs</h3><p>A friend, a visitor, a community, and an application agent may need different representations. The host decides which observer context is trustworthy and what it may do.</p></article>
+        </div>
+        <p class="quote">The point isn't to make you invisible. It's to stop treating access to one part of your life as permission to see all of it.</p>
+      </div>
+    </section>
+
+    <section id="model">
+      <div class="wrap">
+        <div class="section-head"><div class="kicker">03 · The idea beneath the experience</div><h2>Four things software keeps confusing.</h2><p>Profiles separates concepts that often get bundled into one account object. That separation makes systems easier to reason about—and gives applications a clearer place to enforce their own responsibilities.</p></div>
+        <div class="distinctions">
+          <article class="distinction"><h3>Identity <span class="not-equal">≠</span> Persona</h3><p>Identity is which entity a Profile represents. A persona is a way that entity may choose to present itself. One canonical identity can be connected to multiple presentation profiles.</p></article>
+          <article class="distinction"><h3>Claim <span class="not-equal">≠</span> Verified fact</h3><p>A claim is information associated with a profile. Its presence does not prove it is true. Verification requires a trusted process and an explicit standard outside the mere act of storing a value.</p></article>
+          <article class="distinction"><h3>Disclosure <span class="not-equal">≠</span> Authentication</h3><p>A disclosure rule describes which observer context may receive a representation. It does not authenticate that observer or protect every API, database, plugin, or process boundary.</p></article>
+          <article class="distinction"><h3>Disclosure <span class="not-equal">≠</span> Licensing</h3><p>Letting someone see information does not mean they may sell it or use it economically. Profiles models opt-in data-use policy separately; it does not execute a transaction.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="journey">
+      <div class="wrap">
+        <div class="section-head"><div class="kicker">04 · What happens under the hood</div><h2>A deliberate path from identity to representation.</h2><p>The domain's job is focused: describe the profile, evaluate the disclosure rules for an observer, and return a projection. The application around it supplies trusted context and protects the original data.</p></div>
+        <div class="journey">
+          <article><h3>Describe the entity</h3><p>Create a Profile for a person, organization, group, agent, or other domain entity.</p></article>
+          <article><h3>Attach micro-data</h3><p>Add typed claims, each with an independent key and its own disclosure rule.</p></article>
+          <article><h3>Establish the observer</h3><p>The host authenticates the caller and supplies any trusted group context.</p></article>
+          <article><h3>Project what is allowed</h3><p><code>RepresentTo</code> returns a ProfileRepresentation for that observer.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="boundaries">
+      <div class="wrap">
+        <div class="boundary">
+          <div class="kicker">05 · An honest trust boundary</div>
+          <h3>Profiles is a privacy-aware domain model—not a magic security shield.</h3>
+          <p>That distinction matters. A filtered representation can help a system pass only the information a consumer needs. But code that already holds the original Profile can still read its claims. The host must protect that object and enforce authorization at every access path.</p>
+          <ul class="boundary-list">
+            <li>Authentication belongs to the host's identity integration.</li>
+            <li>Trusted group membership must come from the host.</li>
+            <li>Authorization must be enforced at API and storage boundaries.</li>
+            <li>Verification requires an appropriately trusted authority.</li>
+            <li>Persistence, transport, and rendering are outside the core.</li>
+            <li>Licensing policy is not a sale, contract, or payment.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="explore">
+      <div class="wrap">
+        <div class="section-head"><div class="kicker">06 · Take the next step</div><h2>From “I get it” to “I can use it.”</h2><p>Profiles is a .NET package designed to be useful on its own. You do not need to adopt the whole Workshop, a particular database, or a particular identity provider.</p></div>
+        <div class="next-grid">
+          <article class="next-card"><small>For builders</small><h3>Put Profiles in a project</h3><p>Install the package and follow the consumer guide to create a profile, add claims, set disclosure, and request a representation.</p><a href="https://github.com/TrentBest/TheSingularityWorkshop.Profiles/blob/development/docs/CONSUMING.md">Read the consuming guide →</a></article>
+          <article class="next-card"><small>For the curious</small><h3>Understand the model</h3><p>Explore the domain vocabulary, the privacy model, and the reasoning behind separating identity, disclosure, verification, and licensing.</p><a href="https://github.com/TrentBest/TheSingularityWorkshop.Profiles/blob/development/docs/THEORY.md">Explore the theory →</a></article>
+          <article class="next-card"><small>For contributors</small><h3>Inspect the implementation</h3><p>Follow the architecture and source, inspect the tests, and see exactly which behavior is implemented versus intentionally left to the host.</p><a href="https://github.com/TrentBest/TheSingularityWorkshop.Profiles">Open the source repository →</a></article>
+        </div>
+        <div class="hero-actions"><a class="button primary" href="https://www.nuget.org/packages/TheSingularityWorkshop.Profiles">Find the package</a><a class="button" href="https://github.com/TrentBest/TheSingularityWorkshop.Profiles/actions">Inspect build evidence</a></div>
+      </div>
+    </section>
   </main>
-  <footer><div class="wrap">Profiles · The Singularity Workshop · Identity without conflating disclosure with trust.</div></footer>
+  <footer><div class="wrap footer-row"><div><strong>Profiles</strong> · The Singularity Workshop<br>Identity without confusing disclosure with trust.</div><div><a href="https://github.com/TrentBest/TheSingularityWorkshop.Profiles">Source</a> · <a href="./build.json">This site's build provenance</a> · <a href="https://github.com/TrentBest">The Workshop</a></div></div></footer>
+  <script>
+    (() => {
+      const scenarios = {
+        visitor: {
+          title: "What the visitor receives", state: "Filtered view", name: "Anonymous profile", avatar: "M",
+          caption: "Public-facing representation", claims: [["Preferred language","English · Spanish"]],
+          decision: "The visitor receives the public language claim. The display name stays hidden because its separate rule is limited to Mara's trusted circle."
+        },
+        circle: {
+          title: "What the trusted circle receives", state: "Group access", name: "Mara Chen", avatar: "MC",
+          caption: "Trusted-circle representation", claims: [["Preferred language","English · Spanish"],["Interests","Trail running · Making"]],
+          decision: "The trusted-circle membership matches the group disclosure rules. The display name and interests are included. The private note remains private."
+        },
+        contact: {
+          title: "What the chosen contact receives", state: "Explicit access", name: "Anonymous profile", avatar: "↗",
+          caption: "Observer-specific representation", claims: [["Preferred language","English · Spanish"],["Contact window","Weekends"]],
+          decision: "This observer is explicitly allowed to receive the contact-window claim. Explicit permission for one claim does not reveal the display name or other group-only information."
+        },
+        excluded: {
+          title: "What the excluded observer receives", state: "Excluded", name: "Anonymous profile", avatar: "·",
+          caption: "Anonymous projection", claims: [],
+          decision: "Exclusion takes precedence. The implementation returns an anonymous representation with no display name and no claims—even claims that otherwise have a Public rule."
+        }
+      };
+      const buttons = [...document.querySelectorAll("[data-observer]")];
+      const title = document.getElementById("result-title");
+      const state = document.getElementById("result-state");
+      const name = document.getElementById("result-name");
+      const avatar = document.getElementById("result-avatar");
+      const caption = document.getElementById("result-caption");
+      const claims = document.getElementById("result-claims");
+      const empty = document.getElementById("result-empty");
+      const decision = document.getElementById("decision");
+      function show(key) {
+        const item = scenarios[key];
+        if (!item) return;
+        buttons.forEach(button => button.setAttribute("aria-pressed", String(button.dataset.observer === key)));
+        title.textContent = item.title;
+        state.textContent = item.state;
+        name.textContent = item.name;
+        avatar.textContent = item.avatar;
+        caption.textContent = item.caption;
+        claims.replaceChildren();
+        item.claims.forEach(([label,value]) => {
+          const row = document.createElement("div");
+          row.className = "result-claim";
+          const left = document.createElement("span");
+          const right = document.createElement("strong");
+          left.textContent = label;
+          right.textContent = value;
+          row.append(left,right);
+          claims.append(row);
+        });
+        empty.hidden = item.claims.length !== 0;
+        claims.hidden = item.claims.length === 0;
+        decision.textContent = item.decision;
+      }
+      buttons.forEach(button => button.addEventListener("click", () => show(button.dataset.observer)));
+      show("visitor");
+    })();
+  </script>
 </body>
 </html>
