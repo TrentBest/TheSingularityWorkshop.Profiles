@@ -3,15 +3,13 @@
 
 # Profiles development pause point
 
-
-
 ## Current verified snapshot
 
 - Repository: `TrentBest/TheSingularityWorkshop.Profiles`
 - Working branch: `development`
 - Intended branches: `master` and `development` only
 - Package: `TheSingularityWorkshop.Profiles`
-- Project target: `.NET 8`
+- Target framework: `.NET 10` (from `Directory.Build.props`)
 - Package version in project metadata: `0.1.0-alpha.1`
 - NuGet publication: **not authorized by this document**; owner authorization is required for every release.
 
@@ -28,8 +26,9 @@ The consuming host owns persistence, authentication, transport, rendering, verif
 - `tests/TheSingularityWorkshop.Profiles.Tests/ProfileTests.cs`
 - `tests/TheSingularityWorkshop.Profiles.Tests/ProfileDataLicensePolicyTests.cs`
 - `tests/TheSingularityWorkshop.Profiles.Tests/ConsumerGuideExamplesTests.cs`
+- [Test traceability matrix](UML/TEST_TRACEABILITY.md)
 
-The existence of these files is not evidence that the current revision builds or passes. Run the workflow or local commands and record the actual result before claiming verification.
+The source inventory records direct coverage for disclosure, exclusions, assumptions (including missing-claim `Unknown`), licensing, and the access-record data shape. The existence of these tests is not evidence that the current revision builds or passes. Run the workflow or local commands and record the actual result before claiming verification.
 
 ## Current documentation assets
 
@@ -43,12 +42,13 @@ The per-type documentation family, per-type UML/use-case pages, sequence/control
 
 ## Next recommended work
 
-1. Make CI publication impossible without an explicit owner-controlled release authorization, not merely a manually supplied boolean input.
-2. Add a source-derived per-type inventory and focused type/UML/use-case pages.
-3. Expand theory into modular, source-mapped chapters with evidence and counterexamples.
-4. Validate README badges, internal links, package metadata, examples, and image links.
-5. Run build/tests and record fresh evidence.
-6. Align the remaining Markdown files to the canonical moniker/footer convention as they are substantively edited.
+1. Replace the Pages browser-only observer simulator with a clearly labelled, package-backed contract fixture; see [issue #11](https://github.com/TrentBest/TheSingularityWorkshop.Profiles/issues/11).
+2. Keep the visitor's owner profile empty by default; use clearly fictional fixtures only for package-contract demonstrations.
+3. Make the Pages artifact distinguish package-backed tests, illustrative browser interactions, CI evidence, and host-side enforcement.
+4. Add a source-derived per-type inventory and focused type/UML/use-case pages.
+5. Expand theory into modular, source-mapped chapters with evidence and counterexamples.
+6. Validate README badges, internal links, package metadata, examples, and image links.
+7. Run build/tests and record fresh evidence.
 
 ## Safety and release guardrails
 
