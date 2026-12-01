@@ -235,3 +235,34 @@ These types describe a mapping only. They do not authenticate a caller, validate
 [TheSingularityWorkshop.HeadlessAi](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi) is a separate headless-agent runtime. A host application may compose HeadlessAi with Profiles to associate an agent with a domain identity, describe its public persona, or pass a filtered profile representation into an experience. This is an optional composition pattern, not a dependency from HeadlessAi to Profiles.
 
 The host remains responsible for deciding what context an agent receives and what the agent may do. A profile's claims, identity mapping, or representation are not tool permissions and do not authorize actions. Authentication, capability checks, authorization, and enforcement must remain explicit host or security-layer responsibilities.
+
+
+## Permissioned derivatives
+
+Profiles should support a clean distinction between source information and a purpose-bound derivative.
+
+~~~text
+Owner-controlled source data
+          |
+          | explicit, scoped permission
+          v
+Trusted host / source connector
+          |
+          | purpose-limited computation
+          v
+Derived result + provenance + uncertainty
+          |
+          | owner review / acceptance
+          v
+Approved representation for a named recipient
+~~~
+
+Examples of future compositions include matching a user-authorized subset of attributes to a similar digital avatar, or using explicitly connected store receipts to suggest digital equivalents for an avatar wardrobe. These are illustrative future integrations, not functionality implemented by the current Profiles package.
+
+The architecture must not turn permission to compute a derivative into blanket access to source data. Treat source access, computation purpose, result retention, result disclosure, source disclosure, and downstream reuse as distinct decisions. A recipient that receives an approved wardrobe suggestion should not thereby receive the receipt or purchase history that informed it.
+
+Derived results should carry enough provenance to explain their source and transformation, and should distinguish verified facts, owner assertions, and inferred associations. Matches and imported items are proposals until the owner accepts or corrects them. A similarity result must never silently become canonical identity; an imported item must never silently become an owned digital asset or purchase.
+
+The host and connectors enforce authentication, source scopes, consent, persistence, revocation, audit, and external deletion capabilities. Profiles can define neutral domain vocabulary and observer-specific representations, but must not claim to enforce external account permissions or erase copies outside the host's control.
+
+This direction follows the product principle **Private by default. Useful by permission. Revocable by design.** It preserves the existing boundary: standardize the handshake; preserve the inhabitants.
