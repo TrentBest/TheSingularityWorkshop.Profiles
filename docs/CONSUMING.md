@@ -1,6 +1,6 @@
 # Consuming Profiles
 
-This guide helps application developers add Profiles to an existing .NET 8 application and choose the right boundary for each responsibility. The primary claim/disclosure, group/avatar, assumption/licensing, and private identity-link examples are compile-checked against the package by `ConsumerGuideExamplesTests`. The guide is not a single copy-and-run application; application-specific infrastructure examples remain illustrative.
+This guide helps application developers add Profiles to an existing .NET 10 application and choose the right boundary for each responsibility. The primary claim/disclosure, group/avatar, assumption/licensing, and private identity-link examples are compile-checked against the package by `ConsumerGuideExamplesTests`. The guide is not a single copy-and-run application; application-specific infrastructure examples remain illustrative.
 
 ## What this package gives you
 
@@ -24,7 +24,7 @@ Your application decides what persistence, authentication, networking, UI, or bu
 
 ## Install
 
-Add the package to a .NET 8 project:
+Add the package to a .NET 10 project:
 
 ~~~bash
 dotnet add package TheSingularityWorkshop.Profiles
@@ -268,7 +268,7 @@ A host may use [TheSingularityWorkshop.HeadlessAi](https://github.com/TrentBest/
 - [Theory](THEORY.md) — the mental model behind entity abstraction, micro-data, and observer-specific disclosure.
 - [Architecture](ARCHITECTURE.md) — ownership, dependency direction, and integration seams.
 - [Privacy model](PRIVACY.md) — the privacy principles represented by the domain, not a legal-compliance guarantee.
-- [API map](API.md) — a conceptual map of public types; XML documentation remains authoritative for member details.
+- [API map](API.md) — a conceptual map of public types; XML API documentation remains authoritative for member details.
 - [Publishing checklist](PUBLISHING.md) — package metadata and the explicit release boundary.
 
 ---
