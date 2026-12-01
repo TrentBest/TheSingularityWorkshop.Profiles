@@ -151,3 +151,34 @@ The Profiles privacy model describes how profile information should be represent
 The host application or a dedicated security component remains responsible for enforcing permissions, protecting the original profile and stored data, securing transport, and validating identity or authority. Access records also require application-provided recording and storage; they are not automatically collected by the core.
 
 SingularityWarehouse's set-based, mathematically bounded security theory can inform integrations and policy design. Profiles should not force that implementation on every consumer, nor imply that a formal model alone guarantees correct enforcement in a running system.
+
+
+## Useful derivatives and purpose-bound sharing
+
+Privacy and participation are complementary. The intended balance is:
+
+> **Private by default. Useful by permission. Revocable by design.**
+
+A person may choose to use selected data to obtain a useful derivative without exposing the underlying source records to the recipient. For example:
+
+- An owner may authorize selected attributes to find a similar digital avatar. A match is a proposal with provenance and uncertainty, not a declaration of identity.
+- An owner may connect a retailer or receipt source for the limited purpose of discovering digital equivalents of physical purchases for an avatar wardrobe. Imported items remain proposals until the owner accepts them.
+
+These examples describe product direction, not current package capabilities. Profiles does not currently connect to stores, ingest receipts, match avatars, or populate wardrobes.
+
+Any future integration should distinguish these permissions:
+
+1. Accessing a source (such as a retailer account or receipt history).
+2. Computing a derivative for a named purpose.
+3. Retaining that derivative.
+4. Disclosing the derivative to a named recipient or Experience.
+5. Disclosing the underlying source data.
+6. Reusing or redistributing either form for another purpose.
+
+Permission for one step must not imply permission for the others. In particular, permission to calculate an avatar match or wardrobe suggestion does not grant the recipient access to raw receipts, purchase history, or the canonical profile.
+
+The owner should be able to inspect the source, purpose, recipient, relevant inputs, transformation, provenance, and uncertainty behind a result. Imported or matched values should be reviewable and correctable before adoption into a canonical profile or avatar. Discovering an item is not permission to purchase it, accept a license, transfer ownership, or spend currency.
+
+Revocation must stop future access and use where the host and source integration support it. The system must be honest about already-disclosed copies or records that cannot technically be recalled. Retention, deletion, and downstream obligations belong to the host, connector, and applicable agreements; the domain must not imply that a local revocation magically erases external copies.
+
+Observer and purpose contexts remain distinct: owner, friend, named person, group, Experience, shop, operator, and data buyer are not one universal audience. A disclosure decision for one context does not become global publication.
