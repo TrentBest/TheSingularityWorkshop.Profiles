@@ -285,7 +285,7 @@
                 <label>Value / opinion<textarea id="claim-value" maxlength="500" required placeholder="Enter fictional demonstration content"></textarea></label>
                 <label>Who may read this?<select id="claim-rule"><option value="private">Private — nobody by default</option><option value="public">Public — anyone, free</option><option value="group">Group — eligible group members</option><option value="person">Named person — only the person specified</option><option value="paid">Paid — approved buyers only</option></select></label>
                 <div class="studio-fields">
-                  <label id="audience-wrap">Group / person name<input id="claim-audience" maxlength="80" placeholder="e.g. Trail Collective"></label>
+                  <label id="audience-wrap">Group / person name(s)<input id="claim-audience" maxlength="240" placeholder="Group name or allowed names, comma-separated"></label>
                   <label id="price-wrap">Price per read (USD)<input id="claim-price" type="number" min="0.01" max="10000" step="0.01" value="1.00"></label>
                 </div>
                 <label id="share-wrap">Owner's share of each paid read (%)<input id="claim-share" type="number" min="0" max="100" step="1" value="70"></label><label id="purpose-wrap">Declared buyer purpose<input id="claim-purpose" maxlength="140" placeholder="e.g. Aggregate opinion research"></label>
@@ -860,8 +860,8 @@
         let allowed=false, price=0, reason='';
         if(item.rule==='public'){allowed=true;reason='Public claim · free access';}
         else if(item.rule==='private'){reason='Private claim · no reader permission has been granted.';}
-        else if(item.rule==='group'){allowed=kind==='group'&&affiliation.toLowerCase()===item.audience.toLowerCase();reason=allowed?'Matching group membership':'The reader is not an eligible member of '+item.audience+'.';}
-        else if(item.rule==='person'){allowed=kind==='person'&&reader.toLowerCase()===item.audience.toLowerCase();reason=allowed?'Exact named-person permission':'Only '+item.audience+' is authorized to read this claim.';}
+        else if(item.rule==='group'){allowed=kind==='group'&&item.audience.split(',').map(x=>x.trim().toLowerCase()).includes(affiliation.toLowerCase());reason=allowed?'Matching group membership':'The reader is not in the owner-approved group list: '+item.audience+'.';}
+        else if(item.rule==='person'){allowed=kind==='person'&&item.audience.split(',').map(x=>x.trim().toLowerCase()).includes(reader.toLowerCase());reason=allowed?'Exact named-person permission':'The reader is not on the owner-approved individual allowlist: '+item.audience+'.';}
         else if(item.rule==='paid'){
           reason='Paid offer · restricted to an approved buyer.';
           if(kind==='buyer'&&$('reader-consent').checked){allowed=true;price=item.price;reason='Buyer accepted the displayed terms.';}
