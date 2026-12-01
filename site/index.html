@@ -288,7 +288,7 @@
                   <label id="audience-wrap">Group / person name<input id="claim-audience" maxlength="80" placeholder="e.g. Trail Collective"></label>
                   <label id="price-wrap">Price per read (USD)<input id="claim-price" type="number" min="0.01" max="10000" step="0.01" value="1.00"></label>
                 </div>
-                <label id="share-wrap">Owner's share of each paid read (%)<input id="claim-share" type="number" min="0" max="100" step="1" value="70"></label>
+                <label id="share-wrap">Owner's share of each paid read (%)<input id="claim-share" type="number" min="0" max="100" step="1" value="70"></label><label id="purpose-wrap">Declared buyer purpose<input id="claim-purpose" maxlength="140" placeholder="e.g. Aggregate opinion research"></label>
                 <div class="studio-actions"><button class="save" type="submit" id="claim-save">Add to profile</button><button type="button" id="claim-new">New item</button><button type="button" class="danger" id="claim-delete" disabled>Delete selected</button></div>
               </form>
               <p class="studio-note" id="editor-hint" aria-live="polite">A paid offer is never automatically public. A buyer must be identified, see the terms, and accept before a read is granted.</p>
@@ -302,8 +302,8 @@
                   <label>Who is requesting a read?<select id="reader-kind"><option value="visitor">Public visitor</option><option value="group">Member of a group</option><option value="person">Named individual</option><option value="buyer">Paying data buyer</option><option value="blocked">Person you have refused</option></select></label>
                   <label>Reader / organization identity<input id="reader-name" maxlength="80" value="Northstar Opinion Research" placeholder="Reader identity"></label>
                   <label>Group membership or named identity<input id="reader-affiliation" maxlength="80" value="Trail Collective" placeholder="Group or exact allowed person"></label>
-                  <label class="consent-line"><input type="checkbox" id="reader-consent"> <span>I have seen the data-use notice and knowingly agree to this paid read. This is an explicit demonstration consent, not a real contract.</span></label>
-                  <button type="button" id="request-read">Request access to selected data</button>
+                  <div class="studio-terms" id="buyer-signage" aria-live="polite">Select a paid claim to display its reader notice, intended purpose, price, and owner share before consent.</div><label class="consent-line"><input type="checkbox" id="reader-consent"> <span>I have seen the data-use notice and knowingly agree to this paid read. This is an explicit demonstration consent, not a real contract.</span></label>
+                  <div class="studio-actions"><button type="button" id="request-read">Request access</button><button type="button" class="danger" id="refuse-reader">Refuse this reader</button></div>
                 </div>
                 <div class="access-output" id="access-output" role="status" aria-live="polite">Choose a profile item, then simulate a reader request. A willing buyer can still be refused by the owner.</div>
                 <p class="studio-terms">Paid means restricted, not public. The reader is shown what category is being accessed, the stated purpose, the price, and the illustrative owner share before consent. Refusal always wins.</p>
@@ -524,10 +524,10 @@
       const inventory = $('data-items');
       if (!inventory || !$('claim-form')) return;
       const seed = () => [
-        {id:1,label:'Preferred language',value:'English · Spanish',rule:'public',audience:'',price:1,share:70},
-        {id:2,label:'Opinion: local transit',value:'I would support safer, more frequent public transit.',rule:'paid',audience:'',price:2.50,share:70},
-        {id:3,label:'Community interests',value:'Trail restoration · Makerspaces',rule:'group',audience:'Trail Collective',price:1,share:70},
-        {id:4,label:'Personal note',value:'A quiet place to think after a long day.',rule:'private',audience:'',price:1,share:70}
+        {id:1,label:'Preferred language',value:'English · Spanish',rule:'public',audience:'',price:1,share:70,purpose:''},
+        {id:2,label:'Opinion: local transit',value:'I would support safer, more frequent public transit.',rule:'paid',audience:'',price:2.50,share:70,purpose:'Opinion research · aggregate public transit preferences'},
+        {id:3,label:'Community interests',value:'Trail restoration · Makerspaces',rule:'group',audience:'Trail Collective',price:1,share:70,purpose:''},
+        {id:4,label:'Personal note',value:'A quiet place to think after a long day.',rule:'private',audience:'',price:1,share:70,purpose:''}
       ];
       let items = seed(), selected = 1, nextId = 5, reads = [], refused = new Set();
       const ruleNames = {private:'Private',public:'Public · free',group:'Group access',person:'Named person',paid:'Paid · restricted'};
@@ -549,13 +549,14 @@
       function toggleFields(){
         const rule=$('claim-rule').value;
         $('audience-wrap').hidden=!(rule==='group'||rule==='person');
-        $('price-wrap').hidden=rule!=='paid'; $('share-wrap').hidden=rule!=='paid';
+        $('price-wrap').hidden=rule!=='paid'; $('share-wrap').hidden=rule!=='paid'; $('purpose-wrap').hidden=rule!=='paid';
+        renderSignage();
       }
       function loadEditor(){
         const item=selectedItem();
         $('claim-label').value=item?.label||''; $('claim-value').value=item?.value||'';
         $('claim-rule').value=item?.rule||'private'; $('claim-audience').value=item?.audience||'';
-        $('claim-price').value=item?.price??1; $('claim-share').value=item?.share??70;
+        $('claim-price').value=item?.price??1; $('claim-share').value=item?.share??70; $('claim-purpose').value=item?.purpose||'';
         $('claim-save').textContent=item?'Save changes':'Add to profile';
         $('claim-delete').disabled=!item; toggleFields(); renderInventory();
       }
@@ -568,17 +569,1631 @@
       form.addEventListener('submit',event=>{
         event.preventDefault();
         const label=$('claim-label').value.trim(), value=$('claim-value').value.trim(), rule=$('claim-rule').value;
-        const audience=$('claim-audience').value.trim(), price=Number($('claim-price').value), share=Number($('claim-share').value);
+        const audience=$('claim-audience').value.trim(), price=Number($('claim-price').value), share=Number($('claim-share').value), purpose=$('claim-purpose').value.trim();
         if(!label||!value)return;
         if((rule==='group'||rule==='person')&&!audience){$('claim-audience').focus();return;}
         if(rule==='paid'&&(!Number.isFinite(price)||price<=0||price>10000)){ $('claim-price').focus();return; }
         if(rule==='paid'&&(!Number.isFinite(share)||share<0||share>100)){ $('claim-share').focus();return; }
-        const data={id:selected??nextId++,label,value,rule,audience,price,share};
+        if(rule==='paid'&&!purpose){$('claim-purpose').focus();return;}
+        const data={id:selected??nextId++,label,value,rule,audience,price,share,purpose};
         const index=items.findIndex(x=>x.id===data.id);
         if(index<0)items.push(data);else items[index]=data;
         selected=data.id; loadEditor();
         $('access-output').textContent='Saved in this browser session only. The new rule applies to the next simulated read request.';
       });
+      function renderSignage(){
+        const item=selectedItem(), signage=$('buyer-signage');
+        if(!item||item.rule!=='paid'){signage.textContent='This claim is not offered for paid access. No buyer consent or payment can override its current rule.';return;}
+        const price=Number(item.price)||0, share=price*(Number(item.share)||0)/100;
+        signage.textContent='BUYER NOTICE · '+item.label+' · Purpose: '+(item.purpose||'Not declared')+' · Price: 
+        $('read-count').textContent=String(reads.length);
+        const total=reads.reduce((sum,r)=>sum+r.ownerShare,0);
+        $('owner-earnings').textContent='
+      if (!overlay) return;
+      const scenes = [...overlay.querySelectorAll('[data-scene]')];
+      const bars = [...overlay.querySelectorAll('#arrival-progress i')];
+      const next = document.getElementById('arrival-next');
+      const enter = document.getElementById('arrival-enter');
+      const skip = document.getElementById('arrival-skip');
+      const audioToggle = document.getElementById('arrival-audio-toggle');
+      const audioNote = document.getElementById('arrival-audio-note');
+      const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const lines = [
+        'Pssst… who are you?',
+        'You are more than a name.',
+        'Not everyone needs to know everything.',
+        'Being known is not being exposed.',
+        'Your identity. Your terms.',
+        'Your data. Your control.'
+      ];
+      const narration = 'says the voice in the dark.';
+      let current = 0, timer = null, enabled = false, audioContext = null, ambience = null;
+      let speechToken = 0;
+      function stopSpeech() {
+        speechToken++;
+        if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+      }
+      function soundPulse() {
+        if (!audioContext || audioContext.state !== 'running') return;
+        const now = audioContext.currentTime;
+        const osc = audioContext.createOscillator();
+        const gain = audioContext.createGain();
+        const filter = audioContext.createBiquadFilter();
+        osc.type = 'sine'; osc.frequency.setValueAtTime(82, now);
+        osc.frequency.exponentialRampToValueAtTime(43, now + .65);
+        filter.type = 'lowpass'; filter.frequency.value = 180;
+        gain.gain.setValueAtTime(.0001, now);
+        gain.gain.exponentialRampToValueAtTime(.10, now + .06);
+        gain.gain.exponentialRampToValueAtTime(.0001, now + .85);
+        osc.connect(filter); filter.connect(gain); gain.connect(audioContext.destination);
+        osc.start(now); osc.stop(now + .9);
+      }
+      function startAmbience() {
+        if (!audioContext) {
+          const Ctx = window.AudioContext || window.webkitAudioContext;
+          if (!Ctx) return;
+          audioContext = new Ctx();
+          const osc = audioContext.createOscillator();
+          const gain = audioContext.createGain();
+          const filter = audioContext.createBiquadFilter();
+          osc.type = 'sine'; osc.frequency.value = 48;
+          filter.type = 'lowpass'; filter.frequency.value = 95;
+          gain.gain.value = .018;
+          osc.connect(filter); filter.connect(gain); gain.connect(audioContext.destination);
+          osc.start(); ambience = gain;
+        }
+        if (audioContext.state === 'suspended') audioContext.resume();
+        if (ambience) ambience.gain.setTargetAtTime(.018, audioContext.currentTime, .35);
+      }
+      function speakScene() {
+        if (!enabled || !('speechSynthesis' in window)) return;
+        stopSpeech();
+        const token = speechToken;
+        const primary = new SpeechSynthesisUtterance(lines[current]);
+        const voices = window.speechSynthesis.getVoices();
+        const preferred = voices.find(v => /en-US/i.test(v.lang) && /natural|premium|enhanced/i.test(v.name))
+          || voices.find(v => /en-US/i.test(v.lang)) || voices.find(v => /^en/i.test(v.lang));
+        if (preferred) primary.voice = preferred;
+        primary.rate = .88; primary.pitch = .82; primary.volume = 1;
+        primary.onend = () => {
+          if (!enabled || token !== speechToken) return;
+          const aside = new SpeechSynthesisUtterance(narration);
+          const alternate = voices.find(v => v !== preferred && /en/i.test(v.lang));
+          if (alternate) aside.voice = alternate;
+          else if (preferred) aside.voice = preferred;
+          aside.rate = .98; aside.pitch = .66; aside.volume = .34;
+          window.speechSynthesis.speak(aside);
+        };
+        window.speechSynthesis.speak(primary);
+      }
+      function render() {
+        scenes.forEach((scene, i) => scene.classList.toggle('current', i === current));
+        bars.forEach((bar, i) => { bar.classList.toggle('done', i < current); bar.classList.toggle('current', i === current); });
+        next.textContent = current === scenes.length - 1 ? 'Enter Profiles' : 'Continue';
+        enter.hidden = current === scenes.length - 1;
+        if (enabled) { soundPulse(); speakScene(); }
+      }
+      function finish() {
+        if (timer) clearTimeout(timer);
+        stopSpeech();
+        if (ambience) ambience.gain.setTargetAtTime(0, audioContext.currentTime, .18);
+        overlay.classList.add('leaving');
+        document.body.classList.remove('intro-active');
+        window.setTimeout(() => { overlay.remove(); document.querySelector('#experience')?.scrollIntoView({behavior: reduced ? 'auto' : 'smooth'}); }, reduced ? 0 : 1050);
+      }
+      function advance() {
+        if (current < scenes.length - 1) { current++; render(); schedule(); }
+        else finish();
+      }
+      function schedule() {
+        if (timer) clearTimeout(timer);
+        if (!reduced && current < scenes.length - 1) timer = setTimeout(advance, enabled ? 7600 : 4100);
+      }
+      audioToggle.addEventListener('click', () => {
+        enabled = !enabled;
+        audioToggle.setAttribute('aria-pressed', String(enabled));
+        audioToggle.textContent = enabled ? 'Mute voice + sound' : 'Enable voice + sound';
+        audioNote.textContent = enabled ? 'Primary voice · faint shadow narration · low ambience' : 'Optional · starts only when you choose';
+        if (enabled) {
+          startAmbience();
+          if (!('speechSynthesis' in window)) audioNote.textContent = 'Voice unavailable in this browser · ambience only';
+          soundPulse(); speakScene();
+        } else {
+          stopSpeech();
+          if (ambience && audioContext) ambience.gain.setTargetAtTime(0, audioContext.currentTime, .15);
+        }
+      });
+      next.addEventListener('click', advance);
+      enter.addEventListener('click', finish);
+      skip.addEventListener('click', finish);
+      overlay.addEventListener('keydown', event => { if (event.key === 'Escape') finish(); if (event.key === 'Enter' && event.target === overlay) advance(); });
+      document.body.classList.add('intro-active');
+      overlay.classList.add('active');
+      render();
+      schedule();
+    })();
+  </script>
+</body>
+</html>+total.toFixed(2);
+        const ledger=$('read-ledger'); ledger.replaceChildren();
+        if(!reads.length){const p=document.createElement('div');p.className='ledger-empty';p.textContent='No reads yet. Successful reads will appear here; denied requests are not counted as reads.';ledger.append(p);return;}
+        reads.slice().reverse().forEach(r=>{
+          const row=document.createElement('div');row.className='ledger-row';
+          const detail=document.createElement('span'), value=document.createElement('b'), name=document.createElement('strong'), meta=document.createElement('small');
+          name.textContent=r.reader+' read “'+r.label+'”';meta.textContent=r.purpose+' · '+r.when;detail.append(name,meta);value.textContent=r.price>0?'
+      if (!overlay) return;
+      const scenes = [...overlay.querySelectorAll('[data-scene]')];
+      const bars = [...overlay.querySelectorAll('#arrival-progress i')];
+      const next = document.getElementById('arrival-next');
+      const enter = document.getElementById('arrival-enter');
+      const skip = document.getElementById('arrival-skip');
+      const audioToggle = document.getElementById('arrival-audio-toggle');
+      const audioNote = document.getElementById('arrival-audio-note');
+      const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const lines = [
+        'Pssst… who are you?',
+        'You are more than a name.',
+        'Not everyone needs to know everything.',
+        'Being known is not being exposed.',
+        'Your identity. Your terms.',
+        'Your data. Your control.'
+      ];
+      const narration = 'says the voice in the dark.';
+      let current = 0, timer = null, enabled = false, audioContext = null, ambience = null;
+      let speechToken = 0;
+      function stopSpeech() {
+        speechToken++;
+        if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+      }
+      function soundPulse() {
+        if (!audioContext || audioContext.state !== 'running') return;
+        const now = audioContext.currentTime;
+        const osc = audioContext.createOscillator();
+        const gain = audioContext.createGain();
+        const filter = audioContext.createBiquadFilter();
+        osc.type = 'sine'; osc.frequency.setValueAtTime(82, now);
+        osc.frequency.exponentialRampToValueAtTime(43, now + .65);
+        filter.type = 'lowpass'; filter.frequency.value = 180;
+        gain.gain.setValueAtTime(.0001, now);
+        gain.gain.exponentialRampToValueAtTime(.10, now + .06);
+        gain.gain.exponentialRampToValueAtTime(.0001, now + .85);
+        osc.connect(filter); filter.connect(gain); gain.connect(audioContext.destination);
+        osc.start(now); osc.stop(now + .9);
+      }
+      function startAmbience() {
+        if (!audioContext) {
+          const Ctx = window.AudioContext || window.webkitAudioContext;
+          if (!Ctx) return;
+          audioContext = new Ctx();
+          const osc = audioContext.createOscillator();
+          const gain = audioContext.createGain();
+          const filter = audioContext.createBiquadFilter();
+          osc.type = 'sine'; osc.frequency.value = 48;
+          filter.type = 'lowpass'; filter.frequency.value = 95;
+          gain.gain.value = .018;
+          osc.connect(filter); filter.connect(gain); gain.connect(audioContext.destination);
+          osc.start(); ambience = gain;
+        }
+        if (audioContext.state === 'suspended') audioContext.resume();
+        if (ambience) ambience.gain.setTargetAtTime(.018, audioContext.currentTime, .35);
+      }
+      function speakScene() {
+        if (!enabled || !('speechSynthesis' in window)) return;
+        stopSpeech();
+        const token = speechToken;
+        const primary = new SpeechSynthesisUtterance(lines[current]);
+        const voices = window.speechSynthesis.getVoices();
+        const preferred = voices.find(v => /en-US/i.test(v.lang) && /natural|premium|enhanced/i.test(v.name))
+          || voices.find(v => /en-US/i.test(v.lang)) || voices.find(v => /^en/i.test(v.lang));
+        if (preferred) primary.voice = preferred;
+        primary.rate = .88; primary.pitch = .82; primary.volume = 1;
+        primary.onend = () => {
+          if (!enabled || token !== speechToken) return;
+          const aside = new SpeechSynthesisUtterance(narration);
+          const alternate = voices.find(v => v !== preferred && /en/i.test(v.lang));
+          if (alternate) aside.voice = alternate;
+          else if (preferred) aside.voice = preferred;
+          aside.rate = .98; aside.pitch = .66; aside.volume = .34;
+          window.speechSynthesis.speak(aside);
+        };
+        window.speechSynthesis.speak(primary);
+      }
+      function render() {
+        scenes.forEach((scene, i) => scene.classList.toggle('current', i === current));
+        bars.forEach((bar, i) => { bar.classList.toggle('done', i < current); bar.classList.toggle('current', i === current); });
+        next.textContent = current === scenes.length - 1 ? 'Enter Profiles' : 'Continue';
+        enter.hidden = current === scenes.length - 1;
+        if (enabled) { soundPulse(); speakScene(); }
+      }
+      function finish() {
+        if (timer) clearTimeout(timer);
+        stopSpeech();
+        if (ambience) ambience.gain.setTargetAtTime(0, audioContext.currentTime, .18);
+        overlay.classList.add('leaving');
+        document.body.classList.remove('intro-active');
+        window.setTimeout(() => { overlay.remove(); document.querySelector('#experience')?.scrollIntoView({behavior: reduced ? 'auto' : 'smooth'}); }, reduced ? 0 : 1050);
+      }
+      function advance() {
+        if (current < scenes.length - 1) { current++; render(); schedule(); }
+        else finish();
+      }
+      function schedule() {
+        if (timer) clearTimeout(timer);
+        if (!reduced && current < scenes.length - 1) timer = setTimeout(advance, enabled ? 7600 : 4100);
+      }
+      audioToggle.addEventListener('click', () => {
+        enabled = !enabled;
+        audioToggle.setAttribute('aria-pressed', String(enabled));
+        audioToggle.textContent = enabled ? 'Mute voice + sound' : 'Enable voice + sound';
+        audioNote.textContent = enabled ? 'Primary voice · faint shadow narration · low ambience' : 'Optional · starts only when you choose';
+        if (enabled) {
+          startAmbience();
+          if (!('speechSynthesis' in window)) audioNote.textContent = 'Voice unavailable in this browser · ambience only';
+          soundPulse(); speakScene();
+        } else {
+          stopSpeech();
+          if (ambience && audioContext) ambience.gain.setTargetAtTime(0, audioContext.currentTime, .15);
+        }
+      });
+      next.addEventListener('click', advance);
+      enter.addEventListener('click', finish);
+      skip.addEventListener('click', finish);
+      overlay.addEventListener('keydown', event => { if (event.key === 'Escape') finish(); if (event.key === 'Enter' && event.target === overlay) advance(); });
+      document.body.classList.add('intro-active');
+      overlay.classList.add('active');
+      render();
+      schedule();
+    })();
+  </script>
+</body>
+</html>+r.ownerShare.toFixed(2)+' owner share':'FREE';
+          row.append(detail,value);ledger.append(row);
+        });
+      }
+      $('request-read').addEventListener('click',()=>{
+        const item=selectedItem();
+        if(!item){$('access-output').textContent='Select or create a data item first.';return;}
+        const kind=$('reader-kind').value, reader=$('reader-name').value.trim()||'Unidentified reader';
+        const affiliation=$('reader-affiliation').value.trim();
+        const refusedKey=reader.toLowerCase();
+        if(kind==='blocked'||refused.has(refusedKey)){$('access-output').textContent='ACCESS REFUSED. The owner has denied this reader. Payment or group membership cannot override that decision.';return;}
+        let allowed=false, price=0, reason='';
+        if(item.rule==='public'){allowed=true;reason='Public claim · free access';}
+        else if(item.rule==='private'){reason='Private claim · no reader permission has been granted.';}
+        else if(item.rule==='group'){allowed=kind==='group'&&affiliation.toLowerCase()===item.audience.toLowerCase();reason=allowed?'Matching group membership':'The reader is not an eligible member of '+item.audience+'.';}
+        else if(item.rule==='person'){allowed=kind==='person'&&reader.toLowerCase()===item.audience.toLowerCase();reason=allowed?'Exact named-person permission':'Only '+item.audience+' is authorized to read this claim.';}
+        else if(item.rule==='paid'){
+          reason='Paid offer · restricted to an approved buyer.';
+          if(kind==='buyer'&&$('reader-consent').checked){allowed=true;price=item.price;reason='Buyer accepted the displayed terms.';}
+          else if(kind==='buyer')reason='No read: the buyer has not knowingly accepted the data-use notice and price.';
+        }
+        if(!allowed){$('access-output').textContent='ACCESS NOT GRANTED. '+reason+' The owner can change the rule or explicitly authorize a different reader.';return;}
+        const ownerShare=price*(item.share/100), platformShare=price-ownerShare;
+        reads.push({reader,label:item.label,purpose:item.rule==='paid'?item.purpose:'Owner-authorized '+item.rule+' access',price,ownerShare,platformShare,when:new Date().toLocaleTimeString()});
+        renderLedger();
+        $('access-output').textContent='READ PERMITTED. '+reason+(price>0?' Price: 
+      if (!overlay) return;
+      const scenes = [...overlay.querySelectorAll('[data-scene]')];
+      const bars = [...overlay.querySelectorAll('#arrival-progress i')];
+      const next = document.getElementById('arrival-next');
+      const enter = document.getElementById('arrival-enter');
+      const skip = document.getElementById('arrival-skip');
+      const audioToggle = document.getElementById('arrival-audio-toggle');
+      const audioNote = document.getElementById('arrival-audio-note');
+      const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const lines = [
+        'Pssst… who are you?',
+        'You are more than a name.',
+        'Not everyone needs to know everything.',
+        'Being known is not being exposed.',
+        'Your identity. Your terms.',
+        'Your data. Your control.'
+      ];
+      const narration = 'says the voice in the dark.';
+      let current = 0, timer = null, enabled = false, audioContext = null, ambience = null;
+      let speechToken = 0;
+      function stopSpeech() {
+        speechToken++;
+        if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+      }
+      function soundPulse() {
+        if (!audioContext || audioContext.state !== 'running') return;
+        const now = audioContext.currentTime;
+        const osc = audioContext.createOscillator();
+        const gain = audioContext.createGain();
+        const filter = audioContext.createBiquadFilter();
+        osc.type = 'sine'; osc.frequency.setValueAtTime(82, now);
+        osc.frequency.exponentialRampToValueAtTime(43, now + .65);
+        filter.type = 'lowpass'; filter.frequency.value = 180;
+        gain.gain.setValueAtTime(.0001, now);
+        gain.gain.exponentialRampToValueAtTime(.10, now + .06);
+        gain.gain.exponentialRampToValueAtTime(.0001, now + .85);
+        osc.connect(filter); filter.connect(gain); gain.connect(audioContext.destination);
+        osc.start(now); osc.stop(now + .9);
+      }
+      function startAmbience() {
+        if (!audioContext) {
+          const Ctx = window.AudioContext || window.webkitAudioContext;
+          if (!Ctx) return;
+          audioContext = new Ctx();
+          const osc = audioContext.createOscillator();
+          const gain = audioContext.createGain();
+          const filter = audioContext.createBiquadFilter();
+          osc.type = 'sine'; osc.frequency.value = 48;
+          filter.type = 'lowpass'; filter.frequency.value = 95;
+          gain.gain.value = .018;
+          osc.connect(filter); filter.connect(gain); gain.connect(audioContext.destination);
+          osc.start(); ambience = gain;
+        }
+        if (audioContext.state === 'suspended') audioContext.resume();
+        if (ambience) ambience.gain.setTargetAtTime(.018, audioContext.currentTime, .35);
+      }
+      function speakScene() {
+        if (!enabled || !('speechSynthesis' in window)) return;
+        stopSpeech();
+        const token = speechToken;
+        const primary = new SpeechSynthesisUtterance(lines[current]);
+        const voices = window.speechSynthesis.getVoices();
+        const preferred = voices.find(v => /en-US/i.test(v.lang) && /natural|premium|enhanced/i.test(v.name))
+          || voices.find(v => /en-US/i.test(v.lang)) || voices.find(v => /^en/i.test(v.lang));
+        if (preferred) primary.voice = preferred;
+        primary.rate = .88; primary.pitch = .82; primary.volume = 1;
+        primary.onend = () => {
+          if (!enabled || token !== speechToken) return;
+          const aside = new SpeechSynthesisUtterance(narration);
+          const alternate = voices.find(v => v !== preferred && /en/i.test(v.lang));
+          if (alternate) aside.voice = alternate;
+          else if (preferred) aside.voice = preferred;
+          aside.rate = .98; aside.pitch = .66; aside.volume = .34;
+          window.speechSynthesis.speak(aside);
+        };
+        window.speechSynthesis.speak(primary);
+      }
+      function render() {
+        scenes.forEach((scene, i) => scene.classList.toggle('current', i === current));
+        bars.forEach((bar, i) => { bar.classList.toggle('done', i < current); bar.classList.toggle('current', i === current); });
+        next.textContent = current === scenes.length - 1 ? 'Enter Profiles' : 'Continue';
+        enter.hidden = current === scenes.length - 1;
+        if (enabled) { soundPulse(); speakScene(); }
+      }
+      function finish() {
+        if (timer) clearTimeout(timer);
+        stopSpeech();
+        if (ambience) ambience.gain.setTargetAtTime(0, audioContext.currentTime, .18);
+        overlay.classList.add('leaving');
+        document.body.classList.remove('intro-active');
+        window.setTimeout(() => { overlay.remove(); document.querySelector('#experience')?.scrollIntoView({behavior: reduced ? 'auto' : 'smooth'}); }, reduced ? 0 : 1050);
+      }
+      function advance() {
+        if (current < scenes.length - 1) { current++; render(); schedule(); }
+        else finish();
+      }
+      function schedule() {
+        if (timer) clearTimeout(timer);
+        if (!reduced && current < scenes.length - 1) timer = setTimeout(advance, enabled ? 7600 : 4100);
+      }
+      audioToggle.addEventListener('click', () => {
+        enabled = !enabled;
+        audioToggle.setAttribute('aria-pressed', String(enabled));
+        audioToggle.textContent = enabled ? 'Mute voice + sound' : 'Enable voice + sound';
+        audioNote.textContent = enabled ? 'Primary voice · faint shadow narration · low ambience' : 'Optional · starts only when you choose';
+        if (enabled) {
+          startAmbience();
+          if (!('speechSynthesis' in window)) audioNote.textContent = 'Voice unavailable in this browser · ambience only';
+          soundPulse(); speakScene();
+        } else {
+          stopSpeech();
+          if (ambience && audioContext) ambience.gain.setTargetAtTime(0, audioContext.currentTime, .15);
+        }
+      });
+      next.addEventListener('click', advance);
+      enter.addEventListener('click', finish);
+      skip.addEventListener('click', finish);
+      overlay.addEventListener('keydown', event => { if (event.key === 'Escape') finish(); if (event.key === 'Enter' && event.target === overlay) advance(); });
+      document.body.classList.add('intro-active');
+      overlay.classList.add('active');
+      render();
+      schedule();
+    })();
+  </script>
+</body>
+</html>+price.toFixed(2)+'. Owner share: 
+      if (!overlay) return;
+      const scenes = [...overlay.querySelectorAll('[data-scene]')];
+      const bars = [...overlay.querySelectorAll('#arrival-progress i')];
+      const next = document.getElementById('arrival-next');
+      const enter = document.getElementById('arrival-enter');
+      const skip = document.getElementById('arrival-skip');
+      const audioToggle = document.getElementById('arrival-audio-toggle');
+      const audioNote = document.getElementById('arrival-audio-note');
+      const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const lines = [
+        'Pssst… who are you?',
+        'You are more than a name.',
+        'Not everyone needs to know everything.',
+        'Being known is not being exposed.',
+        'Your identity. Your terms.',
+        'Your data. Your control.'
+      ];
+      const narration = 'says the voice in the dark.';
+      let current = 0, timer = null, enabled = false, audioContext = null, ambience = null;
+      let speechToken = 0;
+      function stopSpeech() {
+        speechToken++;
+        if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+      }
+      function soundPulse() {
+        if (!audioContext || audioContext.state !== 'running') return;
+        const now = audioContext.currentTime;
+        const osc = audioContext.createOscillator();
+        const gain = audioContext.createGain();
+        const filter = audioContext.createBiquadFilter();
+        osc.type = 'sine'; osc.frequency.setValueAtTime(82, now);
+        osc.frequency.exponentialRampToValueAtTime(43, now + .65);
+        filter.type = 'lowpass'; filter.frequency.value = 180;
+        gain.gain.setValueAtTime(.0001, now);
+        gain.gain.exponentialRampToValueAtTime(.10, now + .06);
+        gain.gain.exponentialRampToValueAtTime(.0001, now + .85);
+        osc.connect(filter); filter.connect(gain); gain.connect(audioContext.destination);
+        osc.start(now); osc.stop(now + .9);
+      }
+      function startAmbience() {
+        if (!audioContext) {
+          const Ctx = window.AudioContext || window.webkitAudioContext;
+          if (!Ctx) return;
+          audioContext = new Ctx();
+          const osc = audioContext.createOscillator();
+          const gain = audioContext.createGain();
+          const filter = audioContext.createBiquadFilter();
+          osc.type = 'sine'; osc.frequency.value = 48;
+          filter.type = 'lowpass'; filter.frequency.value = 95;
+          gain.gain.value = .018;
+          osc.connect(filter); filter.connect(gain); gain.connect(audioContext.destination);
+          osc.start(); ambience = gain;
+        }
+        if (audioContext.state === 'suspended') audioContext.resume();
+        if (ambience) ambience.gain.setTargetAtTime(.018, audioContext.currentTime, .35);
+      }
+      function speakScene() {
+        if (!enabled || !('speechSynthesis' in window)) return;
+        stopSpeech();
+        const token = speechToken;
+        const primary = new SpeechSynthesisUtterance(lines[current]);
+        const voices = window.speechSynthesis.getVoices();
+        const preferred = voices.find(v => /en-US/i.test(v.lang) && /natural|premium|enhanced/i.test(v.name))
+          || voices.find(v => /en-US/i.test(v.lang)) || voices.find(v => /^en/i.test(v.lang));
+        if (preferred) primary.voice = preferred;
+        primary.rate = .88; primary.pitch = .82; primary.volume = 1;
+        primary.onend = () => {
+          if (!enabled || token !== speechToken) return;
+          const aside = new SpeechSynthesisUtterance(narration);
+          const alternate = voices.find(v => v !== preferred && /en/i.test(v.lang));
+          if (alternate) aside.voice = alternate;
+          else if (preferred) aside.voice = preferred;
+          aside.rate = .98; aside.pitch = .66; aside.volume = .34;
+          window.speechSynthesis.speak(aside);
+        };
+        window.speechSynthesis.speak(primary);
+      }
+      function render() {
+        scenes.forEach((scene, i) => scene.classList.toggle('current', i === current));
+        bars.forEach((bar, i) => { bar.classList.toggle('done', i < current); bar.classList.toggle('current', i === current); });
+        next.textContent = current === scenes.length - 1 ? 'Enter Profiles' : 'Continue';
+        enter.hidden = current === scenes.length - 1;
+        if (enabled) { soundPulse(); speakScene(); }
+      }
+      function finish() {
+        if (timer) clearTimeout(timer);
+        stopSpeech();
+        if (ambience) ambience.gain.setTargetAtTime(0, audioContext.currentTime, .18);
+        overlay.classList.add('leaving');
+        document.body.classList.remove('intro-active');
+        window.setTimeout(() => { overlay.remove(); document.querySelector('#experience')?.scrollIntoView({behavior: reduced ? 'auto' : 'smooth'}); }, reduced ? 0 : 1050);
+      }
+      function advance() {
+        if (current < scenes.length - 1) { current++; render(); schedule(); }
+        else finish();
+      }
+      function schedule() {
+        if (timer) clearTimeout(timer);
+        if (!reduced && current < scenes.length - 1) timer = setTimeout(advance, enabled ? 7600 : 4100);
+      }
+      audioToggle.addEventListener('click', () => {
+        enabled = !enabled;
+        audioToggle.setAttribute('aria-pressed', String(enabled));
+        audioToggle.textContent = enabled ? 'Mute voice + sound' : 'Enable voice + sound';
+        audioNote.textContent = enabled ? 'Primary voice · faint shadow narration · low ambience' : 'Optional · starts only when you choose';
+        if (enabled) {
+          startAmbience();
+          if (!('speechSynthesis' in window)) audioNote.textContent = 'Voice unavailable in this browser · ambience only';
+          soundPulse(); speakScene();
+        } else {
+          stopSpeech();
+          if (ambience && audioContext) ambience.gain.setTargetAtTime(0, audioContext.currentTime, .15);
+        }
+      });
+      next.addEventListener('click', advance);
+      enter.addEventListener('click', finish);
+      skip.addEventListener('click', finish);
+      overlay.addEventListener('keydown', event => { if (event.key === 'Escape') finish(); if (event.key === 'Enter' && event.target === overlay) advance(); });
+      document.body.classList.add('intro-active');
+      overlay.classList.add('active');
+      render();
+      schedule();
+    })();
+  </script>
+</body>
+</html>+ownerShare.toFixed(2)+'. Remaining share: 
+      if (!overlay) return;
+      const scenes = [...overlay.querySelectorAll('[data-scene]')];
+      const bars = [...overlay.querySelectorAll('#arrival-progress i')];
+      const next = document.getElementById('arrival-next');
+      const enter = document.getElementById('arrival-enter');
+      const skip = document.getElementById('arrival-skip');
+      const audioToggle = document.getElementById('arrival-audio-toggle');
+      const audioNote = document.getElementById('arrival-audio-note');
+      const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const lines = [
+        'Pssst… who are you?',
+        'You are more than a name.',
+        'Not everyone needs to know everything.',
+        'Being known is not being exposed.',
+        'Your identity. Your terms.',
+        'Your data. Your control.'
+      ];
+      const narration = 'says the voice in the dark.';
+      let current = 0, timer = null, enabled = false, audioContext = null, ambience = null;
+      let speechToken = 0;
+      function stopSpeech() {
+        speechToken++;
+        if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+      }
+      function soundPulse() {
+        if (!audioContext || audioContext.state !== 'running') return;
+        const now = audioContext.currentTime;
+        const osc = audioContext.createOscillator();
+        const gain = audioContext.createGain();
+        const filter = audioContext.createBiquadFilter();
+        osc.type = 'sine'; osc.frequency.setValueAtTime(82, now);
+        osc.frequency.exponentialRampToValueAtTime(43, now + .65);
+        filter.type = 'lowpass'; filter.frequency.value = 180;
+        gain.gain.setValueAtTime(.0001, now);
+        gain.gain.exponentialRampToValueAtTime(.10, now + .06);
+        gain.gain.exponentialRampToValueAtTime(.0001, now + .85);
+        osc.connect(filter); filter.connect(gain); gain.connect(audioContext.destination);
+        osc.start(now); osc.stop(now + .9);
+      }
+      function startAmbience() {
+        if (!audioContext) {
+          const Ctx = window.AudioContext || window.webkitAudioContext;
+          if (!Ctx) return;
+          audioContext = new Ctx();
+          const osc = audioContext.createOscillator();
+          const gain = audioContext.createGain();
+          const filter = audioContext.createBiquadFilter();
+          osc.type = 'sine'; osc.frequency.value = 48;
+          filter.type = 'lowpass'; filter.frequency.value = 95;
+          gain.gain.value = .018;
+          osc.connect(filter); filter.connect(gain); gain.connect(audioContext.destination);
+          osc.start(); ambience = gain;
+        }
+        if (audioContext.state === 'suspended') audioContext.resume();
+        if (ambience) ambience.gain.setTargetAtTime(.018, audioContext.currentTime, .35);
+      }
+      function speakScene() {
+        if (!enabled || !('speechSynthesis' in window)) return;
+        stopSpeech();
+        const token = speechToken;
+        const primary = new SpeechSynthesisUtterance(lines[current]);
+        const voices = window.speechSynthesis.getVoices();
+        const preferred = voices.find(v => /en-US/i.test(v.lang) && /natural|premium|enhanced/i.test(v.name))
+          || voices.find(v => /en-US/i.test(v.lang)) || voices.find(v => /^en/i.test(v.lang));
+        if (preferred) primary.voice = preferred;
+        primary.rate = .88; primary.pitch = .82; primary.volume = 1;
+        primary.onend = () => {
+          if (!enabled || token !== speechToken) return;
+          const aside = new SpeechSynthesisUtterance(narration);
+          const alternate = voices.find(v => v !== preferred && /en/i.test(v.lang));
+          if (alternate) aside.voice = alternate;
+          else if (preferred) aside.voice = preferred;
+          aside.rate = .98; aside.pitch = .66; aside.volume = .34;
+          window.speechSynthesis.speak(aside);
+        };
+        window.speechSynthesis.speak(primary);
+      }
+      function render() {
+        scenes.forEach((scene, i) => scene.classList.toggle('current', i === current));
+        bars.forEach((bar, i) => { bar.classList.toggle('done', i < current); bar.classList.toggle('current', i === current); });
+        next.textContent = current === scenes.length - 1 ? 'Enter Profiles' : 'Continue';
+        enter.hidden = current === scenes.length - 1;
+        if (enabled) { soundPulse(); speakScene(); }
+      }
+      function finish() {
+        if (timer) clearTimeout(timer);
+        stopSpeech();
+        if (ambience) ambience.gain.setTargetAtTime(0, audioContext.currentTime, .18);
+        overlay.classList.add('leaving');
+        document.body.classList.remove('intro-active');
+        window.setTimeout(() => { overlay.remove(); document.querySelector('#experience')?.scrollIntoView({behavior: reduced ? 'auto' : 'smooth'}); }, reduced ? 0 : 1050);
+      }
+      function advance() {
+        if (current < scenes.length - 1) { current++; render(); schedule(); }
+        else finish();
+      }
+      function schedule() {
+        if (timer) clearTimeout(timer);
+        if (!reduced && current < scenes.length - 1) timer = setTimeout(advance, enabled ? 7600 : 4100);
+      }
+      audioToggle.addEventListener('click', () => {
+        enabled = !enabled;
+        audioToggle.setAttribute('aria-pressed', String(enabled));
+        audioToggle.textContent = enabled ? 'Mute voice + sound' : 'Enable voice + sound';
+        audioNote.textContent = enabled ? 'Primary voice · faint shadow narration · low ambience' : 'Optional · starts only when you choose';
+        if (enabled) {
+          startAmbience();
+          if (!('speechSynthesis' in window)) audioNote.textContent = 'Voice unavailable in this browser · ambience only';
+          soundPulse(); speakScene();
+        } else {
+          stopSpeech();
+          if (ambience && audioContext) ambience.gain.setTargetAtTime(0, audioContext.currentTime, .15);
+        }
+      });
+      next.addEventListener('click', advance);
+      enter.addEventListener('click', finish);
+      skip.addEventListener('click', finish);
+      overlay.addEventListener('keydown', event => { if (event.key === 'Escape') finish(); if (event.key === 'Enter' && event.target === overlay) advance(); });
+      document.body.classList.add('intro-active');
+      overlay.classList.add('active');
+      render();
+      schedule();
+    })();
+  </script>
+</body>
+</html>+platformShare.toFixed(2)+'.':' No payment or monetization was involved.')+' This successful read has been added to the local ledger.';
+      });
+      $('refuse-reader').addEventListener('click',()=>{const reader=$('reader-name').value.trim();if(!reader){$('reader-name').focus();return;}refused.add(reader.toLowerCase());$('access-output').textContent='READER REFUSED. '+reader+' is now explicitly denied across this demonstration profile. Even a paid offer cannot override this refusal.';});
+      $('reader-kind').addEventListener('change',()=>{ $('reader-consent').checked=false; });
+      $('reader-name').addEventListener('input',()=>{ $('reader-consent').checked=false; });
+      $('clear-ledger').addEventListener('click',()=>{reads=[];renderLedger();$('access-output').textContent='The local read ledger has been cleared.';});
+      $('reset-studio').addEventListener('click',()=>{items=seed();selected=1;nextId=5;reads=[];refused.clear();$('reader-consent').checked=false;loadEditor();renderLedger();renderSignage();$('access-output').textContent='The fictional sample profile has been restored. No real data was uploaded or retained.';});
+      // Refusal is deliberately available independently of a paid offer.
+      $('reader-kind').addEventListener('change',()=>{if($('reader-kind').value==='blocked')$('access-output').textContent='This reader is explicitly refused. A payment offer cannot override owner refusal.';});
+      loadEditor();renderLedger();
+    })();
+  </script>
+
+  <script>
+    (() => {
+      const overlay = document.getElementById('arrival');
+      if (!overlay) return;
+      const scenes = [...overlay.querySelectorAll('[data-scene]')];
+      const bars = [...overlay.querySelectorAll('#arrival-progress i')];
+      const next = document.getElementById('arrival-next');
+      const enter = document.getElementById('arrival-enter');
+      const skip = document.getElementById('arrival-skip');
+      const audioToggle = document.getElementById('arrival-audio-toggle');
+      const audioNote = document.getElementById('arrival-audio-note');
+      const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const lines = [
+        'Pssst… who are you?',
+        'You are more than a name.',
+        'Not everyone needs to know everything.',
+        'Being known is not being exposed.',
+        'Your identity. Your terms.',
+        'Your data. Your control.'
+      ];
+      const narration = 'says the voice in the dark.';
+      let current = 0, timer = null, enabled = false, audioContext = null, ambience = null;
+      let speechToken = 0;
+      function stopSpeech() {
+        speechToken++;
+        if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+      }
+      function soundPulse() {
+        if (!audioContext || audioContext.state !== 'running') return;
+        const now = audioContext.currentTime;
+        const osc = audioContext.createOscillator();
+        const gain = audioContext.createGain();
+        const filter = audioContext.createBiquadFilter();
+        osc.type = 'sine'; osc.frequency.setValueAtTime(82, now);
+        osc.frequency.exponentialRampToValueAtTime(43, now + .65);
+        filter.type = 'lowpass'; filter.frequency.value = 180;
+        gain.gain.setValueAtTime(.0001, now);
+        gain.gain.exponentialRampToValueAtTime(.10, now + .06);
+        gain.gain.exponentialRampToValueAtTime(.0001, now + .85);
+        osc.connect(filter); filter.connect(gain); gain.connect(audioContext.destination);
+        osc.start(now); osc.stop(now + .9);
+      }
+      function startAmbience() {
+        if (!audioContext) {
+          const Ctx = window.AudioContext || window.webkitAudioContext;
+          if (!Ctx) return;
+          audioContext = new Ctx();
+          const osc = audioContext.createOscillator();
+          const gain = audioContext.createGain();
+          const filter = audioContext.createBiquadFilter();
+          osc.type = 'sine'; osc.frequency.value = 48;
+          filter.type = 'lowpass'; filter.frequency.value = 95;
+          gain.gain.value = .018;
+          osc.connect(filter); filter.connect(gain); gain.connect(audioContext.destination);
+          osc.start(); ambience = gain;
+        }
+        if (audioContext.state === 'suspended') audioContext.resume();
+        if (ambience) ambience.gain.setTargetAtTime(.018, audioContext.currentTime, .35);
+      }
+      function speakScene() {
+        if (!enabled || !('speechSynthesis' in window)) return;
+        stopSpeech();
+        const token = speechToken;
+        const primary = new SpeechSynthesisUtterance(lines[current]);
+        const voices = window.speechSynthesis.getVoices();
+        const preferred = voices.find(v => /en-US/i.test(v.lang) && /natural|premium|enhanced/i.test(v.name))
+          || voices.find(v => /en-US/i.test(v.lang)) || voices.find(v => /^en/i.test(v.lang));
+        if (preferred) primary.voice = preferred;
+        primary.rate = .88; primary.pitch = .82; primary.volume = 1;
+        primary.onend = () => {
+          if (!enabled || token !== speechToken) return;
+          const aside = new SpeechSynthesisUtterance(narration);
+          const alternate = voices.find(v => v !== preferred && /en/i.test(v.lang));
+          if (alternate) aside.voice = alternate;
+          else if (preferred) aside.voice = preferred;
+          aside.rate = .98; aside.pitch = .66; aside.volume = .34;
+          window.speechSynthesis.speak(aside);
+        };
+        window.speechSynthesis.speak(primary);
+      }
+      function render() {
+        scenes.forEach((scene, i) => scene.classList.toggle('current', i === current));
+        bars.forEach((bar, i) => { bar.classList.toggle('done', i < current); bar.classList.toggle('current', i === current); });
+        next.textContent = current === scenes.length - 1 ? 'Enter Profiles' : 'Continue';
+        enter.hidden = current === scenes.length - 1;
+        if (enabled) { soundPulse(); speakScene(); }
+      }
+      function finish() {
+        if (timer) clearTimeout(timer);
+        stopSpeech();
+        if (ambience) ambience.gain.setTargetAtTime(0, audioContext.currentTime, .18);
+        overlay.classList.add('leaving');
+        document.body.classList.remove('intro-active');
+        window.setTimeout(() => { overlay.remove(); document.querySelector('#experience')?.scrollIntoView({behavior: reduced ? 'auto' : 'smooth'}); }, reduced ? 0 : 1050);
+      }
+      function advance() {
+        if (current < scenes.length - 1) { current++; render(); schedule(); }
+        else finish();
+      }
+      function schedule() {
+        if (timer) clearTimeout(timer);
+        if (!reduced && current < scenes.length - 1) timer = setTimeout(advance, enabled ? 7600 : 4100);
+      }
+      audioToggle.addEventListener('click', () => {
+        enabled = !enabled;
+        audioToggle.setAttribute('aria-pressed', String(enabled));
+        audioToggle.textContent = enabled ? 'Mute voice + sound' : 'Enable voice + sound';
+        audioNote.textContent = enabled ? 'Primary voice · faint shadow narration · low ambience' : 'Optional · starts only when you choose';
+        if (enabled) {
+          startAmbience();
+          if (!('speechSynthesis' in window)) audioNote.textContent = 'Voice unavailable in this browser · ambience only';
+          soundPulse(); speakScene();
+        } else {
+          stopSpeech();
+          if (ambience && audioContext) ambience.gain.setTargetAtTime(0, audioContext.currentTime, .15);
+        }
+      });
+      next.addEventListener('click', advance);
+      enter.addEventListener('click', finish);
+      skip.addEventListener('click', finish);
+      overlay.addEventListener('keydown', event => { if (event.key === 'Escape') finish(); if (event.key === 'Enter' && event.target === overlay) advance(); });
+      document.body.classList.add('intro-active');
+      overlay.classList.add('active');
+      render();
+      schedule();
+    })();
+  </script>
+</body>
+</html>+price.toFixed(2)+' per read · Owner receives '+(Number(item.share)||0)+'% (
+        $('read-count').textContent=String(reads.length);
+        const total=reads.reduce((sum,r)=>sum+r.ownerShare,0);
+        $('owner-earnings').textContent='
+      if (!overlay) return;
+      const scenes = [...overlay.querySelectorAll('[data-scene]')];
+      const bars = [...overlay.querySelectorAll('#arrival-progress i')];
+      const next = document.getElementById('arrival-next');
+      const enter = document.getElementById('arrival-enter');
+      const skip = document.getElementById('arrival-skip');
+      const audioToggle = document.getElementById('arrival-audio-toggle');
+      const audioNote = document.getElementById('arrival-audio-note');
+      const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const lines = [
+        'Pssst… who are you?',
+        'You are more than a name.',
+        'Not everyone needs to know everything.',
+        'Being known is not being exposed.',
+        'Your identity. Your terms.',
+        'Your data. Your control.'
+      ];
+      const narration = 'says the voice in the dark.';
+      let current = 0, timer = null, enabled = false, audioContext = null, ambience = null;
+      let speechToken = 0;
+      function stopSpeech() {
+        speechToken++;
+        if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+      }
+      function soundPulse() {
+        if (!audioContext || audioContext.state !== 'running') return;
+        const now = audioContext.currentTime;
+        const osc = audioContext.createOscillator();
+        const gain = audioContext.createGain();
+        const filter = audioContext.createBiquadFilter();
+        osc.type = 'sine'; osc.frequency.setValueAtTime(82, now);
+        osc.frequency.exponentialRampToValueAtTime(43, now + .65);
+        filter.type = 'lowpass'; filter.frequency.value = 180;
+        gain.gain.setValueAtTime(.0001, now);
+        gain.gain.exponentialRampToValueAtTime(.10, now + .06);
+        gain.gain.exponentialRampToValueAtTime(.0001, now + .85);
+        osc.connect(filter); filter.connect(gain); gain.connect(audioContext.destination);
+        osc.start(now); osc.stop(now + .9);
+      }
+      function startAmbience() {
+        if (!audioContext) {
+          const Ctx = window.AudioContext || window.webkitAudioContext;
+          if (!Ctx) return;
+          audioContext = new Ctx();
+          const osc = audioContext.createOscillator();
+          const gain = audioContext.createGain();
+          const filter = audioContext.createBiquadFilter();
+          osc.type = 'sine'; osc.frequency.value = 48;
+          filter.type = 'lowpass'; filter.frequency.value = 95;
+          gain.gain.value = .018;
+          osc.connect(filter); filter.connect(gain); gain.connect(audioContext.destination);
+          osc.start(); ambience = gain;
+        }
+        if (audioContext.state === 'suspended') audioContext.resume();
+        if (ambience) ambience.gain.setTargetAtTime(.018, audioContext.currentTime, .35);
+      }
+      function speakScene() {
+        if (!enabled || !('speechSynthesis' in window)) return;
+        stopSpeech();
+        const token = speechToken;
+        const primary = new SpeechSynthesisUtterance(lines[current]);
+        const voices = window.speechSynthesis.getVoices();
+        const preferred = voices.find(v => /en-US/i.test(v.lang) && /natural|premium|enhanced/i.test(v.name))
+          || voices.find(v => /en-US/i.test(v.lang)) || voices.find(v => /^en/i.test(v.lang));
+        if (preferred) primary.voice = preferred;
+        primary.rate = .88; primary.pitch = .82; primary.volume = 1;
+        primary.onend = () => {
+          if (!enabled || token !== speechToken) return;
+          const aside = new SpeechSynthesisUtterance(narration);
+          const alternate = voices.find(v => v !== preferred && /en/i.test(v.lang));
+          if (alternate) aside.voice = alternate;
+          else if (preferred) aside.voice = preferred;
+          aside.rate = .98; aside.pitch = .66; aside.volume = .34;
+          window.speechSynthesis.speak(aside);
+        };
+        window.speechSynthesis.speak(primary);
+      }
+      function render() {
+        scenes.forEach((scene, i) => scene.classList.toggle('current', i === current));
+        bars.forEach((bar, i) => { bar.classList.toggle('done', i < current); bar.classList.toggle('current', i === current); });
+        next.textContent = current === scenes.length - 1 ? 'Enter Profiles' : 'Continue';
+        enter.hidden = current === scenes.length - 1;
+        if (enabled) { soundPulse(); speakScene(); }
+      }
+      function finish() {
+        if (timer) clearTimeout(timer);
+        stopSpeech();
+        if (ambience) ambience.gain.setTargetAtTime(0, audioContext.currentTime, .18);
+        overlay.classList.add('leaving');
+        document.body.classList.remove('intro-active');
+        window.setTimeout(() => { overlay.remove(); document.querySelector('#experience')?.scrollIntoView({behavior: reduced ? 'auto' : 'smooth'}); }, reduced ? 0 : 1050);
+      }
+      function advance() {
+        if (current < scenes.length - 1) { current++; render(); schedule(); }
+        else finish();
+      }
+      function schedule() {
+        if (timer) clearTimeout(timer);
+        if (!reduced && current < scenes.length - 1) timer = setTimeout(advance, enabled ? 7600 : 4100);
+      }
+      audioToggle.addEventListener('click', () => {
+        enabled = !enabled;
+        audioToggle.setAttribute('aria-pressed', String(enabled));
+        audioToggle.textContent = enabled ? 'Mute voice + sound' : 'Enable voice + sound';
+        audioNote.textContent = enabled ? 'Primary voice · faint shadow narration · low ambience' : 'Optional · starts only when you choose';
+        if (enabled) {
+          startAmbience();
+          if (!('speechSynthesis' in window)) audioNote.textContent = 'Voice unavailable in this browser · ambience only';
+          soundPulse(); speakScene();
+        } else {
+          stopSpeech();
+          if (ambience && audioContext) ambience.gain.setTargetAtTime(0, audioContext.currentTime, .15);
+        }
+      });
+      next.addEventListener('click', advance);
+      enter.addEventListener('click', finish);
+      skip.addEventListener('click', finish);
+      overlay.addEventListener('keydown', event => { if (event.key === 'Escape') finish(); if (event.key === 'Enter' && event.target === overlay) advance(); });
+      document.body.classList.add('intro-active');
+      overlay.classList.add('active');
+      render();
+      schedule();
+    })();
+  </script>
+</body>
+</html>+total.toFixed(2);
+        const ledger=$('read-ledger'); ledger.replaceChildren();
+        if(!reads.length){const p=document.createElement('div');p.className='ledger-empty';p.textContent='No reads yet. Successful reads will appear here; denied requests are not counted as reads.';ledger.append(p);return;}
+        reads.slice().reverse().forEach(r=>{
+          const row=document.createElement('div');row.className='ledger-row';
+          const detail=document.createElement('span'), value=document.createElement('b'), name=document.createElement('strong'), meta=document.createElement('small');
+          name.textContent=r.reader+' read “'+r.label+'”';meta.textContent=r.purpose+' · '+r.when;detail.append(name,meta);value.textContent=r.price>0?'
+      if (!overlay) return;
+      const scenes = [...overlay.querySelectorAll('[data-scene]')];
+      const bars = [...overlay.querySelectorAll('#arrival-progress i')];
+      const next = document.getElementById('arrival-next');
+      const enter = document.getElementById('arrival-enter');
+      const skip = document.getElementById('arrival-skip');
+      const audioToggle = document.getElementById('arrival-audio-toggle');
+      const audioNote = document.getElementById('arrival-audio-note');
+      const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const lines = [
+        'Pssst… who are you?',
+        'You are more than a name.',
+        'Not everyone needs to know everything.',
+        'Being known is not being exposed.',
+        'Your identity. Your terms.',
+        'Your data. Your control.'
+      ];
+      const narration = 'says the voice in the dark.';
+      let current = 0, timer = null, enabled = false, audioContext = null, ambience = null;
+      let speechToken = 0;
+      function stopSpeech() {
+        speechToken++;
+        if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+      }
+      function soundPulse() {
+        if (!audioContext || audioContext.state !== 'running') return;
+        const now = audioContext.currentTime;
+        const osc = audioContext.createOscillator();
+        const gain = audioContext.createGain();
+        const filter = audioContext.createBiquadFilter();
+        osc.type = 'sine'; osc.frequency.setValueAtTime(82, now);
+        osc.frequency.exponentialRampToValueAtTime(43, now + .65);
+        filter.type = 'lowpass'; filter.frequency.value = 180;
+        gain.gain.setValueAtTime(.0001, now);
+        gain.gain.exponentialRampToValueAtTime(.10, now + .06);
+        gain.gain.exponentialRampToValueAtTime(.0001, now + .85);
+        osc.connect(filter); filter.connect(gain); gain.connect(audioContext.destination);
+        osc.start(now); osc.stop(now + .9);
+      }
+      function startAmbience() {
+        if (!audioContext) {
+          const Ctx = window.AudioContext || window.webkitAudioContext;
+          if (!Ctx) return;
+          audioContext = new Ctx();
+          const osc = audioContext.createOscillator();
+          const gain = audioContext.createGain();
+          const filter = audioContext.createBiquadFilter();
+          osc.type = 'sine'; osc.frequency.value = 48;
+          filter.type = 'lowpass'; filter.frequency.value = 95;
+          gain.gain.value = .018;
+          osc.connect(filter); filter.connect(gain); gain.connect(audioContext.destination);
+          osc.start(); ambience = gain;
+        }
+        if (audioContext.state === 'suspended') audioContext.resume();
+        if (ambience) ambience.gain.setTargetAtTime(.018, audioContext.currentTime, .35);
+      }
+      function speakScene() {
+        if (!enabled || !('speechSynthesis' in window)) return;
+        stopSpeech();
+        const token = speechToken;
+        const primary = new SpeechSynthesisUtterance(lines[current]);
+        const voices = window.speechSynthesis.getVoices();
+        const preferred = voices.find(v => /en-US/i.test(v.lang) && /natural|premium|enhanced/i.test(v.name))
+          || voices.find(v => /en-US/i.test(v.lang)) || voices.find(v => /^en/i.test(v.lang));
+        if (preferred) primary.voice = preferred;
+        primary.rate = .88; primary.pitch = .82; primary.volume = 1;
+        primary.onend = () => {
+          if (!enabled || token !== speechToken) return;
+          const aside = new SpeechSynthesisUtterance(narration);
+          const alternate = voices.find(v => v !== preferred && /en/i.test(v.lang));
+          if (alternate) aside.voice = alternate;
+          else if (preferred) aside.voice = preferred;
+          aside.rate = .98; aside.pitch = .66; aside.volume = .34;
+          window.speechSynthesis.speak(aside);
+        };
+        window.speechSynthesis.speak(primary);
+      }
+      function render() {
+        scenes.forEach((scene, i) => scene.classList.toggle('current', i === current));
+        bars.forEach((bar, i) => { bar.classList.toggle('done', i < current); bar.classList.toggle('current', i === current); });
+        next.textContent = current === scenes.length - 1 ? 'Enter Profiles' : 'Continue';
+        enter.hidden = current === scenes.length - 1;
+        if (enabled) { soundPulse(); speakScene(); }
+      }
+      function finish() {
+        if (timer) clearTimeout(timer);
+        stopSpeech();
+        if (ambience) ambience.gain.setTargetAtTime(0, audioContext.currentTime, .18);
+        overlay.classList.add('leaving');
+        document.body.classList.remove('intro-active');
+        window.setTimeout(() => { overlay.remove(); document.querySelector('#experience')?.scrollIntoView({behavior: reduced ? 'auto' : 'smooth'}); }, reduced ? 0 : 1050);
+      }
+      function advance() {
+        if (current < scenes.length - 1) { current++; render(); schedule(); }
+        else finish();
+      }
+      function schedule() {
+        if (timer) clearTimeout(timer);
+        if (!reduced && current < scenes.length - 1) timer = setTimeout(advance, enabled ? 7600 : 4100);
+      }
+      audioToggle.addEventListener('click', () => {
+        enabled = !enabled;
+        audioToggle.setAttribute('aria-pressed', String(enabled));
+        audioToggle.textContent = enabled ? 'Mute voice + sound' : 'Enable voice + sound';
+        audioNote.textContent = enabled ? 'Primary voice · faint shadow narration · low ambience' : 'Optional · starts only when you choose';
+        if (enabled) {
+          startAmbience();
+          if (!('speechSynthesis' in window)) audioNote.textContent = 'Voice unavailable in this browser · ambience only';
+          soundPulse(); speakScene();
+        } else {
+          stopSpeech();
+          if (ambience && audioContext) ambience.gain.setTargetAtTime(0, audioContext.currentTime, .15);
+        }
+      });
+      next.addEventListener('click', advance);
+      enter.addEventListener('click', finish);
+      skip.addEventListener('click', finish);
+      overlay.addEventListener('keydown', event => { if (event.key === 'Escape') finish(); if (event.key === 'Enter' && event.target === overlay) advance(); });
+      document.body.classList.add('intro-active');
+      overlay.classList.add('active');
+      render();
+      schedule();
+    })();
+  </script>
+</body>
+</html>+r.ownerShare.toFixed(2)+' owner share':'FREE';
+          row.append(detail,value);ledger.append(row);
+        });
+      }
+      $('request-read').addEventListener('click',()=>{
+        const item=selectedItem();
+        if(!item){$('access-output').textContent='Select or create a data item first.';return;}
+        const kind=$('reader-kind').value, reader=$('reader-name').value.trim()||'Unidentified reader';
+        const affiliation=$('reader-affiliation').value.trim();
+        const refusedKey=reader.toLowerCase();
+        if(kind==='blocked'||refused.has(refusedKey)){$('access-output').textContent='ACCESS REFUSED. The owner has denied this reader. Payment or group membership cannot override that decision.';return;}
+        let allowed=false, price=0, reason='';
+        if(item.rule==='public'){allowed=true;reason='Public claim · free access';}
+        else if(item.rule==='private'){reason='Private claim · no reader permission has been granted.';}
+        else if(item.rule==='group'){allowed=kind==='group'&&affiliation.toLowerCase()===item.audience.toLowerCase();reason=allowed?'Matching group membership':'The reader is not an eligible member of '+item.audience+'.';}
+        else if(item.rule==='person'){allowed=kind==='person'&&reader.toLowerCase()===item.audience.toLowerCase();reason=allowed?'Exact named-person permission':'Only '+item.audience+' is authorized to read this claim.';}
+        else if(item.rule==='paid'){
+          reason='Paid offer · restricted to an approved buyer.';
+          if(kind==='buyer'&&$('reader-consent').checked){allowed=true;price=item.price;reason='Buyer accepted the displayed terms.';}
+          else if(kind==='buyer')reason='No read: the buyer has not knowingly accepted the data-use notice and price.';
+        }
+        if(!allowed){$('access-output').textContent='ACCESS NOT GRANTED. '+reason+' The owner can change the rule or explicitly authorize a different reader.';return;}
+        const ownerShare=price*(item.share/100), platformShare=price-ownerShare;
+        reads.push({reader,label:item.label,purpose:item.rule==='paid'?'Paid data access · purpose disclosed':'Owner-authorized '+item.rule+' access',price,ownerShare,platformShare,when:new Date().toLocaleTimeString()});
+        renderLedger();
+        $('access-output').textContent='READ PERMITTED. '+reason+(price>0?' Price: 
+      if (!overlay) return;
+      const scenes = [...overlay.querySelectorAll('[data-scene]')];
+      const bars = [...overlay.querySelectorAll('#arrival-progress i')];
+      const next = document.getElementById('arrival-next');
+      const enter = document.getElementById('arrival-enter');
+      const skip = document.getElementById('arrival-skip');
+      const audioToggle = document.getElementById('arrival-audio-toggle');
+      const audioNote = document.getElementById('arrival-audio-note');
+      const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const lines = [
+        'Pssst… who are you?',
+        'You are more than a name.',
+        'Not everyone needs to know everything.',
+        'Being known is not being exposed.',
+        'Your identity. Your terms.',
+        'Your data. Your control.'
+      ];
+      const narration = 'says the voice in the dark.';
+      let current = 0, timer = null, enabled = false, audioContext = null, ambience = null;
+      let speechToken = 0;
+      function stopSpeech() {
+        speechToken++;
+        if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+      }
+      function soundPulse() {
+        if (!audioContext || audioContext.state !== 'running') return;
+        const now = audioContext.currentTime;
+        const osc = audioContext.createOscillator();
+        const gain = audioContext.createGain();
+        const filter = audioContext.createBiquadFilter();
+        osc.type = 'sine'; osc.frequency.setValueAtTime(82, now);
+        osc.frequency.exponentialRampToValueAtTime(43, now + .65);
+        filter.type = 'lowpass'; filter.frequency.value = 180;
+        gain.gain.setValueAtTime(.0001, now);
+        gain.gain.exponentialRampToValueAtTime(.10, now + .06);
+        gain.gain.exponentialRampToValueAtTime(.0001, now + .85);
+        osc.connect(filter); filter.connect(gain); gain.connect(audioContext.destination);
+        osc.start(now); osc.stop(now + .9);
+      }
+      function startAmbience() {
+        if (!audioContext) {
+          const Ctx = window.AudioContext || window.webkitAudioContext;
+          if (!Ctx) return;
+          audioContext = new Ctx();
+          const osc = audioContext.createOscillator();
+          const gain = audioContext.createGain();
+          const filter = audioContext.createBiquadFilter();
+          osc.type = 'sine'; osc.frequency.value = 48;
+          filter.type = 'lowpass'; filter.frequency.value = 95;
+          gain.gain.value = .018;
+          osc.connect(filter); filter.connect(gain); gain.connect(audioContext.destination);
+          osc.start(); ambience = gain;
+        }
+        if (audioContext.state === 'suspended') audioContext.resume();
+        if (ambience) ambience.gain.setTargetAtTime(.018, audioContext.currentTime, .35);
+      }
+      function speakScene() {
+        if (!enabled || !('speechSynthesis' in window)) return;
+        stopSpeech();
+        const token = speechToken;
+        const primary = new SpeechSynthesisUtterance(lines[current]);
+        const voices = window.speechSynthesis.getVoices();
+        const preferred = voices.find(v => /en-US/i.test(v.lang) && /natural|premium|enhanced/i.test(v.name))
+          || voices.find(v => /en-US/i.test(v.lang)) || voices.find(v => /^en/i.test(v.lang));
+        if (preferred) primary.voice = preferred;
+        primary.rate = .88; primary.pitch = .82; primary.volume = 1;
+        primary.onend = () => {
+          if (!enabled || token !== speechToken) return;
+          const aside = new SpeechSynthesisUtterance(narration);
+          const alternate = voices.find(v => v !== preferred && /en/i.test(v.lang));
+          if (alternate) aside.voice = alternate;
+          else if (preferred) aside.voice = preferred;
+          aside.rate = .98; aside.pitch = .66; aside.volume = .34;
+          window.speechSynthesis.speak(aside);
+        };
+        window.speechSynthesis.speak(primary);
+      }
+      function render() {
+        scenes.forEach((scene, i) => scene.classList.toggle('current', i === current));
+        bars.forEach((bar, i) => { bar.classList.toggle('done', i < current); bar.classList.toggle('current', i === current); });
+        next.textContent = current === scenes.length - 1 ? 'Enter Profiles' : 'Continue';
+        enter.hidden = current === scenes.length - 1;
+        if (enabled) { soundPulse(); speakScene(); }
+      }
+      function finish() {
+        if (timer) clearTimeout(timer);
+        stopSpeech();
+        if (ambience) ambience.gain.setTargetAtTime(0, audioContext.currentTime, .18);
+        overlay.classList.add('leaving');
+        document.body.classList.remove('intro-active');
+        window.setTimeout(() => { overlay.remove(); document.querySelector('#experience')?.scrollIntoView({behavior: reduced ? 'auto' : 'smooth'}); }, reduced ? 0 : 1050);
+      }
+      function advance() {
+        if (current < scenes.length - 1) { current++; render(); schedule(); }
+        else finish();
+      }
+      function schedule() {
+        if (timer) clearTimeout(timer);
+        if (!reduced && current < scenes.length - 1) timer = setTimeout(advance, enabled ? 7600 : 4100);
+      }
+      audioToggle.addEventListener('click', () => {
+        enabled = !enabled;
+        audioToggle.setAttribute('aria-pressed', String(enabled));
+        audioToggle.textContent = enabled ? 'Mute voice + sound' : 'Enable voice + sound';
+        audioNote.textContent = enabled ? 'Primary voice · faint shadow narration · low ambience' : 'Optional · starts only when you choose';
+        if (enabled) {
+          startAmbience();
+          if (!('speechSynthesis' in window)) audioNote.textContent = 'Voice unavailable in this browser · ambience only';
+          soundPulse(); speakScene();
+        } else {
+          stopSpeech();
+          if (ambience && audioContext) ambience.gain.setTargetAtTime(0, audioContext.currentTime, .15);
+        }
+      });
+      next.addEventListener('click', advance);
+      enter.addEventListener('click', finish);
+      skip.addEventListener('click', finish);
+      overlay.addEventListener('keydown', event => { if (event.key === 'Escape') finish(); if (event.key === 'Enter' && event.target === overlay) advance(); });
+      document.body.classList.add('intro-active');
+      overlay.classList.add('active');
+      render();
+      schedule();
+    })();
+  </script>
+</body>
+</html>+price.toFixed(2)+'. Owner share: 
+      if (!overlay) return;
+      const scenes = [...overlay.querySelectorAll('[data-scene]')];
+      const bars = [...overlay.querySelectorAll('#arrival-progress i')];
+      const next = document.getElementById('arrival-next');
+      const enter = document.getElementById('arrival-enter');
+      const skip = document.getElementById('arrival-skip');
+      const audioToggle = document.getElementById('arrival-audio-toggle');
+      const audioNote = document.getElementById('arrival-audio-note');
+      const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const lines = [
+        'Pssst… who are you?',
+        'You are more than a name.',
+        'Not everyone needs to know everything.',
+        'Being known is not being exposed.',
+        'Your identity. Your terms.',
+        'Your data. Your control.'
+      ];
+      const narration = 'says the voice in the dark.';
+      let current = 0, timer = null, enabled = false, audioContext = null, ambience = null;
+      let speechToken = 0;
+      function stopSpeech() {
+        speechToken++;
+        if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+      }
+      function soundPulse() {
+        if (!audioContext || audioContext.state !== 'running') return;
+        const now = audioContext.currentTime;
+        const osc = audioContext.createOscillator();
+        const gain = audioContext.createGain();
+        const filter = audioContext.createBiquadFilter();
+        osc.type = 'sine'; osc.frequency.setValueAtTime(82, now);
+        osc.frequency.exponentialRampToValueAtTime(43, now + .65);
+        filter.type = 'lowpass'; filter.frequency.value = 180;
+        gain.gain.setValueAtTime(.0001, now);
+        gain.gain.exponentialRampToValueAtTime(.10, now + .06);
+        gain.gain.exponentialRampToValueAtTime(.0001, now + .85);
+        osc.connect(filter); filter.connect(gain); gain.connect(audioContext.destination);
+        osc.start(now); osc.stop(now + .9);
+      }
+      function startAmbience() {
+        if (!audioContext) {
+          const Ctx = window.AudioContext || window.webkitAudioContext;
+          if (!Ctx) return;
+          audioContext = new Ctx();
+          const osc = audioContext.createOscillator();
+          const gain = audioContext.createGain();
+          const filter = audioContext.createBiquadFilter();
+          osc.type = 'sine'; osc.frequency.value = 48;
+          filter.type = 'lowpass'; filter.frequency.value = 95;
+          gain.gain.value = .018;
+          osc.connect(filter); filter.connect(gain); gain.connect(audioContext.destination);
+          osc.start(); ambience = gain;
+        }
+        if (audioContext.state === 'suspended') audioContext.resume();
+        if (ambience) ambience.gain.setTargetAtTime(.018, audioContext.currentTime, .35);
+      }
+      function speakScene() {
+        if (!enabled || !('speechSynthesis' in window)) return;
+        stopSpeech();
+        const token = speechToken;
+        const primary = new SpeechSynthesisUtterance(lines[current]);
+        const voices = window.speechSynthesis.getVoices();
+        const preferred = voices.find(v => /en-US/i.test(v.lang) && /natural|premium|enhanced/i.test(v.name))
+          || voices.find(v => /en-US/i.test(v.lang)) || voices.find(v => /^en/i.test(v.lang));
+        if (preferred) primary.voice = preferred;
+        primary.rate = .88; primary.pitch = .82; primary.volume = 1;
+        primary.onend = () => {
+          if (!enabled || token !== speechToken) return;
+          const aside = new SpeechSynthesisUtterance(narration);
+          const alternate = voices.find(v => v !== preferred && /en/i.test(v.lang));
+          if (alternate) aside.voice = alternate;
+          else if (preferred) aside.voice = preferred;
+          aside.rate = .98; aside.pitch = .66; aside.volume = .34;
+          window.speechSynthesis.speak(aside);
+        };
+        window.speechSynthesis.speak(primary);
+      }
+      function render() {
+        scenes.forEach((scene, i) => scene.classList.toggle('current', i === current));
+        bars.forEach((bar, i) => { bar.classList.toggle('done', i < current); bar.classList.toggle('current', i === current); });
+        next.textContent = current === scenes.length - 1 ? 'Enter Profiles' : 'Continue';
+        enter.hidden = current === scenes.length - 1;
+        if (enabled) { soundPulse(); speakScene(); }
+      }
+      function finish() {
+        if (timer) clearTimeout(timer);
+        stopSpeech();
+        if (ambience) ambience.gain.setTargetAtTime(0, audioContext.currentTime, .18);
+        overlay.classList.add('leaving');
+        document.body.classList.remove('intro-active');
+        window.setTimeout(() => { overlay.remove(); document.querySelector('#experience')?.scrollIntoView({behavior: reduced ? 'auto' : 'smooth'}); }, reduced ? 0 : 1050);
+      }
+      function advance() {
+        if (current < scenes.length - 1) { current++; render(); schedule(); }
+        else finish();
+      }
+      function schedule() {
+        if (timer) clearTimeout(timer);
+        if (!reduced && current < scenes.length - 1) timer = setTimeout(advance, enabled ? 7600 : 4100);
+      }
+      audioToggle.addEventListener('click', () => {
+        enabled = !enabled;
+        audioToggle.setAttribute('aria-pressed', String(enabled));
+        audioToggle.textContent = enabled ? 'Mute voice + sound' : 'Enable voice + sound';
+        audioNote.textContent = enabled ? 'Primary voice · faint shadow narration · low ambience' : 'Optional · starts only when you choose';
+        if (enabled) {
+          startAmbience();
+          if (!('speechSynthesis' in window)) audioNote.textContent = 'Voice unavailable in this browser · ambience only';
+          soundPulse(); speakScene();
+        } else {
+          stopSpeech();
+          if (ambience && audioContext) ambience.gain.setTargetAtTime(0, audioContext.currentTime, .15);
+        }
+      });
+      next.addEventListener('click', advance);
+      enter.addEventListener('click', finish);
+      skip.addEventListener('click', finish);
+      overlay.addEventListener('keydown', event => { if (event.key === 'Escape') finish(); if (event.key === 'Enter' && event.target === overlay) advance(); });
+      document.body.classList.add('intro-active');
+      overlay.classList.add('active');
+      render();
+      schedule();
+    })();
+  </script>
+</body>
+</html>+ownerShare.toFixed(2)+'. Remaining share: 
+      if (!overlay) return;
+      const scenes = [...overlay.querySelectorAll('[data-scene]')];
+      const bars = [...overlay.querySelectorAll('#arrival-progress i')];
+      const next = document.getElementById('arrival-next');
+      const enter = document.getElementById('arrival-enter');
+      const skip = document.getElementById('arrival-skip');
+      const audioToggle = document.getElementById('arrival-audio-toggle');
+      const audioNote = document.getElementById('arrival-audio-note');
+      const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const lines = [
+        'Pssst… who are you?',
+        'You are more than a name.',
+        'Not everyone needs to know everything.',
+        'Being known is not being exposed.',
+        'Your identity. Your terms.',
+        'Your data. Your control.'
+      ];
+      const narration = 'says the voice in the dark.';
+      let current = 0, timer = null, enabled = false, audioContext = null, ambience = null;
+      let speechToken = 0;
+      function stopSpeech() {
+        speechToken++;
+        if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+      }
+      function soundPulse() {
+        if (!audioContext || audioContext.state !== 'running') return;
+        const now = audioContext.currentTime;
+        const osc = audioContext.createOscillator();
+        const gain = audioContext.createGain();
+        const filter = audioContext.createBiquadFilter();
+        osc.type = 'sine'; osc.frequency.setValueAtTime(82, now);
+        osc.frequency.exponentialRampToValueAtTime(43, now + .65);
+        filter.type = 'lowpass'; filter.frequency.value = 180;
+        gain.gain.setValueAtTime(.0001, now);
+        gain.gain.exponentialRampToValueAtTime(.10, now + .06);
+        gain.gain.exponentialRampToValueAtTime(.0001, now + .85);
+        osc.connect(filter); filter.connect(gain); gain.connect(audioContext.destination);
+        osc.start(now); osc.stop(now + .9);
+      }
+      function startAmbience() {
+        if (!audioContext) {
+          const Ctx = window.AudioContext || window.webkitAudioContext;
+          if (!Ctx) return;
+          audioContext = new Ctx();
+          const osc = audioContext.createOscillator();
+          const gain = audioContext.createGain();
+          const filter = audioContext.createBiquadFilter();
+          osc.type = 'sine'; osc.frequency.value = 48;
+          filter.type = 'lowpass'; filter.frequency.value = 95;
+          gain.gain.value = .018;
+          osc.connect(filter); filter.connect(gain); gain.connect(audioContext.destination);
+          osc.start(); ambience = gain;
+        }
+        if (audioContext.state === 'suspended') audioContext.resume();
+        if (ambience) ambience.gain.setTargetAtTime(.018, audioContext.currentTime, .35);
+      }
+      function speakScene() {
+        if (!enabled || !('speechSynthesis' in window)) return;
+        stopSpeech();
+        const token = speechToken;
+        const primary = new SpeechSynthesisUtterance(lines[current]);
+        const voices = window.speechSynthesis.getVoices();
+        const preferred = voices.find(v => /en-US/i.test(v.lang) && /natural|premium|enhanced/i.test(v.name))
+          || voices.find(v => /en-US/i.test(v.lang)) || voices.find(v => /^en/i.test(v.lang));
+        if (preferred) primary.voice = preferred;
+        primary.rate = .88; primary.pitch = .82; primary.volume = 1;
+        primary.onend = () => {
+          if (!enabled || token !== speechToken) return;
+          const aside = new SpeechSynthesisUtterance(narration);
+          const alternate = voices.find(v => v !== preferred && /en/i.test(v.lang));
+          if (alternate) aside.voice = alternate;
+          else if (preferred) aside.voice = preferred;
+          aside.rate = .98; aside.pitch = .66; aside.volume = .34;
+          window.speechSynthesis.speak(aside);
+        };
+        window.speechSynthesis.speak(primary);
+      }
+      function render() {
+        scenes.forEach((scene, i) => scene.classList.toggle('current', i === current));
+        bars.forEach((bar, i) => { bar.classList.toggle('done', i < current); bar.classList.toggle('current', i === current); });
+        next.textContent = current === scenes.length - 1 ? 'Enter Profiles' : 'Continue';
+        enter.hidden = current === scenes.length - 1;
+        if (enabled) { soundPulse(); speakScene(); }
+      }
+      function finish() {
+        if (timer) clearTimeout(timer);
+        stopSpeech();
+        if (ambience) ambience.gain.setTargetAtTime(0, audioContext.currentTime, .18);
+        overlay.classList.add('leaving');
+        document.body.classList.remove('intro-active');
+        window.setTimeout(() => { overlay.remove(); document.querySelector('#experience')?.scrollIntoView({behavior: reduced ? 'auto' : 'smooth'}); }, reduced ? 0 : 1050);
+      }
+      function advance() {
+        if (current < scenes.length - 1) { current++; render(); schedule(); }
+        else finish();
+      }
+      function schedule() {
+        if (timer) clearTimeout(timer);
+        if (!reduced && current < scenes.length - 1) timer = setTimeout(advance, enabled ? 7600 : 4100);
+      }
+      audioToggle.addEventListener('click', () => {
+        enabled = !enabled;
+        audioToggle.setAttribute('aria-pressed', String(enabled));
+        audioToggle.textContent = enabled ? 'Mute voice + sound' : 'Enable voice + sound';
+        audioNote.textContent = enabled ? 'Primary voice · faint shadow narration · low ambience' : 'Optional · starts only when you choose';
+        if (enabled) {
+          startAmbience();
+          if (!('speechSynthesis' in window)) audioNote.textContent = 'Voice unavailable in this browser · ambience only';
+          soundPulse(); speakScene();
+        } else {
+          stopSpeech();
+          if (ambience && audioContext) ambience.gain.setTargetAtTime(0, audioContext.currentTime, .15);
+        }
+      });
+      next.addEventListener('click', advance);
+      enter.addEventListener('click', finish);
+      skip.addEventListener('click', finish);
+      overlay.addEventListener('keydown', event => { if (event.key === 'Escape') finish(); if (event.key === 'Enter' && event.target === overlay) advance(); });
+      document.body.classList.add('intro-active');
+      overlay.classList.add('active');
+      render();
+      schedule();
+    })();
+  </script>
+</body>
+</html>+platformShare.toFixed(2)+'.':' No payment or monetization was involved.')+' This successful read has been added to the local ledger.';
+      });
+      $('clear-ledger').addEventListener('click',()=>{reads=[];renderLedger();$('access-output').textContent='The local read ledger has been cleared.';});
+      $('reset-studio').addEventListener('click',()=>{items=seed();selected=1;nextId=5;reads=[];refused.clear();$('reader-consent').checked=false;loadEditor();renderLedger();$('access-output').textContent='The fictional sample profile has been restored. No real data was uploaded or retained.';});
+      // Refusal is deliberately available independently of a paid offer.
+      $('reader-kind').addEventListener('change',()=>{if($('reader-kind').value==='blocked')$('access-output').textContent='This reader is explicitly refused. A payment offer cannot override owner refusal.';});
+      loadEditor();renderLedger();
+    })();
+  </script>
+
+  <script>
+    (() => {
+      const overlay = document.getElementById('arrival');
+      if (!overlay) return;
+      const scenes = [...overlay.querySelectorAll('[data-scene]')];
+      const bars = [...overlay.querySelectorAll('#arrival-progress i')];
+      const next = document.getElementById('arrival-next');
+      const enter = document.getElementById('arrival-enter');
+      const skip = document.getElementById('arrival-skip');
+      const audioToggle = document.getElementById('arrival-audio-toggle');
+      const audioNote = document.getElementById('arrival-audio-note');
+      const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const lines = [
+        'Pssst… who are you?',
+        'You are more than a name.',
+        'Not everyone needs to know everything.',
+        'Being known is not being exposed.',
+        'Your identity. Your terms.',
+        'Your data. Your control.'
+      ];
+      const narration = 'says the voice in the dark.';
+      let current = 0, timer = null, enabled = false, audioContext = null, ambience = null;
+      let speechToken = 0;
+      function stopSpeech() {
+        speechToken++;
+        if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+      }
+      function soundPulse() {
+        if (!audioContext || audioContext.state !== 'running') return;
+        const now = audioContext.currentTime;
+        const osc = audioContext.createOscillator();
+        const gain = audioContext.createGain();
+        const filter = audioContext.createBiquadFilter();
+        osc.type = 'sine'; osc.frequency.setValueAtTime(82, now);
+        osc.frequency.exponentialRampToValueAtTime(43, now + .65);
+        filter.type = 'lowpass'; filter.frequency.value = 180;
+        gain.gain.setValueAtTime(.0001, now);
+        gain.gain.exponentialRampToValueAtTime(.10, now + .06);
+        gain.gain.exponentialRampToValueAtTime(.0001, now + .85);
+        osc.connect(filter); filter.connect(gain); gain.connect(audioContext.destination);
+        osc.start(now); osc.stop(now + .9);
+      }
+      function startAmbience() {
+        if (!audioContext) {
+          const Ctx = window.AudioContext || window.webkitAudioContext;
+          if (!Ctx) return;
+          audioContext = new Ctx();
+          const osc = audioContext.createOscillator();
+          const gain = audioContext.createGain();
+          const filter = audioContext.createBiquadFilter();
+          osc.type = 'sine'; osc.frequency.value = 48;
+          filter.type = 'lowpass'; filter.frequency.value = 95;
+          gain.gain.value = .018;
+          osc.connect(filter); filter.connect(gain); gain.connect(audioContext.destination);
+          osc.start(); ambience = gain;
+        }
+        if (audioContext.state === 'suspended') audioContext.resume();
+        if (ambience) ambience.gain.setTargetAtTime(.018, audioContext.currentTime, .35);
+      }
+      function speakScene() {
+        if (!enabled || !('speechSynthesis' in window)) return;
+        stopSpeech();
+        const token = speechToken;
+        const primary = new SpeechSynthesisUtterance(lines[current]);
+        const voices = window.speechSynthesis.getVoices();
+        const preferred = voices.find(v => /en-US/i.test(v.lang) && /natural|premium|enhanced/i.test(v.name))
+          || voices.find(v => /en-US/i.test(v.lang)) || voices.find(v => /^en/i.test(v.lang));
+        if (preferred) primary.voice = preferred;
+        primary.rate = .88; primary.pitch = .82; primary.volume = 1;
+        primary.onend = () => {
+          if (!enabled || token !== speechToken) return;
+          const aside = new SpeechSynthesisUtterance(narration);
+          const alternate = voices.find(v => v !== preferred && /en/i.test(v.lang));
+          if (alternate) aside.voice = alternate;
+          else if (preferred) aside.voice = preferred;
+          aside.rate = .98; aside.pitch = .66; aside.volume = .34;
+          window.speechSynthesis.speak(aside);
+        };
+        window.speechSynthesis.speak(primary);
+      }
+      function render() {
+        scenes.forEach((scene, i) => scene.classList.toggle('current', i === current));
+        bars.forEach((bar, i) => { bar.classList.toggle('done', i < current); bar.classList.toggle('current', i === current); });
+        next.textContent = current === scenes.length - 1 ? 'Enter Profiles' : 'Continue';
+        enter.hidden = current === scenes.length - 1;
+        if (enabled) { soundPulse(); speakScene(); }
+      }
+      function finish() {
+        if (timer) clearTimeout(timer);
+        stopSpeech();
+        if (ambience) ambience.gain.setTargetAtTime(0, audioContext.currentTime, .18);
+        overlay.classList.add('leaving');
+        document.body.classList.remove('intro-active');
+        window.setTimeout(() => { overlay.remove(); document.querySelector('#experience')?.scrollIntoView({behavior: reduced ? 'auto' : 'smooth'}); }, reduced ? 0 : 1050);
+      }
+      function advance() {
+        if (current < scenes.length - 1) { current++; render(); schedule(); }
+        else finish();
+      }
+      function schedule() {
+        if (timer) clearTimeout(timer);
+        if (!reduced && current < scenes.length - 1) timer = setTimeout(advance, enabled ? 7600 : 4100);
+      }
+      audioToggle.addEventListener('click', () => {
+        enabled = !enabled;
+        audioToggle.setAttribute('aria-pressed', String(enabled));
+        audioToggle.textContent = enabled ? 'Mute voice + sound' : 'Enable voice + sound';
+        audioNote.textContent = enabled ? 'Primary voice · faint shadow narration · low ambience' : 'Optional · starts only when you choose';
+        if (enabled) {
+          startAmbience();
+          if (!('speechSynthesis' in window)) audioNote.textContent = 'Voice unavailable in this browser · ambience only';
+          soundPulse(); speakScene();
+        } else {
+          stopSpeech();
+          if (ambience && audioContext) ambience.gain.setTargetAtTime(0, audioContext.currentTime, .15);
+        }
+      });
+      next.addEventListener('click', advance);
+      enter.addEventListener('click', finish);
+      skip.addEventListener('click', finish);
+      overlay.addEventListener('keydown', event => { if (event.key === 'Escape') finish(); if (event.key === 'Enter' && event.target === overlay) advance(); });
+      document.body.classList.add('intro-active');
+      overlay.classList.add('active');
+      render();
+      schedule();
+    })();
+  </script>
+</body>
+</html>+share.toFixed(2)+'). This is restricted access, not public release. The owner can refuse the read.';
+      }
       function renderLedger(){
         $('read-count').textContent=String(reads.length);
         const total=reads.reduce((sum,r)=>sum+r.ownerShare,0);
