@@ -7,9 +7,68 @@
 <style>
 :root{color-scheme:dark;--bg:#080d17;--panel:#101b2b;--panel2:#15243a;--line:#30445f;--ink:#edf5ff;--muted:#a6b8ce;--cyan:#75e2e8;--violet:#b8a2ff;--gold:#f1cc83;--rose:#ff9eae;--green:#9de0ba;--max:1240px}
 *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:76px}body{margin:0;background:radial-gradient(ellipse at 50% -15%,#263b5d 0,transparent 46rem),var(--bg);color:var(--ink);font:15px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}a{color:var(--cyan)}button,input,select,textarea{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offset:3px}.wrap{width:min(calc(100% - 2rem),var(--max));margin:auto}.top{position:sticky;top:0;z-index:20;background:#080d17ed;backdrop-filter:blur(16px);border-bottom:1px solid #30445f}.nav{min-height:66px;display:flex;align-items:center;justify-content:space-between;gap:1rem}.brand{font-weight:900;letter-spacing:.12em;text-transform:uppercase;font-size:.78rem;color:var(--muted)}.brand b{color:var(--cyan)}.navlinks{display:flex;gap:1rem;flex-wrap:wrap}.navlinks a{font-size:.8rem;color:var(--muted);text-decoration:none}.hero{padding:clamp(4rem,10vw,8rem) 0 4.5rem;position:relative}.eyebrow,.kicker,.micro{font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;font-weight:850;color:var(--cyan)}h1{font-size:clamp(3.3rem,9vw,7.8rem);letter-spacing:-.075em;line-height:.9;margin:1rem 0;max-width:1000px}h1 span{color:var(--violet)}.lead{font-size:clamp(1.05rem,2.4vw,1.35rem);color:#c3d2e5;max-width:800px}.actions{display:flex;gap:.7rem;flex-wrap:wrap;margin-top:1.5rem}.btn{border:1px solid #526b88;border-radius:999px;padding:.7rem 1rem;background:#14243a;color:var(--ink);font-weight:750}.btn.primary{background:var(--cyan);color:#07121b;border-color:var(--cyan)}.btn.danger{border-color:#a65e71;color:#ffc4cd;background:#321b28}.hero-note{color:var(--muted);font-size:.8rem;margin-top:1.3rem}section{padding:4.2rem 0;border-top:1px solid #26364b}.section-head{max-width:820px;margin-bottom:1.8rem}.section-head h2{font-size:clamp(2rem,5vw,4rem);line-height:1;letter-spacing:-.055em;margin:.6rem 0}.section-head p{color:var(--muted);font-size:1.03rem}.console{border:1px solid #465e7c;border-radius:1.3rem;background:linear-gradient(145deg,#14243a,#0a1321 75%);box-shadow:0 24px 80px #0007;overflow:hidden}.console-head{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1rem 1.3rem;border-bottom:1px solid var(--line);flex-wrap:wrap}.console-head strong{letter-spacing:.08em}.console-head small{display:block;color:var(--muted);font-size:.72rem}.local{font-size:.7rem;color:var(--green);border:1px solid #9de0ba66;padding:.3rem .6rem;border-radius:99px}.workspace{display:grid;grid-template-columns:minmax(280px,.82fr) minmax(0,1.5fr)}.rail{padding:1.2rem;border-right:1px solid var(--line);background:#08111e77}.rail-title{font-size:.68rem;letter-spacing:.15em;color:var(--muted);font-weight:850;margin:.4rem 0 .8rem}.navtile{display:flex;width:100%;align-items:center;gap:.7rem;text-align:left;border:1px solid transparent;border-radius:.75rem;background:transparent;color:#c6d4e5;padding:.75rem;margin:.25rem 0}.navtile .glyph{width:30px;height:30px;display:grid;place-items:center;border-radius:.6rem;background:#20324b;color:var(--cyan)}.navtile small{display:block;color:var(--muted);font-size:.68rem}.navtile[aria-pressed=true]{border-color:#75e2e877;background:#193047}.rail-note{font-size:.76rem;color:var(--muted);border-top:1px solid var(--line);padding-top:1rem;margin-top:1rem}.mainpanel{padding:clamp(1rem,3vw,2rem);min-width:0}.panel-title{display:flex;align-items:flex-start;justify-content:space-between;gap:1rem;flex-wrap:wrap}.panel-title h3{font-size:1.45rem;margin:0;letter-spacing:-.035em}.panel-title p{margin:.25rem 0 1rem;color:var(--muted);font-size:.85rem}.pill{border:1px solid #657c98;border-radius:99px;padding:.25rem .6rem;color:var(--gold);font-size:.67rem;white-space:nowrap}.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem}.field{padding:1rem;border:1px solid #334a67;border-radius:.9rem;background:#0d1828;min-width:0}.field.selected{border-color:var(--cyan);box-shadow:inset 0 0 0 1px #75e2e833}.field-top{display:flex;justify-content:space-between;gap:.5rem;align-items:center}.field-name{font-weight:800}.field-value{color:#b9c9dc;font-size:.84rem;min-height:1.8rem;overflow-wrap:anywhere}.tag{font-size:.62rem;text-transform:uppercase;letter-spacing:.08em;border:1px solid #65778c;border-radius:99px;padding:.15rem .45rem;color:var(--rose)}.tag.public{color:var(--green);border-color:#9de0ba66}.tag.market{color:var(--gold);border-color:#f1cc8366}.field-actions{display:flex;gap:.4rem;margin-top:.6rem}.tiny{font-size:.72rem;padding:.35rem .6rem;border:1px solid #465d79;border-radius:99px;background:#14243a;color:var(--ink)}.empty{border:1px dashed #586e89;border-radius:.9rem;padding:1.2rem;color:var(--muted);grid-column:1/-1}.editor{margin-top:1rem;padding:1.1rem;border:1px solid #405773;border-radius:1rem;background:#0b1524}.editor h4{margin:0 0 .8rem}.formgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.7rem}.control{display:grid;gap:.3rem}.control.full{grid-column:1/-1}.control label{font-size:.73rem;color:#bdcde0;font-weight:700}.control input,.control select,.control textarea{width:100%;border:1px solid #435a76;border-radius:.6rem;padding:.65rem .7rem;background:#101e31;color:var(--ink)}.control textarea{min-height:75px;resize:vertical}.hint{font-size:.7rem;color:var(--muted)}.observer-grid{display:grid;grid-template-columns:minmax(210px,.7fr) minmax(0,1.3fr);gap:1rem}.observer-list{display:grid;gap:.45rem}.observer{border:1px solid #3a526e;border-radius:.7rem;padding:.7rem .8rem;text-align:left;background:#0d192a;color:var(--ink)}.observer[aria-pressed=true]{border-color:var(--violet);background:#252440}.observer small{display:block;color:var(--muted);font-size:.68rem}.projection{border:1px solid #425b79;border-radius:1rem;background:radial-gradient(ellipse at 20% 0,#253b58,#0b1524 72%);padding:1.1rem;min-height:250px}.projection-head{display:flex;justify-content:space-between;gap:.5rem;border-bottom:1px solid #40546e;padding-bottom:.8rem}.projection-head strong{font-size:.95rem}.projection-head span{font-size:.65rem;color:var(--green);letter-spacing:.1em}.projection-list{display:grid;gap:.55rem;margin-top:.8rem}.projection-row{display:flex;justify-content:space-between;gap:1rem;padding:.65rem .75rem;border:1px solid #334a67;border-radius:.6rem;background:#ffffff06;font-size:.8rem}.projection-row span{color:var(--muted)}.projection-row em{font-style:normal;color:var(--gold);text-align:right}.coach{margin-top:.8rem;border-left:2px solid var(--cyan);padding:.7rem .85rem;background:#75e2e80d;color:#c5d4e6;font-size:.8rem}.groupcards,.marketcards,.receipts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem}.groupcard,.marketcard,.receipt{border:1px solid #354d6a;border-radius:.9rem;background:#0d1929;padding:1rem}.groupcard h4,.marketcard h4{margin:0 0 .3rem}.groupcard p,.marketcard p,.receipt p{color:var(--muted);font-size:.8rem;margin:.3rem 0}.groupcard .micro,.marketcard .micro{font-size:.62rem}.group-actions{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.7rem}.notice{border:1px solid #776348;border-radius:.8rem;background:#2a241b;padding:.9rem;color:#f0dcb8;font-size:.8rem;margin:1rem 0}.market-price{font-size:1.5rem;font-weight:900;color:var(--gold)}.receipt{border-left:2px solid var(--green)}.receipt strong{font-size:.85rem}.subtabs{display:flex;gap:.45rem;flex-wrap:wrap;margin-bottom:1rem}.subtab{border:1px solid #415a77;border-radius:99px;padding:.5rem .75rem;background:#101e31;color:var(--muted);font-size:.75rem}.subtab[aria-pressed=true]{color:var(--ink);border-color:var(--cyan);background:#183447}.facade{border:1px solid #52627d;border-radius:1rem;overflow:hidden;background:#0a1422}.facade-banner{padding:1.2rem;background:linear-gradient(110deg,#203b55,#30284f);display:flex;justify-content:space-between;align-items:end;gap:1rem}.facade-banner h4{font-size:1.5rem;margin:0}.facade-banner small{color:#d0d9e8}.facade-body{padding:1rem}.facade-item{padding:.7rem;border-bottom:1px solid #30445f;font-size:.82rem}.facade-item:last-child{border:0}.foot{padding:2rem 0 3rem;color:var(--muted);font-size:.8rem;border-top:1px solid var(--line)}@media(max-width:850px){.workspace{grid-template-columns:1fr}.rail{border-right:0;border-bottom:1px solid var(--line)}.rail nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}.navtile{font-size:.72rem;padding:.5rem}.observer-grid{grid-template-columns:1fr}}@media(max-width:560px){.nav{align-items:flex-start;padding:.8rem 0;flex-direction:column}.navlinks{gap:.65rem}.fields,.formgrid,.groupcards,.marketcards,.receipts{grid-template-columns:1fr}.rail nav{grid-template-columns:repeat(2,minmax(0,1fr))}.hero{padding-top:4rem}.field-top{align-items:flex-start}}
+.intro-active .top{opacity:0;pointer-events:none}
+.arrival{position:fixed;inset:0;z-index:1000;display:none;align-items:center;justify-content:center;overflow:hidden;background:#02050b;color:#f3f7ff;isolation:isolate;opacity:1;transition:opacity 1.1s ease,visibility 1.1s ease}
+    .arrival.active{display:flex}.arrival.leaving{opacity:0;visibility:hidden;pointer-events:none}
+    .arrival:before,.arrival:after{content:"";position:absolute;inset:-30%;z-index:-2;pointer-events:none}
+    .arrival:before{background:radial-gradient(ellipse at 50% 52%,#172a46 0,transparent 24%),radial-gradient(ellipse at 20% 15%,#10283b88 0,transparent 38%),radial-gradient(ellipse at 82% 80%,#34204b66 0,transparent 34%);animation:arrival-drift 18s ease-in-out infinite alternate}
+    .arrival:after{inset:0;z-index:-1;background:linear-gradient(180deg,#02050b55,#02050b00 45%,#02050b99),repeating-linear-gradient(0deg,#ffffff05 0 1px,transparent 1px 4px);opacity:.65}
+    .arrival-inner{width:min(90vw,900px);min-height:min(76vh,680px);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:2rem 0;position:relative}
+    .arrival-kicker{position:absolute;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;color:#7890aa;font-size:.65rem;letter-spacing:.22em;text-transform:uppercase}
+    /* The opener uses the two-line message itself as the visual rhythm. */
+    .arrival-title .arrival-white-word,.arrival-title .arrival-purple-word{display:inline-block;transform-origin:center}
+    .arrival-title .arrival-purple-word{color:#a9a0ff}
+    .arrival-scene.current:not([data-scene="5"]) .arrival-white-word{animation:arrival-beat-pulse .82s ease-in-out both}
+    .arrival-scene.current:not([data-scene="5"]) .arrival-purple-word{animation:arrival-beat-pulse .82s 1.02s ease-in-out both}
+    .arrival-scene.current[data-scene="5"] .arrival-white-word{animation:arrival-final-pulse 4.2s ease-in-out infinite}
+    .arrival-scene.current[data-scene="5"] .arrival-purple-word{animation:arrival-final-pulse 4.2s 2.1s ease-in-out infinite}
+    .arrival-copy{min-height:190px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+    .arrival-whisper{font-size:.72rem;letter-spacing:.3em;text-transform:uppercase;color:#85b7c9;margin-bottom:1.1rem;opacity:0;animation:fade-up .8s .2s forwards}
+    .arrival-title{font-size:clamp(2.6rem,8vw,6.7rem);line-height:.98;letter-spacing:-.07em;font-weight:850;margin:0;max-width:900px;text-wrap:balance;text-shadow:0 0 42px #75e2e822}
+    .arrival-sub{font-size:clamp(.95rem,2vw,1.2rem);color:#9fb0c6;max-width:620px;margin:1.2rem auto 0;min-height:3.2em}
+    .arrival-scene{display:none;animation:fade-up .85s both}.arrival-scene.current{display:block}
+    .arrival-progress{display:flex;gap:.45rem;margin:2rem 0 1.2rem;width:min(360px,70vw)}.arrival-progress i{height:2px;flex:1;background:#243247;overflow:hidden;position:relative}.arrival-progress i.done{background:#75e2e8}.arrival-progress i.current:after{content:"";position:absolute;inset:0;background:#75e2e8;transform:scaleX(0);transform-origin:left;animation:progress-fill 3.1s linear forwards}
+    .arrival-actions{display:flex;gap:.7rem;align-items:center;justify-content:center;flex-wrap:wrap}.arrival-button{border:1px solid #54718d;border-radius:999px;background:#11243a;color:#eaf6ff;padding:.78rem 1.25rem;font-weight:800;cursor:pointer}.arrival-button.primary{background:#75e2e8;color:#06111b;border-color:#75e2e8}.arrival-button.text{border-color:transparent;background:transparent;color:#8297b1;font-size:.78rem;font-weight:600}.arrival-button:hover{filter:brightness(1.15)}
+    .arrival-skip{position:absolute;bottom:0;right:0;color:#7890aa;background:transparent;border:0;padding:.7rem;cursor:pointer;font:inherit;font-size:.75rem;letter-spacing:.08em}
+    .arrival-audio{display:flex;align-items:center;gap:3px;height:18px;margin:1.1rem auto 0;opacity:.65}.arrival-audio i{display:block;width:2px;height:4px;border-radius:4px;background:#75e2e8;animation:wave 1.1s ease-in-out infinite alternate}.arrival-audio i:nth-child(2n){animation-delay:-.3s}.arrival-audio i:nth-child(3n){animation-delay:-.7s}
+    .arrival-exit{animation:fade-up .7s both}.topbar{transition:opacity .8s ease}.intro-active .topbar{opacity:0;pointer-events:none}
+    @keyframes fade-up{from{opacity:0;transform:translateY(18px);filter:blur(5px)}to{opacity:1;transform:translateY(0);filter:blur(0)}}
+    @keyframes arrival-beat-pulse{0%,100%{transform:scale(1)}42%{transform:scale(1.065)}}@keyframes arrival-final-pulse{0%,12%,100%{transform:scale(1)}6%{transform:scale(1.065)}}@keyframes wave{to{height:16px;opacity:.35}}@keyframes progress-fill{to{transform:scaleX(1)}}@keyframes arrival-drift{to{transform:translate3d(2%, -2%,0) scale(1.08)}}
+    @media(prefers-reduced-motion:reduce){.arrival *,.arrival:before,.arrival:after{animation:none!important;transition:none!important}.arrival-scene.current{opacity:1}}
+    @media(max-width:560px){.arrival-inner{min-height:88vh}.arrival-copy{min-height:220px}.arrival-kicker{font-size:.55rem}}
+
+    /* Opt-in voice performance and generated ambience. */
+    .arrival-sound{display:flex;justify-content:center;align-items:center;gap:.65rem;margin-top:.8rem}
+    .arrival-sound button{border:1px solid #344b66;border-radius:999px;background:#091321;color:#9eb4cc;padding:.48rem .85rem;font:600 .72rem system-ui;letter-spacing:.06em;cursor:pointer}
+    .arrival-sound button[aria-pressed=true]{border-color:#75e2e8;color:#bffaff}
+    .arrival-sound-note{font-size:.66rem;color:#657c98}
+    .arrival-narration{font-size:.72rem;letter-spacing:.13em;text-transform:uppercase;color:#7890aa;margin-top:.9rem;opacity:.8}
+    @media(prefers-reduced-motion:reduce){.arrival-audio i{animation:none}}
+
+  
 </style>
 </head>
 <body>
+
+  <div class="arrival" id="arrival" aria-label="Profiles introduction" aria-modal="true" role="dialog">
+    <div class="arrival-inner">
+      <div class="arrival-kicker"><span>THE SINGULARITY WORKSHOP</span><span>AN ENCOUNTER IN IDENTITY</span></div>
+      <div class="arrival-copy" aria-live="polite" aria-atomic="true">
+        <div class="arrival-scene current" data-scene="0"><div class="arrival-whisper">A voice in the dark</div><div class="arrival-title"><span class="arrival-white-word">Pssst…</span> <span class="arrival-purple-word">who</span> <span class="arrival-purple-word">are</span> <span class="arrival-purple-word">you?</span></div><p class="arrival-sub">The question hangs in the dark. You know the answer is not that simple.</p><div class="arrival-audio" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+        <div class="arrival-scene" data-scene="1"><div class="arrival-whisper">Look closer</div><div class="arrival-title"><span class="arrival-white-word">You</span> <span class="arrival-white-word">are</span> <span class="arrival-white-word">more</span> <span class="arrival-white-word">than</span> <span class="arrival-white-word">a</span> <span class="arrival-purple-word">name.</span></div><p class="arrival-sub">More than a username. More than an account. More than the first thing a stranger can find.</p></div>
+        <div class="arrival-scene" data-scene="2"><div class="arrival-whisper">Every relationship is different</div><div class="arrival-title"><span class="arrival-white-word">Not</span> <span class="arrival-white-word">everyone</span> <span class="arrival-white-word">needs</span> <span class="arrival-white-word">to</span> <span class="arrival-white-word">know</span> <span class="arrival-purple-word">everything.</span></div><p class="arrival-sub">A friend. A visitor. A community. An application. Each meets a different part of your world.</p></div>
+        <div class="arrival-scene" data-scene="3"><div class="arrival-whisper">Your information. Your boundaries.</div><div class="arrival-title"><span class="arrival-white-word">Being</span> <span class="arrival-white-word">known</span> <span class="arrival-white-word">is</span> <span class="arrival-white-word">not</span> <span class="arrival-white-word">being</span> <span class="arrival-purple-word">exposed.</span></div><p class="arrival-sub">Your identity can remain yours while each observer receives only the representation intended for them.</p></div>
+        <div class="arrival-scene" data-scene="4"><div class="arrival-whisper">This is why Profiles exists</div><div class="arrival-title"><span class="arrival-white-word">Your</span> <span class="arrival-white-word">identity.</span> <span class="arrival-purple-word">Your</span> <span class="arrival-purple-word">terms.</span></div><p class="arrival-sub">Profiles gives software a way to describe you without pretending every relationship deserves the whole picture.</p></div>
+        <div class="arrival-scene" data-scene="5"><div class="arrival-whisper">And the choice stays with you</div><div class="arrival-title"><span class="arrival-white-word">Your</span> <span class="arrival-white-word">data.</span> <span class="arrival-purple-word">Your</span> <span class="arrival-purple-word">control.</span></div><p class="arrival-sub">Profiles is built around a simple idea: your information belongs to you, and sharing it should be intentional.</p></div>
+      </div>
+      <div class="arrival-progress" id="arrival-progress" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="arrival-actions"><button class="arrival-button primary" id="arrival-next" type="button">Stay with the signal</button><button class="arrival-button text" id="arrival-enter" type="button">Step inside now ↗</button></div>
+      <div class="arrival-sound"><button id="arrival-audio-toggle" type="button" aria-pressed="false">Enable voice + sound</button><span class="arrival-sound-note" id="arrival-audio-note">Optional · starts only when you choose</span></div>
+      <button class="arrival-skip" id="arrival-skip" type="button">SKIP INTRO</button>
+    </div>
+  </div>
+
+  
 <header class="top"><div class="wrap nav"><div class="brand">The Singularity Workshop <b>/ Profiles</b></div><nav class="navlinks"><a href="#profile">My profile</a><a href="#audiences">My audiences</a><a href="#groups">My groups</a><a href="#market">Data market</a><a href="#intent">My intent</a></nav></div></header>
 <main>
 <div class="wrap hero"><div class="eyebrow">Your identity layer · The Singularity Workshop</div><h1>Your life.<br><span>Your terms.</span></h1><p class="lead">Your profile is the complete picture you choose to keep. Every detail starts private. You decide what each person, group, shop, domain, or Experience can see—and whether any buyer may use a specific piece of your information.</p><div class="actions"><a class="btn primary" href="#profile">Enter your profile ↓</a><a class="btn" href="#audiences">See through another window</a></div><p class="hero-note">This is a local interactive demonstration. Start with blank fields; nothing here asks you to disclose real personal information.</p></div>
@@ -57,5 +116,134 @@ $('intent-save').onclick=()=>$('intent-status').textContent='Saved in this brows
 document.querySelectorAll('[data-panel]').forEach(b=>b.onclick=()=>{let p=b.dataset.panel;document.querySelectorAll('[data-panel]').forEach(x=>x.setAttribute('aria-pressed',x===b));['profile','audiences','groups','market','intent'].forEach(x=>$('panel-'+x).hidden=x!==p);if(p==='audiences'){renderObs();projection()}if(p==='groups')renderGroups();if(p==='market'){market();offers()}});
 renderFields();renderObs();projection();renderGroups();market();offers();clearEditor();
 })();
+</script>
+<script>
+
+    (() => {
+      const overlay = document.getElementById('arrival');
+      if (!overlay) return;
+      const scenes = [...overlay.querySelectorAll('[data-scene]')];
+      const bars = [...overlay.querySelectorAll('#arrival-progress i')];
+      const next = document.getElementById('arrival-next');
+      const enter = document.getElementById('arrival-enter');
+      const skip = document.getElementById('arrival-skip');
+      const audioToggle = document.getElementById('arrival-audio-toggle');
+      const audioNote = document.getElementById('arrival-audio-note');
+      const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const lines = [
+        'Pssst… who are you?',
+        'You are more than a name.',
+        'Not everyone needs to know everything.',
+        'Being known is not being exposed.',
+        'Your identity. Your terms.',
+        'Your data. Your control.'
+      ];
+      const narration = 'says the voice in the dark.';
+      let current = 0, timer = null, enabled = false, audioContext = null, ambience = null;
+      let speechToken = 0;
+      function stopSpeech() {
+        speechToken++;
+        if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+      }
+      function soundPulse() {
+        if (!audioContext || audioContext.state !== 'running') return;
+        const now = audioContext.currentTime;
+        const osc = audioContext.createOscillator();
+        const gain = audioContext.createGain();
+        const filter = audioContext.createBiquadFilter();
+        osc.type = 'sine'; osc.frequency.setValueAtTime(82, now);
+        osc.frequency.exponentialRampToValueAtTime(43, now + .65);
+        filter.type = 'lowpass'; filter.frequency.value = 180;
+        gain.gain.setValueAtTime(.0001, now);
+        gain.gain.exponentialRampToValueAtTime(.10, now + .06);
+        gain.gain.exponentialRampToValueAtTime(.0001, now + .85);
+        osc.connect(filter); filter.connect(gain); gain.connect(audioContext.destination);
+        osc.start(now); osc.stop(now + .9);
+      }
+      function startAmbience() {
+        if (!audioContext) {
+          const Ctx = window.AudioContext || window.webkitAudioContext;
+          if (!Ctx) return;
+          audioContext = new Ctx();
+          const osc = audioContext.createOscillator();
+          const gain = audioContext.createGain();
+          const filter = audioContext.createBiquadFilter();
+          osc.type = 'sine'; osc.frequency.value = 48;
+          filter.type = 'lowpass'; filter.frequency.value = 95;
+          gain.gain.value = .018;
+          osc.connect(filter); filter.connect(gain); gain.connect(audioContext.destination);
+          osc.start(); ambience = gain;
+        }
+        if (audioContext.state === 'suspended') audioContext.resume();
+        if (ambience) ambience.gain.setTargetAtTime(.018, audioContext.currentTime, .35);
+      }
+      function speakScene() {
+        if (!enabled || !('speechSynthesis' in window)) return;
+        stopSpeech();
+        const token = speechToken;
+        const primary = new SpeechSynthesisUtterance(lines[current]);
+        const voices = window.speechSynthesis.getVoices();
+        const preferred = voices.find(v => /en-US/i.test(v.lang) && /natural|premium|enhanced/i.test(v.name))
+          || voices.find(v => /en-US/i.test(v.lang)) || voices.find(v => /^en/i.test(v.lang));
+        if (preferred) primary.voice = preferred;
+        primary.rate = .88; primary.pitch = .82; primary.volume = 1;
+        primary.onend = () => {
+          if (!enabled || token !== speechToken) return;
+          const aside = new SpeechSynthesisUtterance(narration);
+          const alternate = voices.find(v => v !== preferred && /en/i.test(v.lang));
+          if (alternate) aside.voice = alternate;
+          else if (preferred) aside.voice = preferred;
+          aside.rate = .98; aside.pitch = .66; aside.volume = .34;
+          window.speechSynthesis.speak(aside);
+        };
+        window.speechSynthesis.speak(primary);
+      }
+      function render() {
+        scenes.forEach((scene, i) => scene.classList.toggle('current', i === current));
+        bars.forEach((bar, i) => { bar.classList.toggle('done', i < current); bar.classList.toggle('current', i === current); });
+        next.textContent = current === scenes.length - 1 ? 'Enter Profiles' : 'Continue';
+        enter.hidden = current === scenes.length - 1;
+        if (enabled) { soundPulse(); speakScene(); }
+      }
+      function finish() {
+        if (timer) clearTimeout(timer);
+        stopSpeech();
+        if (ambience) ambience.gain.setTargetAtTime(0, audioContext.currentTime, .18);
+        overlay.classList.add('leaving');
+        document.body.classList.remove('intro-active');
+        window.setTimeout(() => { overlay.remove(); document.querySelector('#profile')?.scrollIntoView({behavior: reduced ? 'auto' : 'smooth'}); }, reduced ? 0 : 1050);
+      }
+      function advance() {
+        if (current < scenes.length - 1) { current++; render(); schedule(); }
+        else finish();
+      }
+      function schedule() {
+        if (timer) clearTimeout(timer);
+        if (!reduced && current < scenes.length - 1) timer = setTimeout(advance, enabled ? 7600 : 4100);
+      }
+      audioToggle.addEventListener('click', () => {
+        enabled = !enabled;
+        audioToggle.setAttribute('aria-pressed', String(enabled));
+        audioToggle.textContent = enabled ? 'Mute voice + sound' : 'Enable voice + sound';
+        audioNote.textContent = enabled ? 'Primary voice · faint shadow narration · low ambience' : 'Optional · starts only when you choose';
+        if (enabled) {
+          startAmbience();
+          if (!('speechSynthesis' in window)) audioNote.textContent = 'Voice unavailable in this browser · ambience only';
+          soundPulse(); speakScene();
+        } else {
+          stopSpeech();
+          if (ambience && audioContext) ambience.gain.setTargetAtTime(0, audioContext.currentTime, .15);
+        }
+      });
+      next.addEventListener('click', advance);
+      enter.addEventListener('click', finish);
+      skip.addEventListener('click', finish);
+      overlay.addEventListener('keydown', event => { if (event.key === 'Escape') finish(); if (event.key === 'Enter' && event.target === overlay) advance(); });
+      document.body.classList.add('intro-active');
+      overlay.classList.add('active');
+      render();
+      schedule();
+    })();
+  
 </script>
 </body></html>
