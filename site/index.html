@@ -54,6 +54,33 @@
     .preview-explanation{color:#c0d0e2;font-size:.88rem;line-height:1.6;margin:1rem 0 0;min-height:4.2em}
     .control-foot{padding:1rem 1.4rem;border-top:1px solid var(--line);background:#ffffff04;color:var(--muted);font-size:.78rem}.control-foot strong{color:var(--gold)}
     .control-after{max-width:850px;color:#c4d3e4;font-size:1.05rem;margin:1.8rem 0 0}
+
+    /* Identity constellation: a spatial instrument, not another settings form. */
+    .constellation{position:relative;isolation:isolate;overflow:hidden;border:1px solid #52617e;border-radius:1.5rem;background:radial-gradient(ellipse at 50% 42%,#26365a 0,#131d35 34%,#080e1a 78%);box-shadow:0 30px 100px #0008}
+    .constellation:before{content:"";position:absolute;inset:0;z-index:-1;opacity:.28;background-image:radial-gradient(#b9d8ff 1px,transparent 1px);background-size:37px 37px;mask-image:linear-gradient(transparent,#000 20%,#000 80%,transparent)}
+    .constellation-head{display:flex;justify-content:space-between;gap:1rem;align-items:center;padding:1rem 1.3rem;border-bottom:1px solid #a8c6ef26;color:#a9bdd7;font-size:.68rem;letter-spacing:.16em;text-transform:uppercase}
+    .constellation-head strong{color:var(--cyan);font-size:.7rem}.constellation-body{display:grid;grid-template-columns:minmax(0,1fr) minmax(290px,.72fr);min-height:510px}
+    .orbit-space{position:relative;display:grid;place-items:center;min-height:490px;overflow:hidden;border-right:1px solid #a8c6ef26}
+    .orbit-rings{position:absolute;width:min(76%,510px);aspect-ratio:1;border:1px solid #75e2e82b;border-radius:50%;box-shadow:0 0 0 44px #75e2e807,0 0 0 95px #b8a2ff08,inset 0 0 60px #75e2e80b;transform:rotate(-18deg)}
+    .orbit-rings:before,.orbit-rings:after{content:"";position:absolute;inset:14%;border:1px dashed #b8a2ff55;border-radius:50%;transform:rotate(55deg)}.orbit-rings:after{inset:30%;border-style:solid;border-color:#75e2e833;transform:rotate(-35deg)}
+    .orbit-core{position:relative;z-index:2;width:150px;aspect-ratio:1;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:radial-gradient(circle at 35% 28%,#e8ffff,#79cdd8 16%,#5c5d91 48%,#121a30 76%);box-shadow:0 0 38px #75e2e866,0 0 100px #75e2e82c;border:1px solid #c4ffff88;color:#09121d}
+    .orbit-core b{font-size:1.25rem;letter-spacing:-.04em}.orbit-core span{font-size:.58rem;letter-spacing:.15em;text-transform:uppercase;font-weight:850;margin-top:.2rem}
+    .orbit-node{position:absolute;z-index:3;width:132px;min-height:78px;padding:.7rem .75rem;border:1px solid #59708e;border-radius:1rem;background:#101c30ed;color:var(--ink);text-align:left;cursor:pointer;box-shadow:0 12px 32px #0007;transition:transform .25s,border-color .25s,background .25s}
+    .orbit-node:before{content:"";display:block;width:7px;height:7px;border-radius:50%;background:var(--node-color,var(--cyan));box-shadow:0 0 12px var(--node-color,var(--cyan));margin-bottom:.45rem}
+    .orbit-node b,.orbit-node span{display:block}.orbit-node b{font-size:.83rem}.orbit-node span{font-size:.65rem;color:#a9bad0;margin-top:.12rem}.orbit-node[aria-pressed=true]{border-color:var(--node-color,var(--cyan));background:#1c304a;transform:scale(1.06);box-shadow:0 0 0 1px var(--node-color,var(--cyan)),0 14px 40px #0009}
+    .orbit-node[data-persona="personal"]{top:12%;left:12%;--node-color:#f1cc83}.orbit-node[data-persona="creator"]{top:12%;right:10%;--node-color:#75e2e8}.orbit-node[data-persona="community"]{bottom:12%;left:10%;--node-color:#b8a2ff}.orbit-node[data-persona="experience"]{bottom:12%;right:10%;--node-color:#ff9fae}
+    .orbit-hint{position:absolute;bottom:1rem;left:1.2rem;color:#8297b1;font-size:.7rem;letter-spacing:.08em}
+    .persona-console{padding:clamp(1.2rem,3vw,2rem);display:flex;flex-direction:column;justify-content:center;background:linear-gradient(145deg,#111d31dd,#080e19ee)}
+    .console-label{font-size:.66rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);font-weight:850}.persona-console h3{font-size:clamp(1.7rem,3vw,2.5rem);line-height:1.02;letter-spacing:-.055em;margin:.6rem 0}.persona-tagline{color:#c1d0e2;font-size:.94rem;min-height:3.2em}
+    .persona-artifact{margin:1.2rem 0;padding:1.1rem;border:1px solid #536987;border-radius:1rem;background:linear-gradient(135deg,#27344b,#111b2b 72%);position:relative;overflow:hidden;min-height:145px}
+    .persona-artifact:after{content:attr(data-mark);position:absolute;right:-.05em;bottom:-.38em;font-size:7rem;line-height:1;font-weight:950;letter-spacing:-.1em;color:#ffffff0b;pointer-events:none}
+    .artifact-top{font-size:.62rem;letter-spacing:.16em;color:#a4bad4;text-transform:uppercase}.artifact-name{font-size:1.5rem;font-weight:900;letter-spacing:-.04em;margin-top:.65rem}.artifact-sub{font-size:.78rem;color:#b8c8dc}
+    .persona-facts{display:grid;gap:.55rem}.persona-fact{display:flex;justify-content:space-between;gap:1rem;padding:.62rem 0;border-bottom:1px solid #344962;font-size:.8rem}.persona-fact span{color:#9fb2ca}.persona-fact b{text-align:right;font-weight:700}
+    .audience-switch{margin-top:1.2rem;padding-top:1rem;border-top:1px solid #344962}.audience-switch p{margin:0 0 .65rem;color:#a9bad0;font-size:.72rem}.audience-buttons{display:flex;gap:.5rem;flex-wrap:wrap}.audience-buttons button{border:1px solid #4a607c;border-radius:999px;padding:.55rem .75rem;background:#111f33;color:#b8c8dc;font-size:.73rem;cursor:pointer}.audience-buttons button[aria-pressed=true]{border-color:var(--cyan);background:#183447;color:#efffff}
+    .constellation-verdict{margin-top:1rem;padding:.8rem .9rem;border-left:2px solid var(--cyan);background:#75e2e80c;color:#c3d3e6;font-size:.79rem;min-height:4.2em}
+    .constellation-foot{padding:1rem 1.3rem;border-top:1px solid #a8c6ef26;color:#92a7c2;font-size:.75rem}.constellation-foot strong{color:var(--gold)}
+    @media(max-width:850px){.constellation-body{grid-template-columns:1fr}.orbit-space{min-height:450px;border-right:0;border-bottom:1px solid #a8c6ef26}.orbit-rings{width:min(72%,430px)}.persona-console{padding:1.4rem}}
+    @media(max-width:520px){.orbit-space{min-height:390px}.orbit-node{width:112px;min-height:70px;padding:.55rem}.orbit-node b{font-size:.75rem}.orbit-node span{font-size:.59rem}.orbit-node[data-persona="personal"]{top:9%;left:4%}.orbit-node[data-persona="creator"]{top:9%;right:4%}.orbit-node[data-persona="community"]{bottom:10%;left:4%}.orbit-node[data-persona="experience"]{bottom:10%;right:4%}.orbit-core{width:118px}.orbit-rings{width:74%}.constellation-head{align-items:flex-start;flex-direction:column}}
     @media(max-width:850px){.control-grid{grid-template-columns:1fr}.control-settings{border-right:0;border-bottom:1px solid var(--line)}.lab-grid{grid-template-columns:1fr}.profile-side{border-right:0;border-bottom:1px solid var(--line)}.why-grid{grid-template-columns:1fr}.journey{grid-template-columns:repeat(2,minmax(0,1fr))}.next-grid{grid-template-columns:1fr}}
     @media(max-width:560px){.nav{align-items:flex-start;padding:.8rem 0;flex-direction:column}.navlinks{gap:.8rem}.hero{padding-top:4rem}.observer-choices{grid-template-columns:1fr 1fr}.distinctions,.boundary-list{grid-template-columns:1fr}.claim{grid-template-columns:1fr auto}.journey{grid-template-columns:1fr 1fr}}
     @media(prefers-reduced-motion:no-preference){.hero h1{animation:rise .8s both}.lab{animation:rise .8s .12s both}@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}}
@@ -117,7 +144,7 @@
     </div>
   </div>
 
-  <header class="topbar"><div class="wrap nav"><div class="brand">The Singularity Workshop <b>/ Profiles</b></div><nav class="navlinks" aria-label="Main navigation"><a href="#experience">Experience</a><a href="#control-room">Your control</a><a href="#why">Why it matters</a><a href="#boundaries">Trust boundary</a><a href="#explore">Explore</a></nav></div></header>
+  <header class="topbar"><div class="wrap nav"><div class="brand">The Singularity Workshop <b>/ Profiles</b></div><nav class="navlinks" aria-label="Main navigation"><a href="#experience">Experience</a><a href="#control-room">Your control</a><a href="#constellation">Personas</a><a href="#why">Why it matters</a><a href="#boundaries">Trust boundary</a><a href="#explore">Explore</a></nav></div></header>
   <main>
     <div class="wrap hero">
       <div class="eyebrow">The identity layer · The Singularity Workshop</div>
@@ -202,6 +229,38 @@
       </div>
     </section>
 
+
+    <section id="constellation">
+      <div class="wrap">
+        <div class="section-head"><div class="kicker">03 · Identity constellation</div><h2>One person.<br>Many ways to arrive.</h2><p>Stop thinking of a profile as a card with fields. Think of it as a point of origin, with different signals sent into different worlds. Choose a context. Change the observer. Watch the presentation shift—without pretending the person underneath has changed.</p></div>
+        <div class="constellation" aria-label="Interactive identity constellation">
+          <div class="constellation-head"><span>PROFILE / FIELD INSTRUMENT</span><strong>● SIGNAL ROUTING · SIMULATION</strong></div>
+          <div class="constellation-body">
+            <div class="orbit-space">
+              <div class="orbit-rings" aria-hidden="true"></div>
+              <div class="orbit-core"><b>MARA</b><span>One person</span></div>
+              <button class="orbit-node" type="button" data-persona="personal" aria-pressed="true"><b>Personal</b><span>Close relationships</span></button>
+              <button class="orbit-node" type="button" data-persona="creator" aria-pressed="false"><b>Creator</b><span>Work in public</span></button>
+              <button class="orbit-node" type="button" data-persona="community" aria-pressed="false"><b>Community</b><span>Shared belonging</span></button>
+              <button class="orbit-node" type="button" data-persona="experience" aria-pressed="false"><b>In the world</b><span>Play / experience</span></button>
+              <div class="orbit-hint">SELECT A SIGNAL NODE ↗</div>
+            </div>
+            <div class="persona-console" aria-live="polite" aria-atomic="true">
+              <div class="console-label" id="persona-context">CONTEXT / PERSONAL</div>
+              <h3 id="persona-title">Mara, off the clock.</h3>
+              <p class="persona-tagline" id="persona-tagline">A private-facing presence for people who know her beyond the work.</p>
+              <div class="persona-artifact" id="persona-artifact" data-mark="M"><div class="artifact-top" id="persona-artifact-top">PERSONAL SPACE · TRUSTED CIRCLE</div><div class="artifact-name" id="persona-name">Mara Chen</div><div class="artifact-sub" id="persona-sub">The person, not the portfolio.</div></div>
+              <div class="persona-facts"><div class="persona-fact"><span>Presentation</span><b id="persona-presentation">Familiar · unhurried</b></div><div class="persona-fact"><span>Audience rule</span><b id="persona-audience">Trusted circle</b></div><div class="persona-fact"><span>Underlying identity</span><b>Unchanged</b></div></div>
+              <div class="audience-switch"><p>NOW LOOK THROUGH ANOTHER OBSERVER</p><div class="audience-buttons" role="group" aria-label="Choose the observer"><button type="button" data-persona-observer="visitor" aria-pressed="true">Visitor</button><button type="button" data-persona-observer="circle" aria-pressed="false">Trusted circle</button></div></div>
+              <div class="constellation-verdict" id="persona-verdict">A visitor does not receive this personal-facing presentation. The context is not theirs to see.</div>
+            </div>
+          </div>
+          <div class="constellation-foot"><strong>Important distinction:</strong> a persona is a contextual presentation, not a second authenticated identity. These example routes are illustrative. A real host must establish observer context and enforce its own access controls; this browser demo does neither.</div>
+        </div>
+        <p class="control-after">A creator can be recognized by their work. A community member can be recognized by their contribution. An explorer can be known by an in-world name. None of those presentations needs to publish the private map connecting them.</p>
+        <div class="hero-actions"><a class="button primary" href="#model">Show me the model <span aria-hidden="true">↓</span></a><a class="button" href="#journey">Trace the domain journey</a></div>
+      </div>
+    </section>
     <section id="why">
       <div class="wrap">
         <div class="section-head"><div class="kicker">02 · Why this matters to you</div><h2>Privacy is not disappearing.<br>It's having a say.</h2><p>Most software asks for a lot because it's easier to move a whole record around than to think carefully about what is actually needed. Profiles gives developers a domain model for making that decision explicit.</p></div>
