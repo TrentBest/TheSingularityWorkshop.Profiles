@@ -54,6 +54,9 @@ jobs:
           python - <<'PY'
           import json
           import os
+          import re
+          import subprocess
+          import tempfile
           from html.parser import HTMLParser
           from pathlib import Path
 
@@ -96,10 +99,29 @@ jobs:
           payload = json.loads(fixture.read_text(encoding="utf-8"))
           if payload.get("schema") != "profiles.package-observer-fixture.v1" or payload.get("sourceSha") != os.environ["SOURCE_SHA"]:
               raise SystemExit("FAIL: package fixture schema or source SHA does not match this build")
-          if len(payload.get("observers", [])) < 2:
-              raise SystemExit("FAIL: expected at least two package-backed observer projections")
+          observers = {item.get("name"): item for item in payload.get("observers", [])}
+          if "Public visitor" not in observers or "Example shop" not in observers:
+              raise SystemExit("FAIL: expected public visitor and named shop package projections")
+          public_claims = observers["Public visitor"].get("claims", {})
+          shop_claims = observers["Example shop"].get("claims", {})
+          if public_claims.get("interests") != "Science fiction":
+              raise SystemExit("FAIL: public observer must receive the public interests claim")
+          if "preferredGenres" in public_claims or "contactEmail" in public_claims:
+              raise SystemExit("FAIL: public observer received a restricted or private claim")
+          if shop_claims.get("preferredGenres") != "Science fiction and strategy":
+              raise SystemExit("FAIL: explicitly authorized shop must receive preferredGenres")
+          if "contactEmail" in shop_claims:
+              raise SystemExit("FAIL: private contactEmail must remain undisclosed")
+          scripts = re.findall(r'<script\\b[^>]*>(.*?)</script\\s*>', page.read_text(encoding="utf-8"), re.IGNORECASE | re.DOTALL)
+          if not scripts:
+              raise SystemExit("FAIL: expected inline application scripts to validate")
+          with tempfile.TemporaryDirectory() as temp_dir:
+              for index, script in enumerate(scripts):
+                  script_path = Path(temp_dir) / f"inline-{index}.js"
+                  script_path.write_text(script, encoding="utf-8")
+                  subprocess.run(["node", "--check", str(script_path)], check=True)
           Path("_site/.nojekyll").touch()
-          print("PASS: Profiles Pages entry point and exact-build provenance validated.")
+          print(f"PASS: Pages entry point, {len(scripts)} inline JavaScript blocks, disclosure contract, and exact-build provenance validated.")
           PY
 
       - name: Upload validated Pages artifact
