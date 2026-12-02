@@ -16,6 +16,7 @@
   </PropertyGroup>
   <ItemGroup>
     <Compile Remove="tests/**/*.cs" />
+    <Compile Remove="tools/**/*.cs" />
     <None Include="README.md" Pack="true" PackagePath="/" />
     <None Include="docs/**/*.md" Pack="true" PackagePath="docs/%(RecursiveDir)%(Filename)%(Extension)" />
     <None Include="docs/images/profiles-architecture.svg" Pack="true" PackagePath="docs/images/" />
