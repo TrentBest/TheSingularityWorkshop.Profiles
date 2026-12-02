@@ -30,6 +30,14 @@ The consuming host owns persistence, authentication, transport, rendering, verif
 
 The source inventory records direct coverage for disclosure, exclusions, assumptions (including missing-claim `Unknown`), licensing, and the access-record data shape. The existence of these tests is not evidence that the current revision builds or passes. Run the workflow or local commands and record the actual result before claiming verification.
 
+## Latest verified engineering evidence
+
+- Commit: `ff8ba76d15c980fbc12768df2c92092a73ff9977`
+- Build, Test, Coverage, and Pack: [run 46827365042](https://github.com/TrentBest/TheSingularityWorkshop.Profiles/actions/runs/46827365042) — success; NuGet publication was not requested.
+- Profiles Pages: [run 46827365565](https://github.com/TrentBest/TheSingularityWorkshop.Profiles/actions/runs/46827365565) — success; package fixture generation, exact-SHA/schema checks, disclosure assertions, inline JavaScript syntax checks, and deployment passed.
+- Package-backed fixture uses fictional data and the public `Profile.RepresentTo()` API. The public visitor sees public interests; the named shop sees the explicitly authorized preference; neither sees private contact information.
+- These checks prove the fixture's domain projection contract, not host authentication, persistence, authorization enforcement, or recall of already-disclosed copies.
+
 ## Current documentation assets
 
 - README and Gallery
@@ -42,9 +50,9 @@ The per-type documentation family, per-type UML/use-case pages, sequence/control
 
 ## Next recommended work
 
-1. Replace the Pages browser-only observer simulator with a clearly labelled, package-backed contract fixture; see [issue #11](https://github.com/TrentBest/TheSingularityWorkshop.Profiles/issues/11).
+1. Compare editable local policy changes against the immutable package-generated observer projections without implying that browser edits execute the .NET API; track this in [issue #11](https://github.com/TrentBest/TheSingularityWorkshop.Profiles/issues/11).
 2. Keep the visitor's owner profile empty by default; use clearly fictional fixtures only for package-contract demonstrations.
-3. Make the Pages artifact distinguish package-backed tests, illustrative browser interactions, CI evidence, and host-side enforcement.
+3. Continue separating package-backed results, illustrative browser interactions, CI evidence, and host-side enforcement.
 4. Add a source-derived per-type inventory and focused type/UML/use-case pages.
 5. Expand theory into modular, source-mapped chapters with evidence and counterexamples.
 6. Validate README badges, internal links, package metadata, examples, and image links.
