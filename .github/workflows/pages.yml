@@ -36,11 +36,6 @@ jobs:
         with:
           dotnet-version: 10.0.x
 
-      - name: Generate package-backed observer projections
-        env:
-          SOURCE_SHA: ${{ github.sha }}
-        run: dotnet run --project tools/PagesFixture/PagesFixture.csproj --configuration Release -- --output _site/data/package-fixture.json
-
       - name: Assemble and validate the static experience
         env:
           SOURCE_SHA: ${{ github.sha }}
@@ -55,6 +50,7 @@ jobs:
           rm -rf _site
           mkdir -p _site
           cp -R site/. _site/
+          dotnet run --project tools/PagesFixture/PagesFixture.csproj --configuration Release -- --output _site/data/package-fixture.json
           python - <<'PY'
           import json
           import os
