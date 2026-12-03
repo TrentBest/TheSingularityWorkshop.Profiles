@@ -11,7 +11,7 @@ public sealed class ProfileClaim
     /// <param name="definition">The semantic definition and required value type.</param>
     /// <param name="value">A non-null value matching <paramref name="definition"/>. The value is retained by reference.</param>
     /// <param name="verifiedAt">Optional time of verification.</param>
-    /// <param name="provenance">Optional source or verification authority.</param>
+    /// <param name="provenance">Optional descriptive source or verification-authority label; it is not authenticated evidence.</param>
     public ProfileClaim(ProfileAttributeDefinition definition, object value, DateTimeOffset? verifiedAt = null, string? provenance = null)
     {
         Definition = definition ?? throw new ArgumentNullException(nameof(definition));
@@ -34,7 +34,7 @@ public sealed class ProfileClaim
     /// <summary>When the claim was verified, if it was verified.</summary>
     public DateTimeOffset? VerifiedAt { get; }
 
-    /// <summary>Optional source or verification authority.</summary>
+    /// <summary>Optional descriptive source or verification-authority label; not authenticated evidence.</summary>
     public string? Provenance { get; }
 
     /// <summary>Whether the claim has an explicit verification timestamp.</summary>
