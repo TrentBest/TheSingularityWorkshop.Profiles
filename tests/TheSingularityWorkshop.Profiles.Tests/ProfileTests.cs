@@ -105,6 +105,20 @@ public sealed class ProfileTests
     }
 
     [Fact]
+    public void ProvenanceAloneDoesNotMarkClaimVerified()
+    {
+        var definition = ProfileAttributeDefinition.Create("source", typeof(string));
+        var claim = new ProfileClaim(
+            definition,
+            "imported-value",
+            provenance: "unverified-import");
+
+        Assert.False(claim.IsVerified);
+        Assert.Null(claim.VerifiedAt);
+        Assert.Equal("unverified-import", claim.Provenance);
+    }
+
+    [Fact]
     public void ProfileConfigurationCanBeFluent()
     {
         var language = ProfileAttributeDefinition.Create("language", typeof(string));
