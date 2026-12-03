@@ -598,6 +598,29 @@ public sealed class ProfileTests
     }
 
     [Fact]
+    public void AccessRecorderReceivesOnlyEventsExplicitlySubmittedByTheHost()
+    {
+        var profile = CreateProfile();
+        var observer = ProfileId.New();
+        var recorder = new CapturingAccessRecorder();
+
+        _ = profile.RepresentTo(observer);
+        Assert.Empty(recorder.Records);
+
+        var access = new ProfileAccessRecord(profile.Id, observer, DateTimeOffset.UtcNow);
+        recorder.Record(access);
+
+        Assert.Same(access, Assert.Single(recorder.Records));
+    }
+
+    private sealed class CapturingAccessRecorder : IProfileAccessRecorder
+    {
+        public List<ProfileAccessRecord> Records { get; } = [];
+
+        public void Record(ProfileAccessRecord access) => Records.Add(access);
+    }
+
+    [Fact]
     public void ExternalIdentityRequiresIssuerAndSubject()
     {
         Assert.Throws<ArgumentException>(() => new ExternalIdentityReference(" ", "subject"));
