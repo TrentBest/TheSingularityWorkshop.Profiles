@@ -97,8 +97,17 @@ jobs:
           if not fixture.is_file():
               raise SystemExit("FAIL: package-backed observer fixture was not generated")
           payload = json.loads(fixture.read_text(encoding="utf-8"))
-          if payload.get("schema") != "profiles.package-observer-fixture.v2" or payload.get("sourceSha") != os.environ["SOURCE_SHA"]:
+          if payload.get("schema") != "profiles.package-observer-fixture.v3" or payload.get("sourceSha") != os.environ["SOURCE_SHA"]:
               raise SystemExit("FAIL: package fixture schema or source SHA does not match this build")
+          access = payload.get("accessRecording", {})
+          access_record = access.get("record", {})
+          if access.get("contract") != "ProfileAccessRecord + IProfileAccessRecorder" or access.get("automaticFromRepresentTo") is not False:
+              raise SystemExit("FAIL: access recording must remain an explicit host handoff")
+          if access.get("recorderReceivedCount") != 1 or access.get("persistence") != "in-memory fixture only; no durable storage":
+              raise SystemExit("FAIL: access recorder fixture must disclose its in-memory-only boundary")
+          if not access_record.get("profileId") or not access_record.get("observerId") or not access_record.get("accessedAt"):
+              raise SystemExit("FAIL: access record must contain profile, observer, and timestamp")
+
           scenarios = {item.get("name"): item for item in payload.get("scenarios", [])}
           expected = {"Explicit grant", "Explicit denial", "Public", "Group member", "Group non-member", "Private"}
           if set(scenarios) != expected:
@@ -124,7 +133,7 @@ jobs:
                   script_path.write_text(script, encoding="utf-8")
                   subprocess.run(["node", "--check", str(script_path)], check=True)
           Path("_site/.nojekyll").touch()
-          print(f"PASS: Pages entry point, {len(scripts)} inline JavaScript blocks, disclosure contract, and exact-build provenance validated.")
+          print(f"PASS: Pages entry point, {len(scripts)} inline JavaScript blocks, disclosure contract, explicit access-record handoff, and exact-build provenance validated.")
           PY
 
       - name: Upload validated Pages artifact
