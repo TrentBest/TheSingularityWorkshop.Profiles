@@ -44,13 +44,35 @@ var scenarios = new[]
         ProfileId.New(), allowedObservers: null, allowedGroups: null)
 };
 
+// The package exposes a record and recorder contract; the host decides when to emit it.
+var accessObserverId = ProfileId.New();
+_ = profile.RepresentTo(accessObserverId);
+var accessTimestamp = new DateTimeOffset(2026, 12, 3, 0, 0, 0, TimeSpan.Zero);
+var accessRecorder = new InMemoryFixtureAccessRecorder();
+accessRecorder.Record(new ProfileAccessRecord(profile.Id, accessObserverId, accessTimestamp));
+var recordedAccess = accessRecorder.Records.Single();
+
 var fixture = new
 {
-    schema = "profiles.package-observer-fixture.v2",
+    schema = "profiles.package-observer-fixture.v3",
     sourceSha,
     generatedBy = ".NET 10 · TheSingularityWorkshop.Profiles public API",
     fictionalData = true,
     profile = new { kind = profile.Kind.ToString(), displayName = profile.DisplayName },
+    accessRecording = new
+    {
+        contract = "ProfileAccessRecord + IProfileAccessRecorder",
+        emittedBy = "Fixture host adapter after an explicit RepresentTo call",
+        record = new
+        {
+            profileId = recordedAccess.ProfileId.ToString(),
+            observerId = recordedAccess.Observer.ToString(),
+            accessedAt = recordedAccess.AccessedAt
+        },
+        recorderReceivedCount = accessRecorder.Records.Count,
+        persistence = "in-memory fixture only; no durable storage",
+        automaticFromRepresentTo = false
+    },
     scenarios
 };
 
@@ -100,4 +122,19 @@ static string GetOutputPath(string[] arguments)
     }
 
     return "package-fixture.json";
+}
+
+
+/// <summary>Fixture-only host adapter; this is not a library persistence implementation.</summary>
+sealed class InMemoryFixtureAccessRecorder : IProfileAccessRecorder
+{
+    private readonly List<ProfileAccessRecord> _records = [];
+
+    public IReadOnlyList<ProfileAccessRecord> Records => _records;
+
+    public void Record(ProfileAccessRecord access)
+    {
+        ArgumentNullException.ThrowIfNull(access);
+        _records.Add(access);
+    }
 }
