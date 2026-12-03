@@ -32,13 +32,13 @@ A public type having a focused reference page does not mean every behavior has a
 | Identity-link contracts/store | `IdentityLinksRemainPrivateToTrustedInfrastructure`, `IdentityLinkStoreRejectsSelfLink`, `IdentityLinkStoreDoesNotDuplicateLinks`, `IdentityLinksRejectUninitializedIdsAndUnknownKinds` | Construction validation, self-link rejection, duplicate suppression, and a basic lookup covered; reverse-order lookup and all enum-kind semantics are not exhaustively asserted |
 | External identity mapping | `ExternalIdentityRequiresIssuerAndSubject`, `ExternalIdentityBindingRequiresInitializedProfileId` | Required fields and initialized profile association covered; issuer verification, caller authentication, ownership proof, and authorization are intentionally outside this contract |
 | Licensing policy | `LicensingRequiresExplicitEnablementAndAttributeAllowList` and all three tests in `ProfileDataLicensePolicyTests.cs` | Enablement, allow-list, disallow, key validation, and defensive snapshot covered |
-| Access record | `AccessRecordCapturesOnlyProfileObserverAndTime` | Record data shape covered; no test of an `IProfileAccessRecorder` implementation because persistence/processing belongs to the host |
+| Access record | `AccessRecordCapturesOnlyProfileObserverAndTime`, `AccessRecorderReceivesOnlyEventsExplicitlySubmittedByTheHost` | Record data shape and explicit recorder handoff are covered with a test double; no production persistence, durability, retention, or tamper-resistance implementation is supplied |
 | Consumer onboarding examples | Four tests in `ConsumerGuideExamplesTests.cs` | Claim disclosure, group/avatar, assumption/licensing, and private identity-link examples compile and run as tests; these are examples, not exhaustive contract suites |
 
 ### Explicit gaps and limits
 
 - **Assumption resolver exception matrix:** the missing-claim test exercises the `KeyNotFoundException` → `Unknown` path. The inspected tests do not directly assert the `InvalidOperationException` mapping or propagation of unrelated exception types.
-- **Access recording:** the repository defines the record and recorder interface; it does not own a persistence implementation. No host recorder behavior is covered here.
+- **Access recording:** the repository defines the record and recorder interface. A test double and the Pages fixture demonstrate that the host must explicitly submit an event; neither supplies nor proves production persistence, durability, retention, ordering, or tamper resistance.
 - **External identity trust:** tests validate data construction only. They do not, and should not be read to, prove issuer authenticity, subject ownership, caller authentication, or authorization.
 - **Identity-link store:** tests cover a basic link lookup and duplicate handling, but do not comprehensively assert symmetric queries, concurrent access, persistence, or authorization.
 - **Public data report:** tests cover configured metadata. They do not establish what a particular observer can actually retrieve from a host.
