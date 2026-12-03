@@ -97,21 +97,24 @@ jobs:
           if not fixture.is_file():
               raise SystemExit("FAIL: package-backed observer fixture was not generated")
           payload = json.loads(fixture.read_text(encoding="utf-8"))
-          if payload.get("schema") != "profiles.package-observer-fixture.v1" or payload.get("sourceSha") != os.environ["SOURCE_SHA"]:
+          if payload.get("schema") != "profiles.package-observer-fixture.v2" or payload.get("sourceSha") != os.environ["SOURCE_SHA"]:
               raise SystemExit("FAIL: package fixture schema or source SHA does not match this build")
-          observers = {item.get("name"): item for item in payload.get("observers", [])}
-          if "Public visitor" not in observers or "Example shop" not in observers:
-              raise SystemExit("FAIL: expected public visitor and named shop package projections")
-          public_claims = observers["Public visitor"].get("claims", {})
-          shop_claims = observers["Example shop"].get("claims", {})
-          if public_claims.get("interests") != "Science fiction":
-              raise SystemExit("FAIL: public observer must receive the public interests claim")
-          if "preferredGenres" in public_claims or "contactEmail" in public_claims:
-              raise SystemExit("FAIL: public observer received a restricted or private claim")
-          if shop_claims.get("preferredGenres") != "Science fiction and strategy":
-              raise SystemExit("FAIL: explicitly authorized shop must receive preferredGenres")
-          if "contactEmail" in shop_claims:
-              raise SystemExit("FAIL: private contactEmail must remain undisclosed")
+          scenarios = {item.get("name"): item for item in payload.get("scenarios", [])}
+          expected = {"Explicit grant", "Explicit denial", "Public", "Group member", "Group non-member", "Private"}
+          if set(scenarios) != expected:
+              raise SystemExit(f"FAIL: expected exactly the six package-generated disclosure scenarios; got {sorted(scenarios)}")
+          for name, scenario in scenarios.items():
+              claims = scenario.get("claims", {})
+              if claims.get("interests") != "Science fiction" or "contactEmail" in claims:
+                  raise SystemExit(f"FAIL: {name} violated the public/private claim contract")
+          if scenarios["Explicit grant"]["claims"].get("preferredGenres") != "Science fiction and strategy":
+              raise SystemExit("FAIL: explicit grant must disclose preferredGenres")
+          for name in ("Explicit denial", "Group non-member", "Private"):
+              if "preferredGenres" in scenarios[name].get("claims", {}):
+                  raise SystemExit(f"FAIL: {name} must withhold preferredGenres")
+          for name in ("Public", "Group member"):
+              if scenarios[name]["claims"].get("preferredGenres") != "Science fiction and strategy":
+                  raise SystemExit(f"FAIL: {name} must disclose preferredGenres")
           scripts = re.findall(r'<script\b[^>]*>(.*?)</script\s*>', page.read_text(encoding="utf-8"), re.IGNORECASE | re.DOTALL)
           if not scripts:
               raise SystemExit("FAIL: expected inline application scripts to validate")
