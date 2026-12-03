@@ -20,7 +20,7 @@ The constructor requires a non-null definition and non-null value. It rejects va
 ### Trust and ownership boundaries
 
 - `IsVerified` means a timestamp was supplied; it does not validate the verifier, provenance, signature, freshness, or truth of the value.
-- `Provenance` is descriptive text, not a cryptographic attestation or trusted authority object.
+- `Provenance` is descriptive text, not a cryptographic attestation or trusted authority object. Supplying a provenance label without `VerifiedAt` does not make the claim verified; supplying both still does not authenticate the named source or establish the value's truth.
 - The value is retained by reference and is not deep-cloned. Prefer immutable values or treat mutable values as immutable while the claim is in use.
 - The type check enforces CLR assignability only; domain-specific validation belongs to the application or a higher-level contract.
 - Consumers must not expose raw claim values without applying the relevant disclosure policy.
