@@ -7,11 +7,10 @@
 
 - Repository: `TrentBest/TheSingularityWorkshop.Profiles`
 - Working branch: `development`
-- Intended branches: `master` and `development` only
-- Package: `TheSingularityWorkshop.Profiles`
-- Target framework: `.NET 10` (from `Directory.Build.props`)
+- Intended permanent branches: `master` and `development` only
+- Target framework: `.NET 10`
 - Package version in project metadata: `0.1.0-alpha.1`
-- NuGet publication: **not authorized by this document**; owner authorization is required for every release.
+- NuGet publication: not authorized; owner authorization is required for every release.
 
 This page is a hand-maintained checkpoint, not a live status feed. Refresh commit IDs, workflow runs, package-feed status, and test evidence before using it for a release decision.
 
@@ -21,46 +20,55 @@ Profiles owns reusable entity/profile semantics, typed claims, disclosure rules,
 
 The consuming host owns persistence, authentication, transport, rendering, verification authority, transaction execution, jurisdiction decisions, and enforcement.
 
-## Existing verification assets
-
-- `tests/TheSingularityWorkshop.Profiles.Tests/ProfileTests.cs`
-- `tests/TheSingularityWorkshop.Profiles.Tests/ProfileDataLicensePolicyTests.cs`
-- `tests/TheSingularityWorkshop.Profiles.Tests/ConsumerGuideExamplesTests.cs`
-- [Test traceability matrix](UML/TEST_TRACEABILITY.md)
-
-The source inventory records direct coverage for disclosure, exclusions, assumptions (including missing-claim `Unknown`), licensing, and the access-record data shape. The existence of these tests is not evidence that the current revision builds or passes. Run the workflow or local commands and record the actual result before claiming verification.
-
 ## Latest verified engineering evidence
 
-- Commit: `ff8ba76d15c980fbc12768df2c92092a73ff9977`
-- Build, Test, Coverage, and Pack: [run 46827365042](https://github.com/TrentBest/TheSingularityWorkshop.Profiles/actions/runs/46827365042) — success; NuGet publication was not requested.
-- Profiles Pages: [run 46827365565](https://github.com/TrentBest/TheSingularityWorkshop.Profiles/actions/runs/46827365565) — success; package fixture generation, exact-SHA/schema checks, disclosure assertions, inline JavaScript syntax checks, and deployment passed.
-- Package-backed fixture uses fictional data and the public `Profile.RepresentTo()` API. The public visitor sees public interests; the named shop sees the explicitly authorized preference; neither sees private contact information.
-- These checks prove the fixture's domain projection contract, not host authentication, persistence, authorization enforcement, or recall of already-disclosed copies.
+- Development commit: `a18b90cc942fb8ff67c77954d6844a523ff4402f`.
+- [Build, Test, Coverage, and Pack — run 47066400425](https://github.com/TrentBest/TheSingularityWorkshop.Profiles/actions/runs/47066400425): success. Restore, build, tests, coverage, pack, and packed-artifact audit completed successfully. NuGet publication was skipped.
+- [Profiles Pages — run 47066400994](https://github.com/TrentBest/TheSingularityWorkshop.Profiles/actions/runs/47066400994): success. The package-backed fixture and static experience were assembled, validated, and deployed.
+- [Sith Policy — run 47066400420](https://github.com/TrentBest/TheSingularityWorkshop.Profiles/actions/runs/47066400420): failed because the repository still has an additional feature branch beyond the intended two. It was deliberately left untouched; the owner handles branch deletion.
+- Issue [#11](https://github.com/TrentBest/TheSingularityWorkshop.Profiles/issues/11) records the package-backed access-record handoff and this provenance milestone.
 
-## Current documentation assets
+## Established contract boundaries
+
+### Observer projection and access recording
+
+The Pages fixture calls the real `Profile.RepresentTo` API for fictional scenarios. The access-record demonstration then explicitly constructs a `ProfileAccessRecord` and submits it to a fixture-only in-memory `IProfileAccessRecorder`.
+
+This proves the host handoff shape only. `RepresentTo` does not automatically record access, and the fixture does not prove durable storage, authentication, authorization enforcement, tamper resistance, retention, or production audit.
+
+### Claim provenance and verification
+
+`ProfileClaim.Provenance` is optional descriptive text. `VerifiedAt` is an optional timestamp, and `IsVerified` means only that the timestamp exists.
+
+A provenance label alone does not make a claim verified. Supplying both provenance and a timestamp still does not authenticate the named source or authority, validate a verification method, establish freshness, or prove that the value is true. The regression test `ProvenanceAloneDoesNotMarkClaimVerified` protects the first distinction.
+
+The current claim model is intentionally not presented as a cryptographic attestation or complete verification system. Authority authentication, proof validation, policy, and enforcement remain host responsibilities.
+
+## Current documentation and test assets
 
 - README and Gallery
 - Consumer guide and task recipes
-- Architecture, domain definition, privacy, and theory
-- API map and publishing guidance
-- One aggregate UML page: `docs/UML/ProfileUML.md`
+- Architecture, domain definition, privacy, theory, and API map
+- Package-backed Pages fixture under `tools/PagesFixture`
+- Test traceability matrix: [docs/UML/TEST_TRACEABILITY.md](UML/TEST_TRACEABILITY.md)
+- Focused type documentation under `docs/Types`
 
-The per-type documentation family, per-type UML/use-case pages, sequence/control-flow coverage, and automated documentation inventory are not yet complete. See [UML inventory](UML/README.md).
+The per-type UML/use-case pages, sequence/control-flow coverage, and automated documentation inventory remain incomplete. See [UML inventory](UML/README.md).
 
-## Next recommended work
+## Next engineering direction
 
-1. Compare editable local policy changes against the immutable package-generated observer projections without implying that browser edits execute the .NET API; track this in [issue #11](https://github.com/TrentBest/TheSingularityWorkshop.Profiles/issues/11).
-2. Keep the visitor's owner profile empty by default; use clearly fictional fixtures only for package-contract demonstrations.
-3. Continue separating package-backed results, illustrative browser interactions, CI evidence, and host-side enforcement.
-4. Add a source-derived per-type inventory and focused type/UML/use-case pages.
-5. Expand theory into modular, source-mapped chapters with evidence and counterexamples.
-6. Validate README badges, internal links, package metadata, examples, and image links.
-7. Run build/tests and record fresh evidence.
+1. Define the *meaning* of a verification event before adding API or versioned data shapes. Keep descriptive provenance, verifier identity, verification method, evidence reference, outcome, timestamp, freshness/expiry, and later dispute or revocation as separate concepts rather than overloading one string and one timestamp.
+2. Make the trust boundary explicit: the host authenticates the verifier and validates evidence; Profiles may define provider-neutral vocabulary only where that vocabulary is genuinely reusable.
+3. Decide whether verification history belongs in immutable events separate from the current claim value. Specify correction, supersession, expiry, and revocation semantics before implementation.
+4. Add negative tests for missing, stale, disputed, or revoked verification only after the corresponding behavior is defined.
+5. Continue distinguishing package-backed behavior, illustrative browser interactions, CI evidence, and host-side enforcement.
+6. Keep the owner profile empty by default and use fictional data for demonstrations.
+
+Do not introduce parallel versioned shapes or speculative abstractions. No new public verification API should be added until its semantics and consumer need are established.
 
 ## Safety and release guardrails
 
-No package publication, release creation, branch merge, or branch deletion is authorized by this checkpoint. Preserve the two-branch policy and work on `development`.
+No package publication, release creation, branch merge, or branch deletion is authorized by this checkpoint. Work on `development`; leave the extra feature branch untouched unless the owner directs otherwise.
 
 <!-- THE SINGULARITY WORKSHOP FOOTER -->
 <p align="center"><img src="https://raw.githubusercontent.com/TrentBest/FSM_API/master/Documentation/Branding/TheSingularityWorkshop.png" alt="The Singularity Workshop avatar" width="200" /></p>
