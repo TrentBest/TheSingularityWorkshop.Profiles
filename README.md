@@ -17,7 +17,7 @@
 
 > **[Enter the live Profiles experience ↗](https://trentbest.github.io/TheSingularityWorkshop.Profiles/)** — begin in the dark, then step into the interactive observer chamber. The browser demo is an illustrative simulation of the documented disclosure behavior; it does not authenticate users or secure a host application.
 
-**Publication governance:** development pushes and pull requests build and validate the Pages artifact; publishing now requires a manual `deploy=true` dispatch on `development`. See the [Pages evidence and CiAi contract](docs/PAGES_EXPERIENCE.md).
+**Publication governance:** development pushes and pull requests build and validate the Pages artifact; publishing now requires a manual `deploy=true` dispatch on `development`. See the [Pages evidence and CiAi contract](https://github.com/TrentBest/TheSingularityWorkshop.Profiles/blob/development/docs/PAGES_EXPERIENCE.md).
 
 ## 🟦 01 The problem—and our response
 
