@@ -3,6 +3,7 @@
 # ✳️ 00 The Singularity Workshop — Profiles
 
 [![Build Status](https://img.shields.io/github/actions/workflow/status/TrentBest/TheSingularityWorkshop.Profiles/build.yml?branch=development&style=flat-square&logo=github)](https://github.com/TrentBest/TheSingularityWorkshop.Profiles/actions/workflows/build.yml)
+[![Pages artifact](https://img.shields.io/github/actions/workflow/status/TrentBest/TheSingularityWorkshop.Profiles/pages.yml?branch=development&style=flat-square&logo=githubactions&label=Pages%20artifact)](https://github.com/TrentBest/TheSingularityWorkshop.Profiles/actions/workflows/pages.yml)
 [![NuGet version](https://img.shields.io/nuget/v/TheSingularityWorkshop.Profiles?style=flat-square&logo=nuget&logoColor=white)](https://www.nuget.org/packages/TheSingularityWorkshop.Profiles)
 [![NuGet downloads](https://img.shields.io/nuget/dt/TheSingularityWorkshop.Profiles?logo=nuget&style=flat-square)](https://www.nuget.org/packages/TheSingularityWorkshop.Profiles)
 [![Code Coverage](https://codecov.io/gh/TrentBest/TheSingularityWorkshop.Profiles/graph/badge.svg)](https://codecov.io/gh/TrentBest/TheSingularityWorkshop.Profiles)
@@ -15,6 +16,8 @@
 *The same entity can be represented differently to different observers—without confusing identity with what each observer is allowed to see.*
 
 > **[Enter the live Profiles experience ↗](https://trentbest.github.io/TheSingularityWorkshop.Profiles/)** — begin in the dark, then step into the interactive observer chamber. The browser demo is an illustrative simulation of the documented disclosure behavior; it does not authenticate users or secure a host application.
+
+**Publication governance:** development pushes and pull requests build and validate the Pages artifact; publishing now requires a manual `deploy=true` dispatch on `development`. See the [Pages evidence and CiAi contract](docs/PAGES_EXPERIENCE.md).
 
 ## 🟦 01 The problem—and our response
 
