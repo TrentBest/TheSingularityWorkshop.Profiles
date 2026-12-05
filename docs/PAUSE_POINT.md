@@ -22,11 +22,13 @@ The consuming host owns persistence, authentication, transport, rendering, verif
 
 ## Latest verified engineering evidence
 
-- Development commit: `a18b90cc942fb8ff67c77954d6844a523ff4402f`.
-- [Build, Test, Coverage, and Pack — run 47066400425](https://github.com/TrentBest/TheSingularityWorkshop.Profiles/actions/runs/47066400425): success. Restore, build, tests, coverage, pack, and packed-artifact audit completed successfully. NuGet publication was skipped.
-- [Profiles Pages — run 47066400994](https://github.com/TrentBest/TheSingularityWorkshop.Profiles/actions/runs/47066400994): success. The package-backed fixture and static experience were assembled, validated, and deployed.
-- [Sith Policy — run 47066400420](https://github.com/TrentBest/TheSingularityWorkshop.Profiles/actions/runs/47066400420): failed because the repository still has an additional feature branch beyond the intended two. It was deliberately left untouched; the owner handles branch deletion.
-- Issue [#11](https://github.com/TrentBest/TheSingularityWorkshop.Profiles/issues/11) records the package-backed access-record handoff and this provenance milestone.
+- Latest development commit at this checkpoint: `d5bf646a0ea86ea02ad5202fc996dd383271eb26`.
+- [Build, Test, Coverage, and Pack — run 47479137453](https://github.com/TrentBest/TheSingularityWorkshop.Profiles/actions/runs/47479137453): success on parent commit `565c836977b391fa863738a481205d815c0308f7`. Restore, build, tests, coverage, pack, and packed-artifact audit passed. NuGet publication was skipped.
+- [Profiles Pages — run 47478221731](https://github.com/TrentBest/TheSingularityWorkshop.Profiles/actions/runs/47478221731): artifact assembly and validation passed on `6809280d48a325fd77fb2cc57b3b4497cd7432ba`; deployment was skipped because the workflow now requires an explicit manual `deploy=true` dispatch.
+- [Sith Policy — run 47479137461](https://github.com/TrentBest/TheSingularityWorkshop.Profiles/actions/runs/47479137461): queued when this checkpoint was refreshed. The branch inventory is `development`, `master`, and `feature/ci-ai-profile-binding-store-contract`; the extra branch remains untouched.
+- Verification lifecycle design proposal: [docs/VERIFICATION_MODEL.md](VERIFICATION_MODEL.md). This is design documentation only; it adds no public API or verification capability.
+- Documentation commits `60849be838bad75178735f92264a0b15d0ad87fb` and `d5bf646a0ea86ea02ad5202fc996dd383271eb26` have validation workflows queued/pending. Refresh this checkpoint after those runs complete.
+- Issue [#11](https://github.com/TrentBest/TheSingularityWorkshop.Profiles/issues/11) records the package-backed access-record handoff and provenance milestone.
 
 ## Established contract boundaries
 
@@ -57,11 +59,11 @@ The per-type UML/use-case pages, sequence/control-flow coverage, and automated d
 
 ## Next engineering direction
 
-1. Define the *meaning* of a verification event before adding API or versioned data shapes. Keep descriptive provenance, verifier identity, verification method, evidence reference, outcome, timestamp, freshness/expiry, and later dispute or revocation as separate concepts rather than overloading one string and one timestamp.
-2. Make the trust boundary explicit: the host authenticates the verifier and validates evidence; Profiles may define provider-neutral vocabulary only where that vocabulary is genuinely reusable.
-3. Decide whether verification history belongs in immutable events separate from the current claim value. Specify correction, supersession, expiry, and revocation semantics before implementation.
-4. Add negative tests for missing, stale, disputed, or revoked verification only after the corresponding behavior is defined.
-5. Continue distinguishing package-backed behavior, illustrative browser interactions, CI evidence, and host-side enforcement.
+1. Validate the new [verification lifecycle proposal](VERIFICATION_MODEL.md) with a real consumer before turning any concept into a public API. The proposal separates claim state, immutable verification assertions, opaque evidence references, host evaluation, and observer disclosure.
+2. Confirm whether consumers need stable claim revision identity; do not add identifiers speculatively.
+3. Resolve the minimal provider-neutral outcome vocabulary and the exact semantics of supersession, expiry, dispute, correction, and revocation.
+4. Keep verifier authentication, evidence validation, trusted time, policy, persistence, ordering, integrity, retention, audit, and enforcement in the host.
+5. Add negative tests only after a concrete behavior and owner are agreed. Continue distinguishing package-backed behavior, browser teaching simulations, CI evidence, and host-side enforcement.
 6. Keep the owner profile empty by default and use fictional data for demonstrations.
 
 Do not introduce parallel versioned shapes or speculative abstractions. No new public verification API should be added until its semantics and consumer need are established.
