@@ -9,6 +9,7 @@ on:
       - "tools/PagesFixture/**"
       - "*.cs"
       - "Directory.Build.props"
+      - ".ciai/**"
       - ".github/workflows/pages.yml"
   pull_request:
     branches: [development]
