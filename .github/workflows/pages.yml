@@ -10,12 +10,18 @@ on:
       - "*.cs"
       - "Directory.Build.props"
       - ".github/workflows/pages.yml"
+  pull_request:
+    branches: [development]
   workflow_dispatch:
+    inputs:
+      deploy:
+        description: "Authorize publication of the validated Pages artifact"
+        required: true
+        default: false
+        type: boolean
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 concurrency:
   group: github-pages
@@ -25,6 +31,8 @@ jobs:
   build:
     runs-on: ubuntu-latest
     timeout-minutes: 5
+    permissions:
+      contents: read
     steps:
       - name: Check out Profiles source
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.2.2
@@ -32,7 +40,7 @@ jobs:
           persist-credentials: false
 
       - name: Set up .NET 10
-        uses: actions/setup-dotnet@v4
+        uses: actions/setup-dotnet@a98b56852c35b8e3190ac28c8c2271da59106c68
         with:
           dotnet-version: 10.0.x
 
@@ -50,6 +58,8 @@ jobs:
           rm -rf _site
           mkdir -p _site
           cp -R site/. _site/
+          cp .ciai/repository.json _site/repository.json
+          cp .ciai/progress.json _site/progress.json
           dotnet run --project tools/PagesFixture/PagesFixture.csproj --configuration Release -- --output _site/data/package-fixture.json
           python - <<'PY'
           import json
@@ -141,10 +151,42 @@ jobs:
         with:
           path: _site
 
+  ciai-repository-contract:
+    name: Validate CiAi repository manifest
+    uses: TrentBest/TheSingularityWorkshop.CiAi/.github/workflows/ciai-repository.yml@1f47f5b2a3e806ba0ab70fcc2d5ca53e48bdabdf
+    with:
+      ciai-ref: 1f47f5b2a3e806ba0ab70fcc2d5ca53e48bdabdf
+
+  ciai-progress-contract:
+    name: Validate CiAi progress declaration
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+    steps:
+      - name: Check out Profiles source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - name: Check out pinned CiAi validator
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          repository: TrentBest/TheSingularityWorkshop.CiAi
+          ref: 1f47f5b2a3e806ba0ab70fcc2d5ca53e48bdabdf
+          path: .ciai-tool
+          submodules: recursive
+          persist-credentials: false
+      - name: Set up .NET 10
+        uses: actions/setup-dotnet@a98b56852c35b8e3190ac28c8c2271da59106c68
+        with:
+          dotnet-version: 10.0.x
+      - name: Validate declared workstream weights and assessment states
+        run: dotnet run --project .ciai-tool/tools/CiAi.Repository -- --check-progress
+
   deploy:
-    if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
-    needs: build
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/development' && inputs.deploy == true
+    needs: [build, ciai-repository-contract, ciai-progress-contract]
     permissions:
       pages: write
       id-token: write
-    uses: TrentBest/TheSingularityWorkshop.CiAi/.github/workflows/deploy-pages.yml@5083c452b555d7645dd0c8ab01d76008026da436
+    uses: TrentBest/TheSingularityWorkshop.CiAi/.github/workflows/deploy-pages.yml@1f47f5b2a3e806ba0ab70fcc2d5ca53e48bdabdf
