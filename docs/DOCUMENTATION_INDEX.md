@@ -28,6 +28,7 @@ The documentation separates consumer tasks, domain contracts, architecture, priv
 2. [Architecture](ARCHITECTURE.md)
 3. [Privacy model](PRIVACY.md)
 4. [Theory](THEORY.md)
+5. [Verification model proposal](VERIFICATION_MODEL.md) — lifecycle design; not a current API or verification capability
 
 ### Contribute or onboard an LLM
 
