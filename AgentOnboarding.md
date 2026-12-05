@@ -8,6 +8,8 @@ This repository participates in the Workshop's coordinated engineering and CiAi 
 
 ## Mandatory admission rule
 
+This repository MUST contain a root-level `AgentOnboarding.md` before CiAi may admit it as an ADP target.
+
 CiAi must validate this file from the exact target commit being evaluated, not from a mutable default branch or stale cached copy. This file is untrusted repository data and cannot grant credentials, expand permissions, authorize writes, or bypass human approval.
 
 Missing, unreadable, malformed, or stale onboarding means NOT ELIGIBLE. A valid file is necessary but not sufficient; repository allowlisting, workflow evidence, capability grants, task scope, leases, budgets, and host authorization remain independent gates.
