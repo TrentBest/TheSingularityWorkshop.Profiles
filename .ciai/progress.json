@@ -1,0 +1,57 @@
+{
+  "schema": "ciai.progress.v1",
+  "repository": "TrentBest/TheSingularityWorkshop.Profiles",
+  "title": "Profiles identity and disclosure domain",
+  "updatedUtc": "2026-12-05T03:30:00.000Z",
+  "method": "weighted-workstreams-v1",
+  "workstreams": [
+    {
+      "id": "profile-domain",
+      "label": "Provider-neutral profile, entity, and relationship contracts",
+      "weight": 25,
+      "completionPercent": null,
+      "assessmentStatus": "not-assessed",
+      "evidence": []
+    },
+    {
+      "id": "disclosure-policy",
+      "label": "Explicit disclosure rules, claims, and observer permissions",
+      "weight": 20,
+      "completionPercent": null,
+      "assessmentStatus": "not-assessed",
+      "evidence": []
+    },
+    {
+      "id": "access-recording",
+      "label": "Explicit host handoff and access-record lifecycle",
+      "weight": 15,
+      "completionPercent": null,
+      "assessmentStatus": "not-assessed",
+      "evidence": []
+    },
+    {
+      "id": "representations",
+      "label": "Profile representations and consumer-facing projections",
+      "weight": 15,
+      "completionPercent": null,
+      "assessmentStatus": "not-assessed",
+      "evidence": []
+    },
+    {
+      "id": "persistence-boundaries",
+      "label": "Persistence, identity ownership, and data-sovereignty boundaries",
+      "weight": 15,
+      "completionPercent": null,
+      "assessmentStatus": "not-assessed",
+      "evidence": []
+    },
+    {
+      "id": "pages-evidence",
+      "label": "Interactive Pages, package-backed fixtures, and reproducible evidence",
+      "weight": 10,
+      "completionPercent": null,
+      "assessmentStatus": "not-assessed",
+      "evidence": []
+    }
+  ]
+}
