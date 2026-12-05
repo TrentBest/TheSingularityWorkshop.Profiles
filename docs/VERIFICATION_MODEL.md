@@ -98,6 +98,21 @@ This is a host policy decision, not a universal boolean computed by Profiles. Tw
 
 **CiAi owns:** exact-SHA build/dependency evidence and repository workflow policy. CI success is not identity verification, claim verification, or runtime authorization.
 
+## Consumer review: identity binding is adjacent, not the same problem
+
+The existing stable-identity integration track is a useful boundary test, but it does **not yet establish a requirement for this claim-verification model**.
+
+Profiles issue [#8](https://github.com/TrentBest/TheSingularityWorkshop.Profiles/issues/8) requires a trusted host to resolve an authenticated provider subject to a stable `ProfileId`, preserve binding provenance/status, and fail closed for untrusted, ambiguous, revoked, or mismatched bindings. Its draft [PR #9](https://github.com/TrentBest/TheSingularityWorkshop.Profiles/pull/9) adds a provider-neutral persistence seam for mappings. That work concerns the lifecycle and trust of an external-identity-to-profile relationship.
+
+A binding is not a claim verification assertion:
+
+- The external provider's validated principal is authenticated by the host; the mapping store does not authenticate it.
+- A binding's existence does not prove that the mapped profile's claims are true.
+- Unlinking a binding is not revocation of a claim assertion, and a binding-store lookup does not establish verifier authority.
+- The host's account-link authorization and CiAi's entitlement decision remain separate from both identity mapping and claim verification.
+
+Therefore, do not use issue #8 or PR #9 alone as justification for adding verification-assertion types, claim revision IDs, or lifecycle events. A separate consumer must identify a concrete claim, the decision it needs to make from verification history, and why the existing host-owned evidence/policy boundary is insufficient.
+
 ## Decisions required before implementation
 
 1. Identify at least one real consumer that needs verification history beyond the current claim timestamp.
