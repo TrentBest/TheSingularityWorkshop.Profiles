@@ -91,10 +91,17 @@ jobs:
           page = Path("_site/index.html")
           if not page.is_file() or page.stat().st_size == 0:
               raise SystemExit("FAIL: site/index.html is missing or empty")
+          page_text = page.read_text(encoding="utf-8")
           audit = Audit()
-          audit.feed(page.read_text(encoding="utf-8"))
+          audit.feed(page_text)
           if not audit.lang or audit.h1 != 1 or audit.main != 1:
               raise SystemExit(f"FAIL: expected html lang, one h1, one main; got {audit.lang}, {audit.h1}, {audit.main}")
+          if 'id="arrival"' not in page_text or 'id="arrival-next"' not in page_text or 'id="arrival-skip"' not in page_text:
+              raise SystemExit("FAIL: the Profiles arrival threshold must include its overlay, continue, and skip controls")
+          if re.search(r'[^{}]*#arrival[^{}]*\\{\\s*display\\s*:\\s*none\\s*!important', page_text):
+              raise SystemExit("FAIL: application-mode CSS must not suppress the arrival cinematic")
+          if "prefers-reduced-motion:reduce" not in page_text:
+              raise SystemExit("FAIL: the arrival cinematic must retain its reduced-motion path")
           record = {
               "schema": "profiles.pages-build.v1",
               "repository": os.environ["REPOSITORY"],
