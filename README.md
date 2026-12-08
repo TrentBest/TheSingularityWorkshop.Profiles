@@ -15,7 +15,7 @@
 
 *The same entity can be represented differently to different observers—without confusing identity with what each observer is allowed to see.*
 
-> **[Inspect the Profiles experience source ↗](https://github.com/TrentBest/TheSingularityWorkshop.Profiles/tree/development/site)** — the current direction is an Identity & Trust wing of the Workshop, with a cinematic arrival, an owner-first workbench, and a package-generated observer fixture. The post-arrival workbench is still a browser-hosted teaching surface, not a walkable spatial environment; its local interactions do not authenticate users or secure a host application.
+> **[Inspect the Profiles experience source ↗](https://github.com/TrentBest/TheSingularityWorkshop.Profiles/tree/development/site)** — the current direction is the Hall of Many Selves: a six-door Identity & Trust wing with a cinematic arrival, an owner-first workbench, and a package-generated observer fixture. The post-arrival workbench is still a browser-hosted teaching surface, not a walkable spatial environment; its local interactions do not authenticate users or secure a host application.
 
 **Publication governance:** development pushes and pull requests build and validate the Pages artifact; publishing requires a manual `deploy=true` dispatch on `development`. The public route is not treated as current until an authorized deployment is verified. See the [Pages evidence and CiAi contract](https://github.com/TrentBest/TheSingularityWorkshop.Profiles/blob/development/docs/PAGES_EXPERIENCE.md).
 
