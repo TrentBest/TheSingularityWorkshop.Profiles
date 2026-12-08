@@ -3,7 +3,7 @@
 
 # Profiles documentation audit
 
-> **Status:** Working inventory of the `development` branch, inspected 2026-11-06. This is a documentation review, not a source-generated inventory or a CI verification report.
+> **Status:** Working inventory of the `development` branch, inspected 2026-12-08. This is a documentation review, not a source-generated inventory or a CI verification report.
 
 ## 01 — What
 
@@ -17,7 +17,7 @@ Profiles has a substantial documentation foundation. The next improvement should
 
 | Area | Existing authority | Current assessment | Next improvement |
 |---|---|---|---|
-| Repository front door | `README.md` | Strong domain explanation, example, package boundaries, and navigation | Correct moniker source; move Sith badge into the badge row; remove personal-avatar footer; retain canonical Workshop footer |
+| Repository front door | `README.md` | Strong domain explanation, example, package boundaries, canonical Visualize moniker, badge row, and Workshop footer | Keep branding aligned; add links when the Hall of Many Selves and evidence surface materially change |
 | Contributor onboarding | `AGENTS.md` | Clear mission, ownership, safety, workflow, and evidence rules | Keep aligned with the shared Workshop standard and this audit |
 | LLM onboarding | `ProfilesLLM.md` | Strong source map and important behavioral/security caveats | Add links to type-level pages as those pages become authoritative |
 | Documentation navigation | `docs/DOCUMENTATION_INDEX.md` | Useful reader paths across consumer, domain, contributor, and release topics | Link this audit and distinguish authoritative guides from inventories |
@@ -38,12 +38,10 @@ Profiles has a substantial documentation foundation. The next improvement should
 
 ### Immediate consistency defects
 
-1. The README moniker currently points to the Renderer repository, while the repository's other current documentation uses the Visualize moniker. Standardize on the canonical Workshop moniker source used by the shared documentation standard.
-2. The README Sith badge is separated below the architecture image rather than sitting with the other repository badges.
-3. The README contains a personal GitHub avatar image before the footer. Remove that personal-avatar treatment; retain the canonical Workshop footer image:
-   `https://raw.githubusercontent.com/TrentBest/FSM_API/master/Documentation/Branding/TheSingularityWorkshop.png`
-4. Keep one clear footer convention. Do not substitute Avatar.jpg, a personal avatar, or an SVG moniker for the canonical footer PNG.
-5. Several focused guides are intentionally concise and some lack the shared moniker/footer treatment. Align them as they are substantively edited rather than performing risky, blind mass replacements.
+1. The previously recorded README branding defects are resolved in the current `development` snapshot: the moniker points to the shared Visualize asset, the Sith Policy badge is in the badge row, and the canonical Workshop PNG footer is retained. No personal-avatar footer is present.
+2. Keep one clear footer convention. Do not substitute a personal avatar or the SVG moniker for the canonical footer PNG.
+3. Several focused guides are intentionally concise and some lack the shared moniker/footer treatment. Align them as they are substantively edited rather than performing risky, blind mass replacements.
+4. The new Hall of Many Selves wayfinding shell improves narrative orientation, but it does not satisfy the spatial acceptance criterion by itself: its six doorways link to existing sections and do not yet create connected rooms or a walkable environment.
 
 ### Domain/type documentation
 
@@ -79,12 +77,12 @@ A direct inspection of all 16 root-level C# implementation files on development 
 
 ## 05 — Next execution sequence
 
-1. Fix README branding, badge placement, and footer without changing domain semantics.
-2. Independently scan current source declarations and public members; compare the result with `docs/UML/README.md` and `docs/API.md`.
-3. Create focused pages in batches by domain neighborhood (identity, claims/disclosure, representation, groups/relationships, assumptions, identity links, licensing/exposure, access records).
-4. For each page, identify source declarations, public members, verified relationships, relevant tests, consumer examples, limitations, and provenance.
-5. Add sequence diagrams only for interactions whose control flow is useful and source-verifiable.
-6. Strengthen CI to validate internal documentation links, required branding, public-type inventory drift, and executable examples where practical.
+1. Complete the remaining per-type documentation and UML/use-case neighborhoods, keeping each contract traceable to source, tests, and consumer examples.
+2. Independently rescan public declarations and members; compare the result with `docs/UML/README.md`, `docs/API.md`, and the source-to-test traceability matrix.
+3. Add sequence/control-flow diagrams only for interactions whose behavior is useful and source-verifiable.
+4. Continue the Hall of Many Selves presentation from wayfinding into an accessible room-based experience only through shared, verified presentation/runtime contracts; do not add a Profiles-owned spatial engine.
+5. Validate the external identity-binding store seam in its existing draft PR against a real authenticated host integration before treating it as an accepted production capability.
+6. Strengthen CI for internal documentation links, required branding, public-type inventory drift, and executable examples where practical.
 7. Run the actual build/test workflow and report the exact revision and results. Do not claim green CI based on file presence or an unrun command.
 
 ## Guardrails
