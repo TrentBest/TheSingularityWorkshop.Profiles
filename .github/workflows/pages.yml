@@ -102,6 +102,16 @@ jobs:
               raise SystemExit("FAIL: application-mode CSS must not suppress the arrival cinematic")
           if "prefers-reduced-motion:reduce" not in page_text:
               raise SystemExit("FAIL: the arrival cinematic must retain its reduced-motion path")
+          expected_rooms = ["profile", "audiences", "groups", "intent", "market", "evidence"]
+          room_links = re.findall(r'<a class="wing-door" href="#([^"]+)"', page_text)
+          if room_links != expected_rooms:
+              raise SystemExit(f"FAIL: Hall of Many Selves must expose the six ordered room destinations; got {room_links}")
+          if 'id="wing"' not in page_text or 'aria-label="Hall of Many Selves room map"' not in page_text:
+              raise SystemExit("FAIL: the Hall of Many Selves must expose a labelled navigation landmark")
+          if "scroll-snap-type:x mandatory" not in page_text or "Follow the corridor horizontally" not in page_text:
+              raise SystemExit("FAIL: the room sequence must retain its horizontal corridor navigation")
+          if "@media(prefers-reduced-motion:reduce){.wing-door{transition:none}" not in page_text:
+              raise SystemExit("FAIL: corridor doorway transitions must respect reduced-motion preferences")
           record = {
               "schema": "profiles.pages-build.v1",
               "repository": os.environ["REPOSITORY"],
@@ -153,7 +163,7 @@ jobs:
                   script_path.write_text(script, encoding="utf-8")
                   subprocess.run(["node", "--check", str(script_path)], check=True)
           Path("_site/.nojekyll").touch()
-          print(f"PASS: Pages entry point, {len(scripts)} inline JavaScript blocks, disclosure contract, explicit access-record handoff, and exact-build provenance validated.")
+          print(f"PASS: Pages entry point, Hall of Many Selves room sequence, {len(scripts)} inline JavaScript blocks, disclosure contract, explicit access-record handoff, and exact-build provenance validated.")
           PY
 
       - name: Upload validated Pages artifact
