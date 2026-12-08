@@ -537,6 +537,33 @@ public sealed class ProfileTests
     }
 
     [Fact]
+    public void InvalidOperationInAssumptionPredicateProducesUnknown()
+    {
+        var profile = CreateProfile();
+        var assumption = new AssumptionDefinition(
+            "host-context",
+            "The host context is available for evaluation.",
+            _ => throw new InvalidOperationException("Context is unavailable."));
+
+        var result = new ProfileAssumptionResolver().Resolve(profile, assumption);
+
+        Assert.Equal(AssumptionResultKind.Unknown, result.Kind);
+    }
+
+    [Fact]
+    public void UnexpectedAssumptionPredicateExceptionsPropagate()
+    {
+        var profile = CreateProfile();
+        var assumption = new AssumptionDefinition(
+            "malformed-input",
+            "Unexpected failures are not silently converted to Unknown.",
+            _ => throw new FormatException("Malformed input."));
+
+        Assert.Throws<FormatException>(
+            () => new ProfileAssumptionResolver().Resolve(profile, assumption));
+    }
+
+    [Fact]
     public void IdentityLinksRemainPrivateToTrustedInfrastructure()
     {
         var canonical = ProfileId.New();
