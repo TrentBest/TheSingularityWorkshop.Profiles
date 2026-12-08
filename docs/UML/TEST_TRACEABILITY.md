@@ -13,7 +13,7 @@ A public type having a focused reference page does not mean every behavior has a
 
 ## 03 — How: contract-to-test matrix
 
-**Scope inspected:** `tests/TheSingularityWorkshop.Profiles.Tests/ProfileTests.cs`, `ConsumerGuideExamplesTests.cs`, and `ProfileDataLicensePolicyTests.cs` on `development`, 2026-11-07. Test names below are present in source. No build or test command was run for this inventory.
+**Scope inspected:** `tests/TheSingularityWorkshop.Profiles.Tests/ProfileTests.cs`, `ConsumerGuideExamplesTests.cs`, and `ProfileDataLicensePolicyTests.cs` on `development`, 2026-12-08. Test names below are present in source. This is a source inventory; execution status is reported separately by the exact-commit CI runs.
 
 | Contract / behavior | Direct test evidence | Coverage assessment |
 |---|---|---|
@@ -28,7 +28,7 @@ A public type having a focused reference page does not mean every behavior has a
 | Group lifecycle and membership | `DefiningAnExistingGroupPreservesItsMembership`, `GroupsManageMembership` | Existing-group reuse and add/contains/remove behavior covered |
 | Relationships | `RelationshipsRejectUninitializedEndpointsAndBlankTypes`, `RelationshipsMustBelongToTheirSubject` | Endpoint/type validation and subject ownership covered |
 | Public exposure metadata | `PublicDataReportContainsExposureMetadataOnly`, `PublicDataReportIgnoresRulesWithoutMatchingClaims` | Metadata projection and ignoring unmatched disclosure rules covered; no assertion that metadata proves actual external visibility |
-| Assumption definitions and outcomes | `AssumptionDefinitionsRejectInvalidContractsAndRemainDeconstructable`, `AssumptionCanBeSatisfied`, `AssumptionCanBeNotSatisfied`, `UnknownAssumptionIsNotNotSatisfied` | Definition validation and three outcome categories covered; absent claim exercises the unknown path |
+| Assumption definitions and outcomes | `AssumptionDefinitionsRejectInvalidContractsAndRemainDeconstructable`, `AssumptionCanBeSatisfied`, `AssumptionCanBeNotSatisfied`, `UnknownAssumptionIsNotNotSatisfied`, `InvalidOperationInAssumptionPredicateProducesUnknown`, `UnexpectedAssumptionPredicateExceptionsPropagate` | Definition validation, all three outcomes, both documented Unknown exception mappings, and propagation of an unrelated exception are directly asserted |
 | Identity-link contracts/store | `IdentityLinksRemainPrivateToTrustedInfrastructure`, `IdentityLinkStoreRejectsSelfLink`, `IdentityLinkStoreDoesNotDuplicateLinks`, `IdentityLinksRejectUninitializedIdsAndUnknownKinds` | Construction validation, self-link rejection, duplicate suppression, and a basic lookup covered; reverse-order lookup and all enum-kind semantics are not exhaustively asserted |
 | External identity mapping | `ExternalIdentityRequiresIssuerAndSubject`, `ExternalIdentityBindingRequiresInitializedProfileId` | Required fields and initialized profile association covered; issuer verification, caller authentication, ownership proof, and authorization are intentionally outside this contract |
 | Licensing policy | `LicensingRequiresExplicitEnablementAndAttributeAllowList` and all three tests in `ProfileDataLicensePolicyTests.cs` | Enablement, allow-list, disallow, key validation, and defensive snapshot covered |
@@ -37,7 +37,7 @@ A public type having a focused reference page does not mean every behavior has a
 
 ### Explicit gaps and limits
 
-- **Assumption resolver exception matrix:** the missing-claim test exercises the `KeyNotFoundException` → `Unknown` path. The inspected tests do not directly assert the `InvalidOperationException` mapping or propagation of unrelated exception types.
+- **Assumption resolver exception matrix:** missing claims exercise `KeyNotFoundException` → `Unknown`; a predicate that throws `InvalidOperationException` also maps to `Unknown`; an unrelated `FormatException` propagates rather than being silently reclassified.
 - **Access recording:** the repository defines the record and recorder interface. A test double and the Pages fixture demonstrate that the host must explicitly submit an event; neither supplies nor proves production persistence, durability, retention, ordering, or tamper resistance.
 - **External identity trust:** tests validate data construction only. They do not, and should not be read to, prove issuer authenticity, subject ownership, caller authentication, or authorization.
 - **Identity-link store:** tests cover a basic link lookup and duplicate handling, but do not comprehensively assert symmetric queries, concurrent access, persistence, or authorization.
