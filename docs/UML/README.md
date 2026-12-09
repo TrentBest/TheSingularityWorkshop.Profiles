@@ -13,7 +13,7 @@ A single aggregate diagram cannot answer every question. Type pages explain indi
 
 ## 03 — How: current coverage
 
-**Inventory basis:** manually inspected all 16 root-level C# implementation files in the `development` tree on 2026-11-07 and checked their top-level public declarations. The 25-type list below matches the declarations in those files. This is a source-reviewed manual inventory, not generated or CI-enforced; it does not enumerate nested/private types or external consumers. Source links point to the current `development` branch.
+**Inventory basis:** the last full manual inspection of all 16 root-level C# implementation files and their top-level public declarations was 2026-11-07. On 2026-12-09, the listed identity-link, assumption, representation, and test-traceability references were spot-checked against `development`; this was not a repeat of the full 16-file inventory. The 25-type list remains a source-reviewed manual inventory, not generated or CI-enforced; it does not enumerate nested/private types or external consumers. Source links point to the current `development` branch.
 
 ### Existing artifact
 
@@ -81,7 +81,8 @@ The existing [ProfileUML.md](ProfileUML.md) is the current aggregate map. It is 
 
 ## 05 — Choose your next step
 
-- [Test traceability](TEST_TRACEABILITY.md) for contract-to-test mapping and known gaps.\n- [API map](../API.md) for the public type overview.
+- [Test traceability](TEST_TRACEABILITY.md) for contract-to-test mapping and known gaps.
+- [API map](../API.md) for the public type overview.
 - [Architecture](../ARCHITECTURE.md) for responsibility and dependency boundaries.
 - [Privacy model](../PRIVACY.md) for disclosure semantics and limitations.
 - [Contributor guide](../../AGENTS.md) for change and verification rules.
