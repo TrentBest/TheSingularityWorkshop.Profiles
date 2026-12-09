@@ -610,6 +610,50 @@ public sealed class ProfileTests
     }
 
     [Fact]
+    public void IdentityLinkStoreResolvesPairsSymmetricallyWithoutKindFiltering()
+    {
+        var canonical = ProfileId.New();
+        var publisher = ProfileId.New();
+        var unrelated = ProfileId.New();
+        var store = new ProfileIdentityLinkStore();
+
+        store.Add(new ProfileIdentityLink(
+            canonical,
+            publisher,
+            ProfileIdentityLinkKind.Publisher));
+
+        Assert.True(store.IsLinked(canonical, publisher));
+        Assert.True(store.IsLinked(publisher, canonical));
+        Assert.False(store.IsLinked(canonical, unrelated));
+    }
+
+    [Fact]
+    public void IdentityLinkStoreLinksViewIsReadOnlyAndLive()
+    {
+        var canonical = ProfileId.New();
+        var publisher = ProfileId.New();
+        var commercial = ProfileId.New();
+        var store = new ProfileIdentityLinkStore();
+        var view = store.Links;
+
+        store.Add(new ProfileIdentityLink(
+            canonical,
+            publisher,
+            ProfileIdentityLinkKind.Publisher));
+
+        Assert.Single(view);
+        Assert.Throws<NotSupportedException>(
+            () => ((IList<ProfileIdentityLink>)view).Clear());
+
+        store.Add(new ProfileIdentityLink(
+            canonical,
+            commercial,
+            ProfileIdentityLinkKind.Commercial));
+
+        Assert.Equal(2, view.Count);
+    }
+
+    [Fact]
     public void LicensingRequiresExplicitEnablementAndAttributeAllowList()
     {
         var policy = new ProfileDataLicensePolicy();
