@@ -37,7 +37,7 @@ bool associated = store.IsLinked(canonicalId, publisherId);
 
 Keep the store behind trusted infrastructure. Do not expose its link list through public profile projections.
 
-Relevant tests: `IdentityLinksRemainPrivateToTrustedInfrastructure`, `IdentityLinkStoreRejectsSelfLink`, and `IdentityLinkStoreDoesNotDuplicateLinks`.
+Relevant tests: `IdentityLinksRemainPrivateToTrustedInfrastructure`, `IdentityLinkStoreRejectsSelfLink`, `IdentityLinkStoreDoesNotDuplicateLinks`, `IdentityLinkStoreResolvesPairsSymmetricallyWithoutKindFiltering`, and `IdentityLinkStoreLinksViewIsReadOnlyAndLive`.
 
 ## 05 — Choose your next step
 
