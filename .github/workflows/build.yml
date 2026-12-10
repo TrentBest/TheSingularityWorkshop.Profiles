@@ -62,6 +62,9 @@ jobs:
           print("PASS: README, architecture guide, SVG provenance, repository links, and Codecov slug agree.")
           PY
 
+      - name: Audit public type documentation coverage
+        run: python3 tools/ContractAudit/audit_public_types.py
+
       - name: Restore
         run: dotnet restore tests/TheSingularityWorkshop.Profiles.Tests/TheSingularityWorkshop.Profiles.Tests.csproj
 
