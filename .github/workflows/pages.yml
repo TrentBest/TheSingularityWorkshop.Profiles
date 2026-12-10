@@ -144,7 +144,7 @@ jobs:
               raise SystemExit(f"FAIL: expected exactly the six package-generated disclosure scenarios; got {sorted(scenarios)}")
           for name, scenario in scenarios.items():
               claims = scenario.get("claims", {})
-              if claims.get("interests") != "Science fiction" or "contactEmail" in claims:
+              if claims.get("interests") != "Science fiction" or "contactEmail" in claims or "age" in claims:
                   raise SystemExit(f"FAIL: {name} violated the public/private claim contract")
           if scenarios["Explicit grant"]["claims"].get("preferredGenres") != "Science fiction and strategy":
               raise SystemExit("FAIL: explicit grant must disclose preferredGenres")
@@ -172,7 +172,7 @@ jobs:
                   script_path.write_text(script, encoding="utf-8")
                   subprocess.run(["node", "--check", str(script_path)], check=True)
           Path("_site/.nojekyll").touch()
-          print(f"PASS: Pages entry point, Hall of Many Selves room sequence, {len(scripts)} inline JavaScript blocks, disclosure contract, assumption outcomes, explicit access-record handoff, and exact-build provenance validated.")
+          print(f"PASS: Pages entry point, Hall of Many Selves room sequence, {len(scripts)} inline JavaScript blocks, disclosure contract, Satisfied/NotSatisfied/Unknown outcomes, private-claim withholding, explicit access-record handoff, and exact-build provenance validated.")
           PY
 
       - name: Upload validated Pages artifact
