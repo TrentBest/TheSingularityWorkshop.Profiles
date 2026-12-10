@@ -21,7 +21,7 @@ var profile = new Profile(ProfileEntityKind.Individual, "Ari Example")
         "ari@example.test"))
     .SetClaim(new ProfileClaim(
         ProfileAttributeDefinition.Create("age", typeof(int), "Fictional age used only for assumption outcomes."),
-        19);
+        19));
 
 profile.SetDisclosureRule(new DisclosureRule("display-name", DisclosureScope.Public));
 profile.SetDisclosureRule(new DisclosureRule("interests", DisclosureScope.Public));
