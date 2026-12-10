@@ -18,7 +18,10 @@ var profile = new Profile(ProfileEntityKind.Individual, "Ari Example")
         "Science fiction and strategy"))
     .SetClaim(new ProfileClaim(
         ProfileAttributeDefinition.Create("contactEmail", typeof(string), "Private contact detail; never included in this fixture's observer views."),
-        "ari@example.test"));
+        "ari@example.test"))
+    .SetClaim(new ProfileClaim(
+        ProfileAttributeDefinition.Create("age", typeof(int), "Fictional age used only for assumption outcomes."),
+        19);
 
 profile.SetDisclosureRule(new DisclosureRule("display-name", DisclosureScope.Public));
 profile.SetDisclosureRule(new DisclosureRule("interests", DisclosureScope.Public));
@@ -27,6 +30,23 @@ profile.SetPublicAvatar("profile-placeholder");
 var partners = profile.DefineGroup("Preferred partners");
 var groupMemberId = ProfileId.New();
 partners.Add(groupMemberId);
+
+var assumptionResolver = new ProfileAssumptionResolver();
+var ageAtLeast18 = new AssumptionDefinition(
+    "age-at-least-18",
+    "The fictional profile has an age of at least 18.",
+    candidate => (int)candidate.Claims["age"].Value! >= 18);
+var ageAtLeast21 = new AssumptionDefinition(
+    "age-at-least-21",
+    "The fictional profile has an age of at least 21.",
+    candidate => (int)candidate.Claims["age"].Value! >= 21);
+var missingAgeProfile = new Profile(ProfileEntityKind.Individual, "Missing Age Example");
+var assumptionOutcomes = new[]
+{
+    CreateAssumptionOutcome("Age 19 is at least 18", assumptionResolver.Resolve(profile, ageAtLeast18)),
+    CreateAssumptionOutcome("Age 19 is at least 21", assumptionResolver.Resolve(profile, ageAtLeast21)),
+    CreateAssumptionOutcome("Age is not recorded", assumptionResolver.Resolve(missingAgeProfile, ageAtLeast18))
+};
 
 var scenarios = new[]
 {
@@ -73,6 +93,7 @@ var fixture = new
         persistence = "in-memory fixture only; no durable storage",
         automaticFromRepresentTo = false
     },
+    assumptionOutcomes,
     scenarios
 };
 
@@ -112,6 +133,15 @@ static object CreateScenario(
         claims = representation.Claims
     };
 }
+
+static object CreateAssumptionOutcome(string name, AssumptionResult result)
+    => new
+    {
+        name,
+        key = result.AssumptionKey,
+        outcome = result.Kind.ToString(),
+        proof = result.Proof
+    };
 
 static string GetOutputPath(string[] arguments)
 {
