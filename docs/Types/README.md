@@ -35,7 +35,7 @@ This directory documents individual public types. Source and XML API documentati
 | `IProfileAssumptionResolver` | [Assumptions.cs](../../Assumptions.cs) | [IProfileAssumptionResolver](IProfileAssumptionResolver.md) |
 | `ProfileAssumptionResolver` | [Assumptions.cs](../../Assumptions.cs) | [ProfileAssumptionResolver](ProfileAssumptionResolver.md) |
 
-**Coverage status:** All 25 of the 25 top-level public declarations have focused type pages. This is per-type reference coverage only; companion UML neighborhoods, sequences, use cases, and exhaustive test traceability remain separate work. The count is a manual inventory of the 16 root-level implementation files on `development`, not a generated or CI-enforced count.
+**Coverage status:** All 25 of the 25 top-level public declarations have focused type pages. This is per-type reference coverage only; companion UML neighborhoods, sequences, use cases, and exhaustive test traceability remain separate work. The source inventory is manually reviewed, while CI now discovers root-level public declarations and checks that every type has a focused page and appears in the type index, API map, and UML inventory. This is a documentation-coverage drift check—not source generation, member-level API verification, or proof of test completeness.
 
 ## Recommended documentation batches
 
