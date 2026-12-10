@@ -154,6 +154,15 @@ jobs:
           for name in ("Public", "Group member"):
               if scenarios[name]["claims"].get("preferredGenres") != "Science fiction and strategy":
                   raise SystemExit(f"FAIL: {name} must disclose preferredGenres")
+          assumption_outcomes = {item.get("name"): item.get("outcome") for item in payload.get("assumptionOutcomes", [])}
+          expected_assumptions = {
+              "Age 19 is at least 18": "Satisfied",
+              "Age 19 is at least 21": "NotSatisfied",
+              "Age is not recorded": "Unknown",
+          }
+          if assumption_outcomes != expected_assumptions:
+              raise SystemExit(f"FAIL: expected package-backed Satisfied / NotSatisfied / Unknown outcomes; got {assumption_outcomes}")
+
           scripts = re.findall(r'<script\b[^>]*>(.*?)</script\s*>', page.read_text(encoding="utf-8"), re.IGNORECASE | re.DOTALL)
           if not scripts:
               raise SystemExit("FAIL: expected inline application scripts to validate")
@@ -163,7 +172,7 @@ jobs:
                   script_path.write_text(script, encoding="utf-8")
                   subprocess.run(["node", "--check", str(script_path)], check=True)
           Path("_site/.nojekyll").touch()
-          print(f"PASS: Pages entry point, Hall of Many Selves room sequence, {len(scripts)} inline JavaScript blocks, disclosure contract, explicit access-record handoff, and exact-build provenance validated.")
+          print(f"PASS: Pages entry point, Hall of Many Selves room sequence, {len(scripts)} inline JavaScript blocks, disclosure contract, assumption outcomes, explicit access-record handoff, and exact-build provenance validated.")
           PY
 
       - name: Upload validated Pages artifact
