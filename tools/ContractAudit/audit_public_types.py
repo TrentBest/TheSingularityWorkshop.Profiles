@@ -8,9 +8,9 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 TYPE_DECLARATION = re.compile(
-    r"^public\\s+(?:(?:sealed|abstract|static|readonly|partial)\\s+)*"
-    r"(?:class|interface|enum|struct|record(?:\\s+(?:class|struct))?)"
-    r"\\s+([A-Za-z_]\\w*)",
+    r"^public\s+(?:(?:sealed|abstract|static|readonly|partial)\s+)*"
+    r"(?:class|interface|enum|struct|record(?:\s+(?:class|struct))?)"
+    r"\s+([A-Za-z_]\w*)",
     re.MULTILINE,
 )
 
