@@ -77,6 +77,9 @@ A direct inspection of all 16 root-level C# implementation files on development 
 
 ## 05 — Next execution sequence
 
+**CI improvement delivered:** `tools/ContractAudit/audit_public_types.py` now discovers root-level public C# declarations and checks that each has a focused type page and entries in the type index, API map, and UML inventory. The build workflow runs this check before restore/build/test. It is deliberately a coverage drift check, not a generated API model or a substitute for member-level review, test traceability, or semantic accuracy.
+
+
 1. Complete the remaining per-type documentation and UML/use-case neighborhoods, keeping each contract traceable to source, tests, and consumer examples.
 2. Independently rescan public declarations and members; compare the result with `docs/UML/README.md`, `docs/API.md`, and the source-to-test traceability matrix.
 3. Add sequence/control-flow diagrams only for interactions whose behavior is useful and source-verifiable.
