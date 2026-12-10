@@ -128,7 +128,7 @@ header.top,main>.wrap.hero,main>section:not(#profile),#profile>.wrap>.section-he
 </head>
 <body>
 
-  <div class="arrival" id="arrival" aria-label="Profiles introduction" aria-modal="true" role="dialog">
+  <div class="arrival" id="arrival" aria-label="Profiles introduction" aria-modal="true" aria-hidden="true" role="dialog">
     <div class="arrival-inner">
       <div class="arrival-kicker"><span>THE SINGULARITY WORKSHOP</span><span>AN ENCOUNTER IN IDENTITY</span></div>
       <div class="arrival-copy" aria-live="polite" aria-atomic="true">
@@ -173,7 +173,7 @@ header.top,main>.wrap.hero,main>section:not(#profile),#profile>.wrap>.section-he
   </div>
 </section>
 <section id="profile"><div class="wrap"><div class="section-head"><div class="kicker">01 · The source of truth</div><h2>Everything about you.<br>Nothing shared by accident.</h2><p>This is your complete profile inventory—not a public page. Add the information you choose, including sensitive categories such as gender association, interests, language, accessibility preferences, or anything else. An empty field is still a meaningful state. All fields begin private.</p></div>
-<div class="console"><div class="console-head"><div><strong>PROFILES / PERSONAL WORKSPACE</strong><small>Private by default · useful by permission · revocable by design</small></div><span class="local">LOCAL DEMO · NO SERVER CONNECTION</span></div><div class="workspace">
+<div class="console"><div class="console-head"><div><strong>PROFILES / PERSONAL WORKSPACE</strong><small>Private by default · useful by permission · revocable by design</small></div><div class="console-actions"><button class="tiny" id="arrival-replay" type="button" aria-controls="arrival">Replay arrival</button><span class="local">LOCAL DEMO · NO SERVER CONNECTION</span></div></div><div class="workspace">
 <aside class="rail"><div class="rail-title">YOUR WORKSPACE</div><nav aria-label="Profile workspace"><button class="navtile" data-panel="profile" aria-pressed="true"><span class="glyph">◎</span><span>My profile<small>Fields and values</small></span></button><button class="navtile" data-panel="audiences" aria-pressed="false"><span class="glyph">◉</span><span>My audiences<small>What each sees</small></span></button><button class="navtile" data-panel="groups" aria-pressed="false"><span class="glyph">◇</span><span>My groups<small>Outer and inner circles</small></span></button><button class="navtile" data-panel="market" aria-pressed="false"><span class="glyph">↗</span><span>Data market<small>Buyer demand and offers</small></span></button><button class="navtile" data-panel="intent" aria-pressed="false"><span class="glyph">✧</span><span>My intent<small>Why I share</small></span></button><button class="navtile" data-panel="evidence" aria-pressed="false"><span class="glyph">⌁</span><span>Build proof<small>Source and CI</small></span></button></nav><p class="rail-note">Owner access is not another audience. You always see your complete profile, its values, permissions, offers, and participation history.</p></aside>
 <div class="mainpanel">
 <div id="panel-profile"><div class="panel-title"><div><h3>My information</h3><p>Blank starter fields are prompts, not sample people or pre-filled identities.</p></div><span class="pill" id="field-count">0 fields</span></div><div class="fields" id="field-list"></div>
@@ -242,6 +242,7 @@ const workspaceNav=document.querySelector('.rail nav');if(workspaceNav){workspac
       const next = document.getElementById('arrival-next');
       const enter = document.getElementById('arrival-enter');
       const skip = document.getElementById('arrival-skip');
+      const replayButton = document.getElementById('arrival-replay');
       const audioToggle = document.getElementById('arrival-audio-toggle');
       const audioNote = document.getElementById('arrival-audio-note');
       const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -323,10 +324,31 @@ const workspaceNav=document.querySelector('.rail nav');if(workspaceNav){workspac
       function finish() {
         if (timer) clearTimeout(timer);
         stopSpeech();
-        if (ambience) ambience.gain.setTargetAtTime(0, audioContext.currentTime, .18);
+        if (ambience && audioContext) ambience.gain.setTargetAtTime(0, audioContext.currentTime, .18);
         overlay.classList.add('leaving');
         document.body.classList.remove('intro-active');
-        window.setTimeout(() => { overlay.remove(); document.querySelector('#profile')?.scrollIntoView({behavior: reduced ? 'auto' : 'smooth'}); }, reduced ? 0 : 1050);
+        window.setTimeout(() => {
+          overlay.classList.remove('active', 'leaving');
+          overlay.setAttribute('aria-hidden', 'true');
+          overlay.setAttribute('aria-modal', 'false');
+          replayButton.focus();
+          document.querySelector('#profile')?.scrollIntoView({behavior: reduced ? 'auto' : 'smooth'});
+        }, reduced ? 0 : 1050);
+      }
+      function replay() {
+        if (timer) clearTimeout(timer);
+        stopSpeech();
+        if (ambience && audioContext) ambience.gain.setTargetAtTime(0, audioContext.currentTime, .12);
+        current = 0;
+        overlay.classList.remove('leaving');
+        overlay.classList.add('active');
+        overlay.setAttribute('aria-hidden', 'false');
+        overlay.setAttribute('aria-modal', 'true');
+        document.body.classList.add('intro-active');
+        if (enabled) startAmbience();
+        render();
+        schedule();
+        next.focus();
       }
       function advance() {
         if (current < scenes.length - 1) { current++; render(); schedule(); }
@@ -353,10 +375,13 @@ const workspaceNav=document.querySelector('.rail nav');if(workspaceNav){workspac
       next.addEventListener('click', advance);
       enter.addEventListener('click', finish);
       skip.addEventListener('click', finish);
+      replayButton.addEventListener('click', replay);
       overlay.addEventListener('keydown', event => { if (event.key === 'Escape') finish(); if (event.key === 'Enter' && event.target === overlay) advance(); });
       document.body.classList.add('intro-active');
       overlay.classList.add('active');
+      overlay.setAttribute('aria-hidden', 'false');
       render();
+      next.focus();
       schedule();
     })();
   
