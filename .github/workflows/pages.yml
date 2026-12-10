@@ -98,6 +98,10 @@ jobs:
               raise SystemExit(f"FAIL: expected html lang, one h1, one main; got {audit.lang}, {audit.h1}, {audit.main}")
           if 'id="arrival"' not in page_text or 'id="arrival-next"' not in page_text or 'id="arrival-skip"' not in page_text:
               raise SystemExit("FAIL: the Profiles arrival threshold must include its overlay, continue, and skip controls")
+          if 'id="arrival-replay"' not in page_text or "function replay()" not in page_text or "replayButton.addEventListener('click', replay)" not in page_text:
+              raise SystemExit("FAIL: the Profiles arrival cinematic must expose a working replay control")
+          if "aria-hidden', 'false'" not in page_text or "aria-hidden', 'true'" not in page_text:
+              raise SystemExit("FAIL: the arrival overlay must update its accessible visibility state when opened and dismissed")
           if re.search(r'[^{}]*#arrival[^{}]*\{\s*display\s*:\s*none\s*!important', page_text):
               raise SystemExit("FAIL: application-mode CSS must not suppress the arrival cinematic")
           if "prefers-reduced-motion:reduce" not in page_text:
