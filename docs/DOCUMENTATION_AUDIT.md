@@ -3,7 +3,7 @@
 
 # Profiles documentation audit
 
-> **Status:** Working inventory of the `development` branch, inspected 2026-12-09. This is a documentation review, not a source-generated inventory or a CI verification report.
+> **Status:** Working inventory of the `development` branch, inspected 2026-12-10. This is a documentation review, not a source-generated inventory or a CI verification report.
 
 ## 01 — What
 
@@ -66,12 +66,12 @@ The current UML inventory names these declared types:
 | `ProfileRelationship.cs` | `ProfileRelationship` |
 | `ProfileRepresentation.cs` | `ProfileRepresentation` |
 
-A direct inspection of all 16 root-level C# implementation files on development confirmed these 24 top-level public declarations. This is a manual source scan, not a Roslyn-generated inventory or CI drift check. The scan does not enumerate nested/private declarations or all external consumers. The focused ProfileAttributeDefinition and ProfileClaim pages now link their contracts to source and tests; continue checking each remaining type neighborhood directly rather than treating this inventory as a generated call graph.
+A direct inspection of all 16 root-level C# implementation files on development confirmed 25 top-level public declarations. `tools/ContractAudit/audit_public_types.py` now discovers these root-level declarations during CI and verifies a focused type page plus entries in the type index, API map, and UML inventory. This is a coverage drift check—not a Roslyn semantic model, member-level API verification, generated call graph, or proof of test completeness. It does not enumerate nested/private declarations or all external consumers.
 
 ### Existing coverage versus missing coverage
 
 - **Exists:** README, consumer guide, task recipes, theory, architecture, domain definition, privacy, API map, publishing guide, Gallery, contributor guide, LLM onboarding, documentation index, aggregate UML, and a Profile-centered UML/use-case page.
-- **Partial:** per-type documentation, per-type target-centered UML/use cases, source-to-test traceability, data ownership/mutability catalog, and architecture diagram coverage.
+- **Partial:** focused per-type documentation is complete for the 25 root-level public declarations and checked for index/API/UML coverage; per-type target-centered UML/use cases, source-to-test traceability, data ownership/mutability catalog, and architecture diagram coverage remain partial.
 - **Not yet systematic:** sequence diagrams for key interactions and activity/control-flow diagrams for meaningful alternatives, failures, and exceptions.
 - **Not appropriate by default:** deployment topology and MicroBundle/manifest diagrams; Profiles is a domain library and does not own host deployment or MicroBundles.
 
@@ -80,12 +80,12 @@ A direct inspection of all 16 root-level C# implementation files on development 
 **CI improvement delivered:** `tools/ContractAudit/audit_public_types.py` now discovers root-level public C# declarations and checks that each has a focused type page and entries in the type index, API map, and UML inventory. The build workflow runs this check before restore/build/test. It is deliberately a coverage drift check, not a generated API model or a substitute for member-level review, test traceability, or semantic accuracy.
 
 
-1. Complete the remaining per-type documentation and UML/use-case neighborhoods, keeping each contract traceable to source, tests, and consumer examples.
+1. Complete the remaining target-centered UML/use-case neighborhoods and deepen source-to-test traceability, keeping each contract linked to source, tests, and consumer examples.
 2. Independently rescan public declarations and members; compare the result with `docs/UML/README.md`, `docs/API.md`, and the source-to-test traceability matrix.
 3. Add sequence/control-flow diagrams only for interactions whose behavior is useful and source-verifiable.
 4. Continue the Hall of Many Selves presentation from wayfinding into an accessible room-based experience only through shared, verified presentation/runtime contracts; do not add a Profiles-owned spatial engine.
 5. Validate the external identity-binding store seam in its existing draft PR against a real authenticated host integration before treating it as an accepted production capability.
-6. Strengthen CI for internal documentation links, required branding, public-type inventory drift, and executable examples where practical.
+6. Strengthen CI for internal documentation links, required branding, public-type inventory drift, and executable examples where practical. Pages CI now also checks the arrival overlay's skip/replay affordances and the Hall wayfinding contract.
 7. Run the actual build/test workflow and report the exact revision and results. Do not claim green CI based on file presence or an unrun command.
 
 ## Guardrails
