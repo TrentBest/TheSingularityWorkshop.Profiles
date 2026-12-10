@@ -3,7 +3,7 @@
 
 # Profiles documentation audit
 
-> **Status:** Working inventory of the `development` branch, inspected 2026-12-08. This is a documentation review, not a source-generated inventory or a CI verification report.
+> **Status:** Working inventory of the `development` branch, inspected 2026-12-09. This is a documentation review, not a source-generated inventory or a CI verification report.
 
 ## 01 — What
 
