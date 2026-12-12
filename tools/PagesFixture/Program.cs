@@ -104,7 +104,7 @@ var fixture = new
         resolvesCanonicalToPersona = identityLinkStore.IsLinked(profile.Id, personaProfile.Id),
         resolvesPersonaToCanonical = identityLinkStore.IsLinked(personaProfile.Id, profile.Id),
         ordinaryRepresentationIncludesLinkMetadata = ordinaryProjectionExposesIdentityLinks,
-        ordinaryRepresentationProfileId = ordinaryRepresentation.ProfileId.ToString(),
+        ordinaryRepresentationProfileId = ordinaryRepresentation.Id.ToString(),
         storage = "in-memory fixture only; no durable storage",
         ownershipVerification = "not established by link kind or store"
     },
