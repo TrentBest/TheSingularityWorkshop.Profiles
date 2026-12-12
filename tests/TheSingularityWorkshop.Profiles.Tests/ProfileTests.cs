@@ -257,6 +257,43 @@ public sealed class ProfileTests
     }
 
     [Fact]
+    public void HostSuppliedGroupsAreCombinedWithProfileMembershipWithoutMutatingHostContext()
+    {
+        var profile = CreateProfile();
+        var observer = ProfileId.New();
+        var ownerGroup = profile.DefineGroup("Owner-managed group");
+        ownerGroup.Add(observer);
+        var hostGroupId = ProfileId.New();
+
+        profile.SetClaim(new ProfileClaim(
+            ProfileAttributeDefinition.Create("owner-context", typeof(string)),
+            "owner-membership"));
+        profile.SetDisclosureRule(new DisclosureRule(
+            "owner-context",
+            DisclosureScope.Group,
+            allowedGroups: new HashSet<ProfileId> { ownerGroup.Id }));
+
+        profile.SetClaim(new ProfileClaim(
+            ProfileAttributeDefinition.Create("host-context", typeof(string)),
+            "host-membership"));
+        profile.SetDisclosureRule(new DisclosureRule(
+            "host-context",
+            DisclosureScope.Group,
+            allowedGroups: new HashSet<ProfileId> { hostGroupId }));
+
+        var hostSuppliedGroups = new HashSet<ProfileId> { hostGroupId };
+
+        var ownerOnly = profile.RepresentTo(observer);
+        Assert.Contains("owner-context", ownerOnly.Claims.Keys);
+        Assert.DoesNotContain("host-context", ownerOnly.Claims.Keys);
+
+        var combined = profile.RepresentTo(observer, hostSuppliedGroups);
+        Assert.Contains("owner-context", combined.Claims.Keys);
+        Assert.Equal("host-membership", combined.Claims["host-context"]);
+        Assert.Equal(new[] { hostGroupId }, hostSuppliedGroups);
+    }
+
+    [Fact]
     public void RepresentationOverrideCanReplaceSensitiveValue()
     {
         var profile = CreateProfile();
