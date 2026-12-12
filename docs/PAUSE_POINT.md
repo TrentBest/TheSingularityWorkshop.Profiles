@@ -3,6 +3,17 @@
 
 # Profiles development pause point
 
+## 2026-12-12 observer-group contract continuation
+
+- Added `HostSuppliedGroupsAreCombinedWithProfileMembershipWithoutMutatingHostContext` to `ProfileTests.cs`. It verifies that Profile-owned membership and trusted host-supplied group IDs contribute independently to group-scoped disclosure, and that `RepresentTo` does not mutate the caller's group set.
+- Updated [test traceability](UML/TEST_TRACEABILITY.md) to distinguish validation/composition coverage from the host's responsibility to establish trustworthy membership context.
+- Exact test commit: [`9e65a0ce12d605f91865a4de1454b5bc287b0603`](https://github.com/TrentBest/TheSingularityWorkshop.Profiles/commit/9e65a0ce12d605f91865a4de1454b5bc287b0603). Exact traceability checkpoint: [`e2cd46c2fcfd690952d72550566eba6e28a0fee9`](https://github.com/TrentBest/TheSingularityWorkshop.Profiles/commit/e2cd46c2fcfd690952d72550566eba6e28a0fee9).
+- [Build, Test, Coverage, and Pack #49029003788](https://github.com/TrentBest/TheSingularityWorkshop.Profiles/actions/runs/49029003788) passed on the exact traceability checkpoint: 59 tests passed, zero failed/skipped; package pack and package audit succeeded; NuGet publication skipped.
+- [Profiles Pages #49029003998](https://github.com/TrentBest/TheSingularityWorkshop.Profiles/actions/runs/49029003998) passed on the exact checkpoint. Artifact-only static site, package fixture, Mirror Gallery, exact-build provenance, and pinned CiAi checks passed. Artifact ID `16639897267`, 25,884 bytes, SHA-256 `ad7c292df7fd242e3f43306f33dda6e086e43008933a7c98ae0b508062e0890a`. Deploy job skipped.
+- [Sith Policy #49029003707](https://github.com/TrentBest/TheSingularityWorkshop.Profiles/actions/runs/49029003707) failed because the branch inventory remains `development`, `feature/ci-ai-profile-binding-store-contract`, and `master`. The feature branch and draft PR #9 remain untouched and owner-controlled.
+- The current `development` head [`ef8e643755868e43fb222a6de9c348fbfe233767`](https://github.com/TrentBest/TheSingularityWorkshop.Profiles/commit/ef8e643755868e43fb222a6de9c348fbfe233767) is an automated `assets/sith-policy.json` evidence refresh only; comparing it with `e2cd46c` shows no source or documentation changes.
+- StoryBuilder #20 remains the canonical narrative handoff. The latest comments still contain no StoryBuilder-authored Profiles room/scene/beat IDs or immutable authored-edition digest. The Hall of Many Selves remains a proposal; no spatial runtime or StoryBuilder runtime integration is claimed.
+
 ## 2026-12-12 continuation checkpoint
 
 - Latest implementation/documentation checkpoint: [2ebf6f005fe63aa7fffcabed773c0976ad960b5d](https://github.com/TrentBest/TheSingularityWorkshop.Profiles/commit/2ebf6f005fe63aa7fffcabed773c0976ad960b5d). The current `development` head may advance through automated Sith-policy evidence refreshes that modify `assets/sith-policy.json` only; compare before treating such metadata commits as source changes.
