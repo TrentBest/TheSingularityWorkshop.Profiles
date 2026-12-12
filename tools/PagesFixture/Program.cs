@@ -72,13 +72,42 @@ var accessRecorder = new InMemoryFixtureAccessRecorder();
 accessRecorder.Record(new ProfileAccessRecord(profile.Id, accessObserverId, accessTimestamp));
 var recordedAccess = accessRecorder.Records.Single();
 
+// Persona identity is represented by a separate Profile and a private trusted-infrastructure link.
+var personaProfile = new Profile(ProfileEntityKind.Individual, "Ari Studio");
+var identityLinkStore = new ProfileIdentityLinkStore();
+identityLinkStore.Add(new ProfileIdentityLink(profile.Id, personaProfile.Id, ProfileIdentityLinkKind.Persona));
+var ordinaryRepresentation = profile.RepresentTo(ProfileId.New());
+var ordinaryProjectionExposesIdentityLinks = typeof(ProfileRepresentation).GetProperties()
+    .Any(property => property.Name.Contains("IdentityLink", StringComparison.OrdinalIgnoreCase));
+if (!identityLinkStore.IsLinked(profile.Id, personaProfile.Id)
+    || !identityLinkStore.IsLinked(personaProfile.Id, profile.Id)
+    || ordinaryProjectionExposesIdentityLinks)
+{
+    Console.Error.WriteLine("FAIL: private persona link escaped its trusted-infrastructure boundary.");
+    return 3;
+}
+
 var fixture = new
 {
-    schema = "profiles.package-observer-fixture.v3",
+    schema = "profiles.package-observer-fixture.v4",
     sourceSha,
     generatedBy = ".NET 10 · TheSingularityWorkshop.Profiles public API",
     fictionalData = true,
     profile = new { kind = profile.Kind.ToString(), displayName = profile.DisplayName },
+    identityLinks = new
+    {
+        contract = "ProfileIdentityLink + ProfileIdentityLinkStore",
+        kind = ProfileIdentityLinkKind.Persona.ToString(),
+        canonicalProfileId = profile.Id.ToString(),
+        personaProfileId = personaProfile.Id.ToString(),
+        trustedStoreLinkCount = identityLinkStore.Links.Count,
+        resolvesCanonicalToPersona = identityLinkStore.IsLinked(profile.Id, personaProfile.Id),
+        resolvesPersonaToCanonical = identityLinkStore.IsLinked(personaProfile.Id, profile.Id),
+        ordinaryRepresentationIncludesLinkMetadata = ordinaryProjectionExposesIdentityLinks,
+        ordinaryRepresentationProfileId = ordinaryRepresentation.ProfileId.ToString(),
+        storage = "in-memory fixture only; no durable storage",
+        ownershipVerification = "not established by link kind or store"
+    },
     accessRecording = new
     {
         contract = "ProfileAccessRecord + IProfileAccessRecorder",
