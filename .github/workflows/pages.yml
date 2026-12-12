@@ -116,6 +116,8 @@ jobs:
               raise SystemExit("FAIL: the room sequence must retain its horizontal corridor navigation")
           if "@media(prefers-reduced-motion:reduce){.wing-door{transition:none}" not in page_text:
               raise SystemExit("FAIL: corridor doorway transitions must respect reduced-motion preferences")
+          if 'id="identity-link-proof"' not in page_text or 'id="identity-link-output"' not in page_text or "The Mirror Gallery: one identity, separate personas" not in page_text:
+              raise SystemExit("FAIL: Mirror Gallery must present the package-backed private persona exhibit")
           record = {
               "schema": "profiles.pages-build.v1",
               "repository": os.environ["REPOSITORY"],
