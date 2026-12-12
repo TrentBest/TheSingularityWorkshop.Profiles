@@ -131,7 +131,7 @@ jobs:
           if not fixture.is_file():
               raise SystemExit("FAIL: package-backed observer fixture was not generated")
           payload = json.loads(fixture.read_text(encoding="utf-8"))
-          if payload.get("schema") != "profiles.package-observer-fixture.v3" or payload.get("sourceSha") != os.environ["SOURCE_SHA"]:
+          if payload.get("schema") != "profiles.package-observer-fixture.v4" or payload.get("sourceSha") != os.environ["SOURCE_SHA"]:
               raise SystemExit("FAIL: package fixture schema or source SHA does not match this build")
           access = payload.get("accessRecording", {})
           access_record = access.get("record", {})
@@ -139,6 +139,15 @@ jobs:
               raise SystemExit("FAIL: access recording must remain an explicit host handoff")
           if access.get("recorderReceivedCount") != 1 or access.get("persistence") != "in-memory fixture only; no durable storage":
               raise SystemExit("FAIL: access recorder fixture must disclose its in-memory-only boundary")
+          identity = payload.get("identityLinks", {})
+          if identity.get("kind") != "Persona" or identity.get("trustedStoreLinkCount") != 1:
+              raise SystemExit("FAIL: private persona-link fixture did not exercise the trusted store")
+          if identity.get("resolvesCanonicalToPersona") is not True or identity.get("resolvesPersonaToCanonical") is not True:
+              raise SystemExit("FAIL: private persona-link fixture must prove symmetric pair lookup")
+          if identity.get("ordinaryRepresentationIncludesLinkMetadata") is not False:
+              raise SystemExit("FAIL: ordinary representation must not expose private identity-link metadata")
+          if identity.get("ownershipVerification") != "not established by link kind or store":
+              raise SystemExit("FAIL: persona-link fixture must preserve the ownership-verification boundary")
           if not access_record.get("profileId") or not access_record.get("observerId") or not access_record.get("accessedAt"):
               raise SystemExit("FAIL: access record must contain profile, observer, and timestamp")
 
