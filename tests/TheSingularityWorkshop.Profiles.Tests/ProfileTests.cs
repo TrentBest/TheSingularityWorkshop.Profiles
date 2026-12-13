@@ -373,7 +373,7 @@ public sealed class ProfileTests
     }
 
     [Fact]
-    public void ExcludedObserverReceivesOnlyAnonymousRepresentation()
+    public void ExcludedObserverReceivesOnlyMinimalPseudonymousRepresentation()
     {
         var profile = CreateProfile();
         var observer = ProfileId.New();
