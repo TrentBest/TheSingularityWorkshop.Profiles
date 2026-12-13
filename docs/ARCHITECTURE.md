@@ -51,7 +51,7 @@ Profile + observer ID + optional trusted group IDs
              own group memberships
                     |
                     v
-       excluded? -- yes --> anonymous projection
+       excluded? -- yes --> minimal pseudonymous projection
           |
           no
           v
