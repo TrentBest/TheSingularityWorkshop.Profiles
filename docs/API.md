@@ -81,7 +81,7 @@ Represent and keep private links between canonical and linked profiles. The stor
 
 ### `ExternalIdentityReference` and `ProfileExternalIdentityBinding`
 
-A provider-qualified external identity reference and its mapping to a domain profile. The reference contains issuer/provider and subject identifiers, not credentials. The binding is a mapping contract, not caller authentication or authorization; authentication, mapping policy, and protected persistence remain host responsibilities.
+A provider-qualified external identity reference and its mapping to a domain profile. The reference contains issuer/provider and subject identifiers, not credentials. The binding is a mapping contract, not caller authentication or authorization; authentication and mapping policy remain host responsibilities. `IProfileExternalIdentityBindingStore` defines the trusted host persistence seam, including atomic uniqueness, lookup, and unlink operations. Production durability, access control, and revocation/audit history remain host responsibilities. See [the store contract](Types/IProfileExternalIdentityBindingStore.md).
 
 ## Data licensing
 
