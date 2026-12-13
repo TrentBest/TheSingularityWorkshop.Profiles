@@ -25,6 +25,10 @@ The current site has four distinct layers:
 
 The package does not expose a first-class persona aggregate or an active-persona switching API. A separate public-facing persona is represented as another `Profile`, optionally associated with a canonical profile through `ProfileIdentityLinkKind.Persona`. The link is held by the separate in-memory `ProfileIdentityLinkStore`; it is not part of an ordinary `ProfileRepresentation`. The link kind does not prove common ownership, and the store does not authenticate, authorize, or resolve a caller's identity. A production host must supply those trusted services.
 
+### Exclusion semantics
+
+The owner-first workbench now states an important privacy boundary directly beside its group/exclusion controls: exclusion withholds the display name and claims, but the package intentionally retains the stable `ProfileId`. This is a minimal pseudonymous projection, not anonymity or unlinkability; recipients can correlate representations carrying the same ID. The regression test asserts that the ID remains the same across observer projections. A host that requires unlinkability must avoid exposing the stable identifier or provide a recipient-specific pseudonym mapping. Profiles does not currently implement that mapping, and the page must not imply that exclusion revokes access to a Profile object already held by a consumer.
+
 ### Proposed Workshop mystery direction — not implemented
 
 The owner has proposed a Clue-style first-person murder mystery as a possible shared Pages/Experience showcase. The direction is an original closed-circle whodunit: explore an authored location, inspect evidence, interview witnesses, collect clues, and solve a deduction puzzle. This is a proposal, not current Profiles functionality or StoryBuilder canon.
