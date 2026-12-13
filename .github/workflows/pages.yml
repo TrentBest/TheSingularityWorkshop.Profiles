@@ -64,6 +64,8 @@ jobs:
           cp .ciai/repository.json _site/repository.json
           cp .ciai/progress.json _site/progress.json
           dotnet run --project tools/PagesFixture/PagesFixture.csproj --configuration Release -- --output _site/data/package-fixture.json
+          dotnet run --project tools/PagesFixture/PagesFixture.csproj --configuration Release -- --output /tmp/package-fixture-repeat.json
+          cmp --silent _site/data/package-fixture.json /tmp/package-fixture-repeat.json || { echo "FAIL: package fixture output is not byte-for-byte reproducible"; exit 1; }
           python - <<'PY'
           import json
           import os
