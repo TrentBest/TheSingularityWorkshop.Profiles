@@ -3,6 +3,19 @@
 
 # Profiles development pause point
 
+## 2026-12-12 ADP and Pages coordination refresh
+
+- Repository: `TrentBest/TheSingularityWorkshop.Profiles`; active work remains on `development`; permanent branch policy remains exactly `development` + `master`.
+- Current development head at this inspection: [`1f7526cd3c6599c0276804e14d7e5d833d8a00a1`](https://github.com/TrentBest/TheSingularityWorkshop.Profiles/commit/1f7526cd3c6599c0276804e14d7e5d833d8a00a1). The immediately preceding verified documentation checkpoint is [`5537a7592375790c8816c1d33524e0d5c6097514`](https://github.com/TrentBest/TheSingularityWorkshop.Profiles/commit/5537a7592375790c8816c1d33524e0d5c6097514); the current head is the automated Sith evidence refresh after that checkpoint.
+- Exact-checkpoint [Build/Test/Coverage/Pack #49029207328](https://github.com/TrentBest/TheSingularityWorkshop.Profiles/actions/runs/49029207328) succeeded. Restore, build, tests, coverage, package pack and package audit passed; NuGet publication was skipped.
+- Exact-checkpoint [Profiles Pages #49029207769](https://github.com/TrentBest/TheSingularityWorkshop.Profiles/actions/runs/49029207769) succeeded. Static experience and package-backed fixture validation passed. Artifact ID `16639919353`, 25,893 bytes, SHA-256 `73121119373152e0ab3cdd5f1466696c67893ca4dae4be0706643bd7f27680dd`; deployment was skipped. This is an artifact validation, not a live Pages deployment.
+- [Sith Policy #49029207336](https://github.com/TrentBest/TheSingularityWorkshop.Profiles/actions/runs/49029207336) remains failed because the repository has the owner-controlled extra branch `feature/ci-ai-profile-binding-store-contract` in addition to `development` and `master`. Do not delete the branch or close its draft PR automatically.
+- ADP identity integration remains tracked by [Profiles #8](https://github.com/TrentBest/TheSingularityWorkshop.Profiles/issues/8). Profiles supplies provider-neutral identity mapping; the authenticated host owns principal validation and account-link authorization; CiAi owns entitlement and ADP admission; FSM_Execution owns accepted-work lifecycle and execution. A full Profile must never be projected to CiAi as a licensee record.
+- Draft [PR #9](https://github.com/TrentBest/TheSingularityWorkshop.Profiles/pull/9) proposes `IProfileExternalIdentityBindingStore`, but its feature branch is divergent and 244 commits behind current `development` (7 commits ahead). Its old contract tests passed on its historical head; that is not current-development validation. Do not merge or port blindly. Reconcile the interface against the current development API, rebase/recreate on the approved branch, and validate atomic uniqueness, multi-issuer binding, unlink/revocation semantics, and host trust boundaries before treating the seam as accepted.
+- [StoryBuilder #20](https://github.com/TrentBest/StoryBuilder/issues/20) still lacks canonical Profiles destination/room/scene/beat IDs and an immutable authored-edition digest. StoryBuilder owns canon and spatial/runtime handoff; Profiles owns domain truth and package-backed fictional evidence. The Hall of Many Selves remains browser-native corridor wayfinding, not walkable rooms or a StoryBuilder runtime integration.
+- No Pages deployment, NuGet publication, merge, release, or branch deletion was performed or authorized.
+
+
 ## 2026-12-12 observer-group contract continuation
 
 - Added `HostSuppliedGroupsAreCombinedWithProfileMembershipWithoutMutatingHostContext` to `ProfileTests.cs`. It verifies that Profile-owned membership and trusted host-supplied group IDs contribute independently to group-scoped disclosure, and that `RepresentTo` does not mutate the caller's group set.
