@@ -142,6 +142,12 @@ jobs:
           if access.get("recorderReceivedCount") != 1 or access.get("persistence") != "in-memory fixture only; no durable storage":
               raise SystemExit("FAIL: access recorder fixture must disclose its in-memory-only boundary")
           identity = payload.get("identityLinks", {})
+          if identity.get("identityEncoding") != "stable fixture-local labels; runtime ProfileId values are not exported":
+              raise SystemExit("FAIL: package fixture identifiers must use deterministic fixture-local labels")
+          if identity.get("canonicalProfileId") != "profile:canonical" or identity.get("personaProfileId") != "profile:persona" or identity.get("ordinaryRepresentationProfileId") != "profile:canonical":
+              raise SystemExit("FAIL: package fixture identity labels must be stable")
+          if access_record.get("profileId") != "profile:canonical" or access_record.get("observerId") != "observer:access-audit":
+              raise SystemExit("FAIL: package fixture access-record labels must be stable")
           if identity.get("kind") != "Persona" or identity.get("trustedStoreLinkCount") != 1:
               raise SystemExit("FAIL: private persona-link fixture did not exercise the trusted store")
           if identity.get("resolvesCanonicalToPersona") is not True or identity.get("resolvesPersonaToCanonical") is not True:
