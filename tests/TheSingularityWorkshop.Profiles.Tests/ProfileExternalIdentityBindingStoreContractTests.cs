@@ -41,6 +41,24 @@ public sealed class ProfileExternalIdentityBindingStoreContractTests
     }
 
     [Fact]
+    public async Task SameSubjectFromDifferentIssuersAreDistinctExternalIdentities()
+    {
+        var store = new InMemoryBindingStore();
+        var first = new ProfileExternalIdentityBinding(
+            ProfileId.New(), new ExternalIdentityReference("https://issuer-a.example", "shared-subject"));
+        var second = new ProfileExternalIdentityBinding(
+            ProfileId.New(), new ExternalIdentityReference("https://issuer-b.example", "shared-subject"));
+
+        Assert.True(await store.TryAddAsync(first));
+        Assert.True(await store.TryAddAsync(second));
+
+        Assert.Equal(first.ProfileId,
+            (await store.FindByExternalIdentityAsync(first.ExternalIdentity))!.ProfileId);
+        Assert.Equal(second.ProfileId,
+            (await store.FindByExternalIdentityAsync(second.ExternalIdentity))!.ProfileId);
+    }
+
+    [Fact]
     public async Task ConcurrentAddsCannotOverwriteTheWinningBinding()
     {
         var store = new InMemoryBindingStore();
