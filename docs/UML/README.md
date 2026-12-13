@@ -38,7 +38,8 @@ A single aggregate diagram cannot answer every question. Type pages explain indi
 |---|---|
 | [`Assumptions.cs`](../../Assumptions.cs) | `AssumptionDefinition`, `AssumptionResultKind`, `AssumptionResult`, `IProfileAssumptionResolver`, `ProfileAssumptionResolver` |
 | [`Disclosure.cs`](../../Disclosure.cs) | `DisclosureScope`, `DisclosureRule` |
-| [`ExternalIdentityBinding.cs`](../../ExternalIdentityBinding.cs) | `ExternalIdentityReference`, `ProfileExternalIdentityBinding` |\n| [`IProfileExternalIdentityBindingStore.cs`](../../IProfileExternalIdentityBindingStore.cs) | `IProfileExternalIdentityBindingStore` |
+| [`ExternalIdentityBinding.cs`](../../ExternalIdentityBinding.cs) | `ExternalIdentityReference`, `ProfileExternalIdentityBinding` |
+| [`IProfileExternalIdentityBindingStore.cs`](../../IProfileExternalIdentityBindingStore.cs) | `IProfileExternalIdentityBindingStore` |
 | [`Profile.cs`](../../Profile.cs) | `Profile` |
 | [`ProfileAccessLog.cs`](../../ProfileAccessLog.cs) | `ProfileAccessRecord`, `IProfileAccessRecorder` |
 | [`ProfileAttributeDefinition.cs`](../../ProfileAttributeDefinition.cs) | `ProfileAttributeDefinition` |
