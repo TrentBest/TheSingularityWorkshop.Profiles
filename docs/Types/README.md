@@ -25,7 +25,8 @@ This directory documents individual public types. Source and XML API documentati
 | `ProfileIdentityLinkKind` | [ProfileIdentityLink.cs](../../ProfileIdentityLink.cs) | [ProfileIdentityLinkKind](ProfileIdentityLinkKind.md) |
 | `ProfileIdentityLinkStore` | [ProfileIdentityLinkStore.cs](../../ProfileIdentityLinkStore.cs) | [ProfileIdentityLinkStore](ProfileIdentityLinkStore.md) |
 | `ExternalIdentityReference` | [ExternalIdentityBinding.cs](../../ExternalIdentityBinding.cs) | [ExternalIdentityReference](ExternalIdentityReference.md) |
-| `ProfileExternalIdentityBinding` | [ExternalIdentityBinding.cs](../../ExternalIdentityBinding.cs) | [ProfileExternalIdentityBinding](ProfileExternalIdentityBinding.md) |\n| `IProfileExternalIdentityBindingStore` | [IProfileExternalIdentityBindingStore.cs](../../IProfileExternalIdentityBindingStore.cs) | [IProfileExternalIdentityBindingStore](IProfileExternalIdentityBindingStore.md) |
+| `ProfileExternalIdentityBinding` | [ExternalIdentityBinding.cs](../../ExternalIdentityBinding.cs) | [ProfileExternalIdentityBinding](ProfileExternalIdentityBinding.md) |
+| `IProfileExternalIdentityBindingStore` | [IProfileExternalIdentityBindingStore.cs](../../IProfileExternalIdentityBindingStore.cs) | [IProfileExternalIdentityBindingStore](IProfileExternalIdentityBindingStore.md) |
 | `ProfileDataLicensePolicy` | [ProfileDataLicensePolicy.cs](../../ProfileDataLicensePolicy.cs) | [ProfileDataLicensePolicy](ProfileDataLicensePolicy.md) |
 | `ProfileAccessRecord` | [ProfileAccessLog.cs](../../ProfileAccessLog.cs) | [ProfileAccessRecord](ProfileAccessRecord.md) |
 | `IProfileAccessRecorder` | [ProfileAccessLog.cs](../../ProfileAccessLog.cs) | [IProfileAccessRecorder](IProfileAccessRecorder.md) |
