@@ -13,7 +13,7 @@ A single aggregate diagram cannot answer every question. Type pages explain indi
 
 ## 03 — How: current coverage
 
-**Inventory basis:** the last full manual inspection of all 16 root-level C# implementation files and their top-level public declarations was 2026-11-07. On 2026-12-09, the listed identity-link, assumption, representation, and test-traceability references were spot-checked against `development`; this was not a repeat of the full 16-file inventory. The inventory remains source-reviewed, but CI now checks root-level public declarations against the type pages, type index, API map, and this UML inventory. This check does not enumerate nested/private types or external consumers, generate UML, inspect members, or prove test coverage. Source links point to the current `development` branch.
+**Inventory basis:** the last full manual inspection of all 17 root-level C# implementation files and their top-level public declarations was refreshed on 2026-12-13 after adding the external identity binding store contract. The inventory remains source-reviewed, but CI now checks root-level public declarations against the type pages, type index, API map, and this UML inventory. This check does not enumerate nested/private types or external consumers, generate UML, inspect members, or prove test coverage. Source links point to the current `development` branch.
 
 ### Existing artifact
 
@@ -21,7 +21,7 @@ A single aggregate diagram cannot answer every question. Type pages explain indi
 |---|---|---|
 | Aggregate domain UML | Exists | [ProfileUML.md](ProfileUML.md); hand-authored overview |
 | Architecture/component view | Exists | [Architecture guide](../ARCHITECTURE.md) and source-informed SVG |
-| Per-type pages | Complete (25/25) | [Type reference index](../Types/README.md) links a focused page for every inventoried top-level public declaration; this does not imply complete UML or test traceability |
+| Per-type pages | Complete (26/26) | [Type reference index](../Types/README.md) links a focused page for every inventoried top-level public declaration; this does not imply complete UML or test traceability |
 | Per-type target-centered neighborhoods | Partial | [Profile](ProfileTypeUML.md) and [ProfileClaim](ProfileClaimUML.md) are hand-authored/source-checked; remaining types are not yet covered |
 | Per-type use cases | Partial | Profile use cases are documented in [ProfileTypeUML.md](ProfileTypeUML.md); claim workflows are documented in [ProfileClaimUML.md](ProfileClaimUML.md); remaining types are not yet covered |
 | Sequence diagrams | Initial source-backed coverage | [InteractionSequences.md](InteractionSequences.md) documents representation and assumption-resolution flows; this is not yet a complete workflow set |
@@ -38,7 +38,7 @@ A single aggregate diagram cannot answer every question. Type pages explain indi
 |---|---|
 | [`Assumptions.cs`](../../Assumptions.cs) | `AssumptionDefinition`, `AssumptionResultKind`, `AssumptionResult`, `IProfileAssumptionResolver`, `ProfileAssumptionResolver` |
 | [`Disclosure.cs`](../../Disclosure.cs) | `DisclosureScope`, `DisclosureRule` |
-| [`ExternalIdentityBinding.cs`](../../ExternalIdentityBinding.cs) | `ExternalIdentityReference`, `ProfileExternalIdentityBinding` |
+| [`ExternalIdentityBinding.cs`](../../ExternalIdentityBinding.cs) | `ExternalIdentityReference`, `ProfileExternalIdentityBinding` |\n| [`IProfileExternalIdentityBindingStore.cs`](../../IProfileExternalIdentityBindingStore.cs) | `IProfileExternalIdentityBindingStore` |
 | [`Profile.cs`](../../Profile.cs) | `Profile` |
 | [`ProfileAccessLog.cs`](../../ProfileAccessLog.cs) | `ProfileAccessRecord`, `IProfileAccessRecorder` |
 | [`ProfileAttributeDefinition.cs`](../../ProfileAttributeDefinition.cs) | `ProfileAttributeDefinition` |
@@ -66,11 +66,11 @@ Sequence diagrams should identify caller/callee source methods, inputs/outputs, 
 The public surface is intentionally concentrated in the root-level files. Several implementation details matter to documentation accuracy:
 
 - `Profile`, `ProfileGroup`, and `ProfileDataLicensePolicy` are mutable domain objects; their collection views use read-only wrappers or defensive snapshots where documented, but this is not a deep-immutability guarantee for arbitrary claim values.
-- `Profile.RepresentTo` creates an observer-specific projection. Exclusion returns an anonymous representation with no claims; ordinary disclosure rules govern claims and the special `display-name` key.
+- `Profile.RepresentTo` creates an observer-specific projection. Exclusion returns a minimal pseudonymous representation with no claims and the stable ProfileId; ordinary disclosure rules govern claims and the special `display-name` key.
 - `DisclosureRule` separates observer IDs from group IDs and validates scope-specific inputs. Group membership held by the profile itself participates in its projection logic.
 - `ProfileAssumptionResolver` maps `KeyNotFoundException` and `InvalidOperationException` to `Unknown`; other exception types are not swallowed. The predicate receives the original `Profile`.
 - `ProfileIdentityLinkStore` is an in-memory domain implementation, not a persistence adapter. Links are intended for trusted identity infrastructure and are not included in ordinary representations.
-- `ExternalIdentityReference` and `ProfileExternalIdentityBinding` carry a mapping contract, not credentials or proof of authentication.
+- `ExternalIdentityReference` and `ProfileExternalIdentityBinding` carry a mapping contract, not credentials or proof of authentication. `IProfileExternalIdentityBindingStore` defines atomic external-identity uniqueness and lookup/unlink operations; the in-memory test adapter is not a production persistence implementation.
 - `ProfilePublicDataReporter` reports configured public exposure metadata; it does not resolve every observer's eventual representation.
 
 These observations are static source review, not a security audit or runtime verification.
