@@ -25,6 +25,8 @@ The interface does not authenticate callers, prove ownership, authorize account 
 
 Production adapters must use durable storage and protect the mapping data with appropriate access controls. The contract itself is not a durable adapter and does not provide transaction coordination with other host or CiAi operations.
 
+**Lifecycle/provenance limitation:** the current binding and store contracts expose no verification provenance or explicit active/revoked/unverified status. `RemoveAsync` removes the active lookup mapping; it does not return a revocation record or define audit retention. A host that needs those semantics must retain them in its own durable journal and fail closed when a mapping is absent, invalidated, or ambiguous. Do not treat successful lookup as independent proof that the original authentication or account-link authorization remains valid.
+
 Source: [IProfileExternalIdentityBindingStore.cs](../../IProfileExternalIdentityBindingStore.cs).
 
 ## 04 — See it in a minute
