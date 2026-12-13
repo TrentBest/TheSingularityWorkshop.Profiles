@@ -385,6 +385,10 @@ public sealed class ProfileTests
         Assert.Null(representation.DisplayName);
         Assert.Equal("anonymous", representation.Avatar);
         Assert.Empty(representation.Claims);
+
+        // The stable ID is retained across observers, so this is pseudonymous rather than unlinkable.
+        var anotherObserverRepresentation = profile.RepresentTo(ProfileId.New());
+        Assert.Equal(representation.Id, anotherObserverRepresentation.Id);
     }
 
     [Fact]
