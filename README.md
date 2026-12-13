@@ -58,7 +58,7 @@ A canonical identity answers **“Which entity is this?”** A representation an
        only information this observer may receive
 ~~~
 
-For example, the same entity may present a public display name to a visitor, a different avatar to a friend, and an anonymous representation to an excluded observer. The representation is a domain-level projection—not merely a UI view model. See the linked source-informed SVG for current per-key disclosure, group context, avatar precedence, excluded-observer behavior, and the explicit security boundary.
+For example, the same entity may present a public display name to a visitor, a different avatar to a friend, and a minimal pseudonymous representation to an excluded observer. The current contract retains the stable ProfileId in that excluded projection, so recipients can correlate representations carrying the same identifier; it does not promise anonymity or unlinkability. The representation is a domain-level projection—not merely a UI view model. See the linked source-informed SVG for current per-key disclosure, group context, avatar precedence, excluded-observer behavior, and the explicit security boundary.
 
 ### Micro-data: disclose the smallest useful piece
 
