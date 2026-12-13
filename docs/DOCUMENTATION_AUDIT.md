@@ -3,7 +3,7 @@
 
 # Profiles documentation audit
 
-> **Status:** Working inventory of the `development` branch, inspected 2026-12-10. This is a documentation review, not a source-generated inventory or a CI verification report.
+> **Status:** Working inventory of the `development` branch, refreshed 2026-12-13. This is a documentation review, not a source-generated inventory or a CI verification report. The latest checked-in Profiles domain and documentation contracts remain source-backed; the murder-mystery Pages direction is an authored-work dependency, not an implemented runtime.
 
 ## 01 — What
 
@@ -41,7 +41,7 @@ Profiles has a substantial documentation foundation. The next improvement should
 1. The previously recorded README branding defects are resolved in the current `development` snapshot: the moniker points to the shared Visualize asset, the Sith Policy badge is in the badge row, and the canonical Workshop PNG footer is retained. No personal-avatar footer is present.
 2. Keep one clear footer convention. Do not substitute a personal avatar or the SVG moniker for the canonical footer PNG.
 3. Several focused guides are intentionally concise and some lack the shared moniker/footer treatment. Align them as they are substantively edited rather than performing risky, blind mass replacements.
-4. The new Hall of Many Selves wayfinding shell improves narrative orientation, but it does not satisfy the spatial acceptance criterion by itself: its six doorways link to existing sections and do not yet create connected rooms or a walkable environment.
+4. The current Hall of Many Selves wayfinding shell improves narrative orientation, but it does not satisfy the spatial acceptance criterion: its six doorways link to browser sections and do not create connected rooms or a walkable environment. The owner has since selected a first-person murder mystery as the intended destination; `docs/PAGES_EXPERIENCE.md` records the non-canonical creative brief, ownership split, privacy/evidence rules, and explicit 3D integration gates. The README now describes that direction without implying it is implemented.
 
 ### Domain/type documentation
 
@@ -83,7 +83,7 @@ A direct inspection of all 16 root-level C# implementation files on development 
 1. Complete the remaining target-centered UML/use-case neighborhoods and deepen source-to-test traceability, keeping each contract linked to source, tests, and consumer examples.
 2. Independently rescan public declarations and members; compare the result with `docs/UML/README.md`, `docs/API.md`, and the source-to-test traceability matrix.
 3. Add sequence/control-flow diagrams only for interactions whose behavior is useful and source-verifiable.
-4. Continue the Hall of Many Selves presentation from wayfinding into an accessible room-based experience only through shared, verified presentation/runtime contracts; do not add a Profiles-owned spatial engine.
+4. Deliver the murder-mystery Pages experience only after StoryBuilder supplies canonical case/scene/clue IDs and an immutable authored-edition digest, Experiences supplies a validated unique-solution puzzle contract, and the owning host/Renderer/Visualize path proves actual browser-hosted 3D manifestation, locomotion, collision, and interaction. Do not add a Profiles-owned spatial engine or invent story canon.
 5. Validate the external identity-binding store seam in its existing draft PR against a real authenticated host integration before treating it as an accepted production capability.
 6. Strengthen CI for internal documentation links, required branding, public-type inventory drift, and executable examples where practical. Pages CI now also checks the arrival overlay's skip/replay affordances and the Hall wayfinding contract.
 7. Run the actual build/test workflow and report the exact revision and results. Do not claim green CI based on file presence or an unrun command.
