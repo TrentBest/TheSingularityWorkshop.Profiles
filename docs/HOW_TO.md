@@ -139,7 +139,7 @@ person.Exclude(blockedObserver);
 var representation = person.RepresentTo(blockedObserver);
 ~~~
 
-The excluded representation contains the stable profile ID, no display name, the anonymous avatar, and no claims. This is a domain-level representation rule, not a replacement for network authorization or account security.
+The excluded representation contains the stable profile ID, no display name, the anonymous avatar, and no claims. Because the stable ID remains present, this is pseudonymous rather than anonymous or unlinkable: recipients can correlate representations carrying that ID. If unlinkability is required, the host must avoid exposing the stable ID or provide a recipient-specific pseudonym. This is a domain-level representation rule, not a replacement for network authorization or account security.
 
 ## Ask an assumption instead of requesting raw data
 
