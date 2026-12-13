@@ -43,6 +43,10 @@ Profiles has a substantial documentation foundation. The next improvement should
 3. Several focused guides are intentionally concise and some lack the shared moniker/footer treatment. Align them as they are substantively edited rather than performing risky, blind mass replacements.
 4. The current Hall of Many Selves wayfinding shell improves narrative orientation, but it does not satisfy the spatial acceptance criterion: its six doorways link to browser sections and do not create connected rooms or a walkable environment. The owner has since selected a first-person murder mystery as the intended destination; `docs/PAGES_EXPERIENCE.md` records the non-canonical creative brief, ownership split, privacy/evidence rules, and explicit 3D integration gates. The README now describes that direction without implying it is implemented.
 
+### Mutable state and consumer lifecycle
+
+A source review of `Profile`, `ProfileGroup`, `ProfileIdentityLinkStore`, `ProfileClaim`, and `ProfileRepresentation` identified a consumer-facing contract that deserves explicit documentation: read-only collection interfaces are not uniformly snapshots, mutable claim values are retained by reference, and the mutable domain objects provide no internal synchronization. The domain definition and consuming guide now distinguish live read-only views, defensive structural copies, shallow claim-value sharing, and host-owned concurrency/snapshot policy. This is a documentation clarification; it does not change runtime behavior or public API.
+
 ### Domain/type documentation
 
 The current UML inventory names these declared types:
