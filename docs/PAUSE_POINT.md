@@ -123,7 +123,7 @@ A persona is represented by a separate `Profile` with its own `ProfileId`, optio
 
 Issue [#8](https://github.com/TrentBest/TheSingularityWorkshop.Profiles/issues/8) defines the host-facing requirement: resolve an authenticated provider subject plus issuer context to one stable `ProfileId`, then pass only an allowlisted licensee identity to CiAi.
 
-Draft [PR #9](https://github.com/TrentBest/TheSingularityWorkshop.Profiles/pull/9) proposes `IProfileExternalIdentityBindingStore` with atomic external-identity uniqueness, lookup by identity/profile, and unlink operations. Its tests use an in-memory concurrent dictionary; they validate the interface contract, not a production durable adapter.
+`development` now includes `IProfileExternalIdentityBindingStore` with atomic external-identity uniqueness, lookup by identity/profile, and unlink operations. Its contract tests use a test-only in-memory concurrent dictionary; they validate method semantics, not a production durable adapter. Draft [PR #9](https://github.com/TrentBest/TheSingularityWorkshop.Profiles/pull/9) remains an unmerged historical proposal on a stale branch.
 
 The store does not authenticate callers, authorize account linking, prove ownership, persist revocation/audit history, or grant entitlement. The host must derive issuer/subject from a validated principal, authorize mapping changes, supply durable storage and lifecycle/audit handling, fail closed on ambiguous or revoked mappings, and produce the minimal CiAi projection. CiAi remains authoritative for entitlement and ADP admission. PR #9 remains draft; do not merge it as a substitute for host integration or acceptance proof.
 
@@ -136,11 +136,11 @@ The store does not authenticate callers, authorize account linking, prove owners
 - Test traceability matrix: [docs/UML/TEST_TRACEABILITY.md](UML/TEST_TRACEABILITY.md)
 - Focused type documentation under `docs/Types`
 
-Focused type pages now cover all 25 root-level public declarations and CI checks their presence in the type index, API map, and UML inventory. Target-centered per-type UML/use-case pages, sequence/control-flow coverage, and deeper source-to-test traceability remain incomplete. See [UML inventory](UML/README.md).
+Focused type pages now cover all 26 root-level public declarations and CI checks their presence in the type index, API map, and UML inventory. Target-centered per-type UML/use-case pages, sequence/control-flow coverage, and deeper source-to-test traceability remain incomplete. See [UML inventory](UML/README.md).
 
 ## Next engineering direction
 
-1. Validate PR #9's provider-neutral store seam against a real authenticated host integration; preserve the draft state until acceptance evidence exists.
+1. Validate the `IProfileExternalIdentityBindingStore` contract in a real authenticated host integration; keep PR #9 draft and use `development` as the source of truth.
 2. Prove host-side authenticated subject resolution, atomic durable uniqueness, authorization before linking/unlinking, fail-closed mismatch/ambiguity/revocation behavior, and a purpose-limited CiAi licensee projection.
 3. Keep provider SDKs, credentials/tokens, billing, entitlement decisions, durable storage, access control, and revocation/audit execution outside Profiles.
 4. Validate the verification lifecycle proposal with a separate real consumer before adding any public verification API.
@@ -170,3 +170,17 @@ No package publication, release creation, branch merge, branch deletion, or Page
 
 <!-- THE SINGULARITY WORKSHOP FOOTER -->
 <p align="center"><img src="https://raw.githubusercontent.com/TrentBest/FSM_API/master/Documentation/Branding/TheSingularityWorkshop.png" alt="The Singularity Workshop avatar" width="200" /></p>
+
+
+## 2026-12-13 external identity binding contract checkpoint
+
+- Added the provider-neutral `IProfileExternalIdentityBindingStore` contract to `development`: [source commit](https://github.com/TrentBest/TheSingularityWorkshop.Profiles/commit/afcae2efcd3391715a69e8a69f2deae5bb3d4adb). It defines atomic insert-if-absent, lookup by external identity, lookup by profile, and unlink semantics. Duplicate insertion never overwrites an existing mapping.
+- Added test-only contract coverage for duplicate prevention, concurrent insertion, multiple external identities per profile, unlink behavior, and cancellation: [test commit](https://github.com/TrentBest/TheSingularityWorkshop.Profiles/commit/76b8863ad31989bfe1703a8e4237fa3695aba270). The adapter is an in-memory `ConcurrentDictionary`; it is not evidence of cross-process uniqueness, durable persistence, revocation history, or production host integration.
+- Updated the focused type page, API map, architecture, type index, UML inventory, and source-to-test matrix. Latest documentation inventory corrections are [type index](https://github.com/TrentBest/TheSingularityWorkshop.Profiles/commit/6bdffeef7b14e5e1e1d33b71c932650a4fdfe1d8), [UML inventory](https://github.com/TrentBest/TheSingularityWorkshop.Profiles/commit/4654b14698adf488dfc966063d4327ea36052926), and [test traceability](https://github.com/TrentBest/TheSingularityWorkshop.Profiles/commit/87fe736d161609afd955ebccc9975a8fbf87a889).
+- Exact-head [Build/Test/Coverage/Pack #49079882074](https://github.com/TrentBest/TheSingularityWorkshop.Profiles/actions/runs/49079882074) passed on `4654b14698adf488dfc966063d4327ea36052926`, including documentation/provenance audit, public-type coverage audit, restore, build, tests with coverage, package audit, and package artifact upload. NuGet publication was skipped.
+- Exact-head [Profiles Pages #49079882312](https://github.com/TrentBest/TheSingularityWorkshop.Profiles/actions/runs/49079882312) passed static experience assembly and pinned CiAi manifest/progress/admission validation. Artifact [16661990406](https://github.com/TrentBest/TheSingularityWorkshop.Profiles/actions/runs/49079882312) is 26,085 bytes, SHA-256 `3ceb6b77af19365b07d53207b077800f3f9b45cc3000eef60910cd2199d39de1`. Deploy was skipped; this is not a live Pages deployment.
+- [Sith Policy #49079882134](https://github.com/TrentBest/TheSingularityWorkshop.Profiles/actions/runs/49079882134) still fails because the owner-controlled feature branch `feature/ci-ai-profile-binding-store-contract` remains alongside `development` and `master`. No branch was deleted.
+- PR [#9](https://github.com/TrentBest/TheSingularityWorkshop.Profiles/pull/9) remains draft and unmerged. Its head is 278 commits behind and 7 ahead of `development`; do not merge or port its branch wholesale. The reviewed contract was reimplemented directly on `development`.
+- Issue [#8](https://github.com/TrentBest/TheSingularityWorkshop.Profiles/issues/8) remains open for the actual host integration acceptance: authenticated issuer/subject resolution, authorization of link changes, durable atomic uniqueness, fail-closed mismatch/ambiguity/revocation behavior, and the minimal allowlisted CiAi licensee projection. Profiles does not become the authentication or entitlement authority.
+- StoryBuilder [#20](https://github.com/TrentBest/StoryBuilder/issues/20) still lacks authored canonical Profiles destination/room/scene/beat IDs and an immutable authored-edition digest. The Hall of Many Selves remains browser-native wayfinding, not a walkable spatial runtime or StoryBuilder runtime integration.
+- No Pages deployment, NuGet publication, merge, release, branch deletion, or cross-repository code/dependency change occurred.
