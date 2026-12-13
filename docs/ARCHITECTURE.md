@@ -228,7 +228,7 @@ The current package implements profile disclosure and representation behavior; i
 
 Profiles can carry a provider-qualified external identity reference through ExternalIdentityReference and ProfileExternalIdentityBinding. The issuer/provider and subject together identify the external account; an email address is not assumed to be the identity key.
 
-These types describe a mapping only. They do not authenticate a caller, validate a token, verify an email, prove ownership, or decide authorization. Trusted authentication integration must establish the external principal, control creation and storage of mappings, and protect them from disclosure. Provider credentials, tokens, SDKs, and protocol mechanics remain outside Profiles.
+These types describe a mapping only. They do not authenticate a caller, validate a token, verify an email, prove ownership, or decide authorization. The current binding record carries only `ProfileId` and the issuer/subject reference; it does not carry verification provenance or an explicit active/revoked/unverified status. A successful store lookup is therefore not independent proof that a binding remains trustworthy. Trusted host infrastructure must establish the external principal, authorize mapping changes, preserve the evidence and lifecycle/audit state that justify the mapping, and resolve only eligible mappings. Provider credentials, tokens, SDKs, and protocol mechanics remain outside Profiles. Any future Profiles-owned provenance/status contract must be coordinated with production host adapters so that no consumer silently assumes stronger semantics than the store actually guarantees.
 
 ## Coexistence with HeadlessAi
 
