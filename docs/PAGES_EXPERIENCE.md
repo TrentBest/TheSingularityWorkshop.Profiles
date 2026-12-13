@@ -10,7 +10,7 @@ The Pages fixture is generated from the repository's own package/source contract
 
 ## Visitor experience and StoryBuilder coordination
 
-Profiles follows StoryBuilder's [Repository Cinematic and Navigation Contract](https://github.com/TrentBest/StoryBuilder/blob/development/docs/REPOSITORY_CINEMATIC_AND_NAVIGATION_CONTRACT.md). Its six-scene arrival is a repository-specific, sound-off-capable opening in the shared 20–45 second target range; visitors can continue, skip, or replay it from the workbench after entering. Sound remains opt-in, and reduced-motion mode removes the timed cinematic pacing. The chosen navigation model today is **browser-native orientation and semantic section navigation**, an explicit alternative while no shared spatial runtime contract is verified. It is not presented as FPS or RPG movement. StoryBuilder coordinates continuity and authors canon; Profiles owns this bounded presentation and its domain evidence.
+Profiles follows StoryBuilder's [Repository Cinematic and Navigation Contract](https://github.com/TrentBest/StoryBuilder/blob/development/docs/REPOSITORY_CINEMATIC_AND_NAVIGATION_CONTRACT.md). Its six-scene arrival is a repository-specific, sound-off-capable opening in the shared 20–45 second target range; visitors can continue, skip, or replay it from the workbench after entering. Sound remains opt-in, and reduced-motion mode removes the timed cinematic pacing. The required visitor model is **first-person 3D FPS traversal**: WASD / arrow movement, mouse look, and left-click interaction with physical exhibits. The current artifact has not reached that target. Its existing browser-native corridor and tabbed workbench are a staging implementation only—not a spatial scene, walkable room environment, or completed navigation model. StoryBuilder coordinates continuity and authors canon; Profiles owns domain data and package-backed evidence; Renderer owns observer-relative representation; Visualize owns scene manifestation/backend execution; Experiences and the host own locomotion, collision/reachability, input dispatch, accessibility, and runtime lifecycle.
 
 Profiles' place in the shared Workshop universe is the **Identity & Trust institution**. StoryBuilder issue [#20](https://github.com/TrentBest/StoryBuilder/issues/20) proposes the **Hall of Many Selves**: a threshold, mirror/persona gallery, relationship rooms, quiet vault, exchange, Experience gate, and access observatory. These are StoryBuilder-authored narrative proposals; this repository does not own their canon or a spatial runtime.
 
@@ -43,6 +43,26 @@ Profiles' bounded contribution would be fictional witness profiles, distinct ide
 The post-arrival experience is still **not a walkable spatial environment**: the six doorways navigate to existing content sections rather than rendering connected rooms. The next presentation slice should consume StoryBuilder-authored records and shared Workshop presentation/runtime capabilities only when those contracts are available. Do not add a Profiles-specific spatial engine, duplicate StoryBuilder records, or copy profile claims into narrative canon. Use fictional data only.
 
 The shared destination register is owned by [StoryBuilder issue #21](https://github.com/TrentBest/StoryBuilder/issues/21). StoryBuilder's cinematic/navigation contract is now the shared presentation baseline, but issue [#20](https://github.com/TrentBest/StoryBuilder/issues/20) still has no authored canonical Profiles room/scene/beat record set or immutable edition digest. The corridor remains wayfinding only until that handoff and a verified spatial/runtime path exist. Navigation to another repository does not prove a package or runtime integration. Profiles owns domain truth and package evidence; StoryBuilder owns narrative continuity; trusted hosts own authentication, observer context, authorization enforcement, persistence, and audit; Experiences owns runnable Experience semantics.
+
+## Required 3D FPS manifestation
+
+The browser is only the delivery surface. The visitor should experience the Profiles institution by inhabiting it:
+
+- Enter a connected 3D wing, not a set of webpage anchors or a scrollable faux corridor.
+- Use WASD / arrow movement, mouse look, and left-click to inspect or activate nearby exhibits. Escape releases pointer capture or closes an interaction layer.
+- Physical destinations correspond to the six Profiles teaching areas: Threshold, Mirror Gallery, Relationship Rooms, Quiet Vault, Exchange, and Observatory. Each is a room/exhibit in the environment, not a tab.
+- Use diegetic presentation: mirrors, relationship maps, sealed vaults, consent instruments, evidence terminals, and architectural inscriptions. A conventional accessibility/help layer remains available but is not the primary mental model.
+- Focused exhibit content must be driven by the deterministic package-generated fixture in `data/package-fixture.json`, not by a second JavaScript implementation of Profiles rules. Preserve the fixture schema, source SHA, and fictional fixture-local identity labels.
+- The package fixture is evidence, not a live profile service. Do not connect real/private profile data, authenticate visitors, infer authorization, persist visitor changes, or claim access enforcement.
+- Preserve keyboard-only operation, visible focus/target feedback, touch alternatives, reduced-motion behavior, captions/text equivalents, and an immediate Skip / Explore route through the opening.
+- Keep StoryBuilder-authored narrative references separate from Profiles domain fixture IDs. Consume canonical place/scene/beat IDs and immutable authored-edition digest only after StoryBuilder supplies them.
+- Do not implement a competing renderer, visualization backend, physics system, navigation engine, or runtime in the Profiles domain package. The required composition path is StoryBuilder-authored scene references → Profiles semantic fixture → Renderer observer-relative frame → Visualize manifestation → Experiences/host movement, interaction, and lifecycle. Mark every missing adapter honestly.
+
+### First vertical slice
+
+The first acceptance slice is a real 3D Threshold-to-Mirror Gallery traversal: spawn at the institution threshold, move through the connected space, approach and left-click the Mirror Gallery exhibit, and inspect the two fictional Profiles plus their private Persona link through the package-generated v4 evidence. The exhibit must explicitly show that ordinary representations do not expose the private link and that the link does not prove common ownership, authentication, or authorization. The next slice adds Relationship Rooms, Quiet Vault, Exchange, and Observatory as connected destinations.
+
+The current six-door browser-native corridor is **not** this vertical slice. A successful static Pages build is not proof of 3D rendering, FPS input, collision, or runtime integration.
 
 ## Build and publication
 
