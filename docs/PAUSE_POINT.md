@@ -285,3 +285,12 @@ No package publication, release creation, branch merge, branch deletion, or Page
 - This C# CPU frame adapter and the Starbase 01 browser WebGPU runner are separate pieces. The Starbase runner uses procedural geometry and does not consume the adapted `VisualizerFrame`/resource catalog. The missing bridge is a Visualize-owned browser WebGPU backend/host that consumes that frame/resource contract and retains source provenance through presentation/inspection.
 - Updated the Profiles Pages handoff table and audit narrative to avoid claiming the Renderer-to-Visualize adapter is missing. Host/Physics collision-aware locomotion, interaction, accessibility, and lifecycle remain separate acceptance gates.
 - No cross-repository implementation was changed. Exact-head CI remains required. No deployment, package publication, merge, release, `master` write, or branch deletion occurred.
+
+
+## 2026-12-13 — Additional Visualize browser WebGPU host/policy proofs
+
+- Profiles Pages documentation now distinguishes three Visualize browser WebGPU examples: Starbase 01's bounded camera walkabout; Soldier Field's versioned same-origin host-controlled observer pose/projection/viewport API over a procedural scene; and Array-First's shared binary workload upload with a Renderer-generated policy trace that gates near/far cohort refreshes.
+- Evidence boundary: the Array-First trace is synthetic deterministic policy input with simulated refresh completion, not a live Renderer scene/frame. Soldier Field's observer API is not collision-aware FPS locomotion. Neither runner consumes the C# RendererFrameAdapter's adapted `VisualizerFrame` + logical resource catalog + provenance sidecar.
+- The C# Renderer → Visualize adapter, standalone browser WebGPU execution, and CPU/SVG browser-host integration are all real independent capabilities. The missing composition remains the browser WebGPU consumer for adapted Renderer frames/resources/provenance, plus a Profiles-specific revision-pinned scene and host/Physics-owned collision-aware movement, interaction, accessibility, and lifecycle.
+- Updated docs: `docs/PAGES_EXPERIENCE.md` (commit `b63128c9574f90905edd0d51527da2f71f68c4f9`) and `docs/DOCUMENTATION_AUDIT.md` (commit `da103cd2ac26db24e90a8821ced0e75545ef2675`). Exact-head CI has not yet been observed for these new documentation commits.
+- No Profiles runtime/API changes, Pages deployment, NuGet publication, merge, release, `master` write, or branch deletion.
