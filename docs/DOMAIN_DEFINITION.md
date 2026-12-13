@@ -23,7 +23,7 @@ A Profile can describe an individual, company, group, organization, experience, 
 | Representation | A policy-filtered projection for an observer | The canonical Profile or a security sandbox |
 | Group / membership | A domain audience relationship used by disclosure policy | Trusted membership unless the source of membership is trusted |
 | Relationship | A typed semantic link between profiles | An implicit permission grant |
-| Exclusion | An explicit owner decision that limits an observer's representation | Revocation of access to a Profile object already held elsewhere |
+| Exclusion | An explicit owner decision that limits an observer's representation | Revocation of access to a Profile object already held elsewhere, or a guarantee of anonymity/unlinkability |
 | Assumption | A proposition an experience asks the domain to resolve | Proof that its input claims are authoritative |
 | Identity link | A private relation between canonical and presentation profiles | Public profile data or an ordinary observer-visible relationship |
 | External identity reference | Provider/issuer-qualified subject reference | Credentials or proof of authentication |
@@ -54,7 +54,7 @@ The following points describe the package's behavioral boundaries. They are usef
 - **Unknown is not false.** The default resolver maps `KeyNotFoundException` and `InvalidOperationException` from its predicate to `Unknown`; a returned `false` maps to `NotSatisfied`. Other exception types can propagate. A custom resolver must document its own handling of invalid or unresolved input.
 - **Assertions are not verification.** Stored values, provenance, and timestamps do not establish trust or legal authority on their own.
 - **Groups and relationships are not implicit grants.** Only documented disclosure rules and trusted host-provided membership context may influence the audience decision.
-- **Exclusion is conservative.** An excluded observer's representation must not expose ordinary profile claims or private identity links.
+- **Exclusion is conservative but pseudonymous.** An excluded observer's representation withholds ordinary profile claims and private identity links, but the current contract retains the stable `ProfileId`; recipients can therefore correlate representations by that identifier. It is not an anonymity or unlinkability guarantee.
 - **Private identity links stay private.** They must not leak through ordinary representations, exposure reports, or public relationship enumeration.
 - **Projection is not object protection.** A `ProfileRepresentation` limits what it contains; it cannot protect the original `Profile` if the host passes that object to untrusted code.
 - **Claim values have explicit mutability limits.** Collection wrappers and copies do not deep-clone arbitrary CLR objects. API docs and tests must make this boundary clear; immutable values are preferred.
