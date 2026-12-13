@@ -262,6 +262,17 @@ Keep the Profiles package small. Add application-specific adapters rather than t
 
 A host may use [TheSingularityWorkshop.HeadlessAi](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi) for headless agent execution and Profiles for domain identity or observer-specific persona representation. Keep the packages independently usable: HeadlessAi core need not depend on Profiles. The host can pass only the profile representation needed for a task, then separately enforce tool access, data access, and other permissions. Profile claims are descriptive input, not authorization grants.
 
+## Mutable objects and safe sharing
+
+Profiles' domain objects are intentionally usable as in-process mutable models. They are not thread-safe concurrent containers:
+
+- Configure a `Profile` and its groups under one owning context. Do not mutate them while another request or thread is calling `RepresentTo` or enumerating their collections.
+- `Claims`, `Groups`, and `Relationships` are read-only views over live collections, not frozen snapshots. Some other collection properties return defensive structural copies; check the type's XML documentation rather than assuming every `IReadOnly*` property has the same snapshot behavior.
+- `ProfileRepresentation` copies the claims dictionary so later dictionary edits do not alter its structure. It does not deep-clone arbitrary claim values: mutable objects stored as claim values remain shared references. Prefer immutable claim value types/objects and treat them as immutable after creating the claim.
+- The package does not add locks, transaction semantics, durable persistence, or cross-process consistency. If a host shares objects between concurrent operations, it must provide synchronization or publish host-created immutable snapshots.
+
+Read-only collection interfaces prevent callers from changing a collection through that interface; they do not imply thread safety, deep immutability, or authorization.
+
 ## Further reading
 
 - [How-to guide](HOW_TO.md) — task-oriented recipes for common profile operations.
