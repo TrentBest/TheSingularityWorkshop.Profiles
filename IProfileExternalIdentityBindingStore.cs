@@ -6,7 +6,7 @@ namespace TheSingularityWorkshop.Profiles;
 /// <remarks>
 /// Implementations are supplied by trusted host infrastructure. <see cref="TryAddAsync"/>
 /// must enforce uniqueness of an external identity atomically across concurrent callers:
-/// one issuer/subject pair may resolve to at most one profile. A failed insert must not
+/// one exact issuer/subject pair may resolve to at most one profile. The reference values are opaque strings; host code must apply provider-appropriate canonicalization before constructing the reference because Profiles does not normalize them. A failed insert must not
 /// overwrite an existing mapping. The store does not authenticate callers or authorize
 /// mapping changes; the host must do both before calling it.
 ///
