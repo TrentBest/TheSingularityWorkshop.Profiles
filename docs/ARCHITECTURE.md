@@ -266,3 +266,10 @@ Derived results should carry enough provenance to explain their source and trans
 The host and connectors enforce authentication, source scopes, consent, persistence, revocation, audit, and external deletion capabilities. Profiles can define neutral domain vocabulary and observer-specific representations, but must not claim to enforce external account permissions or erase copies outside the host's control.
 
 This direction follows the product principle **Private by default. Useful by permission. Revocable by design.** It preserves the existing boundary: standardize the handshake; preserve the inhabitants.
+
+
+## External identity binding persistence
+
+`IProfileExternalIdentityBindingStore` defines the host-supplied persistence seam for external identity mappings. Its atomic insert operation must prevent one issuer/subject pair from being bound to multiple profiles, including under concurrent writes. A profile may have multiple external identities. The store remains deliberately separate from authentication: only trusted host code may call it after validating the principal and authorizing the mapping operation. Production adapters must provide durable storage, access control, and any audit/revocation history. See [the store contract](Types/IProfileExternalIdentityBindingStore.md).
+
+The interface is a provider-neutral contract, not a production registry. The in-memory adapter used by contract tests proves the method semantics only; it does not prove durable persistence, host authentication, account-link authorization, revocation, or atomic coordination with CiAi admission.
