@@ -28,7 +28,7 @@ A trusted host-side verifier can be designed to answer a proposition such as Age
 
 An exclusion is an explicit owner decision.
 
-The excluded observer receives:
+The excluded observer receives a minimal **pseudonymous** representation:
 
 ~~~text
 stable ProfileId
@@ -36,6 +36,8 @@ anonymous avatar
 no display name
 no claims
 ~~~
+
+The stable `ProfileId` is intentionally retained by the current contract. This is not anonymity or unlinkability: a recipient can correlate separate representations that carry the same ID, even though the display name and claims are withheld. Consumers that require unlinkability must avoid exposing this stable identifier or introduce a host-controlled, recipient-specific pseudonym mapping; Profiles does not currently provide that mapping.
 
 This defines the representation returned by `Profile.RepresentTo`; it is not complete access control. The original in-memory `Profile` still contains its claims. The host application must protect access to that object and enforce authorization at endpoints, persistence, transport, and integrations.
 
@@ -49,7 +51,7 @@ A user can choose different representations for different observers or groups.
 Public       -> simple avatar
 Friends      -> Cheshire Cat
 Game guild   -> fantasy creature
-Excluded     -> anonymous representation
+Excluded     -> minimal pseudonymous representation
 ~~~
 
 The renderer is responsible for rendering the representation. Profiles is responsible for the information boundary.
