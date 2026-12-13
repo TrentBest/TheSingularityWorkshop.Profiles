@@ -2,6 +2,12 @@ using System.Text.Json;
 using TheSingularityWorkshop.Profiles;
 
 var outputPath = GetOutputPath(args);
+
+// ProfileId.New() intentionally remains random in the domain API. The fixture maps runtime
+// IDs to stable, fixture-local labels so the generated artifact is repeatable for one source SHA.
+const string canonicalProfileKey = "profile:canonical";
+const string personaProfileKey = "profile:persona";
+const string accessObserverKey = "observer:access-audit";
 var sourceSha = Environment.GetEnvironmentVariable("SOURCE_SHA");
 if (string.IsNullOrWhiteSpace(sourceSha))
 {
@@ -98,13 +104,14 @@ var fixture = new
     {
         contract = "ProfileIdentityLink + ProfileIdentityLinkStore",
         kind = ProfileIdentityLinkKind.Persona.ToString(),
-        canonicalProfileId = profile.Id.ToString(),
-        personaProfileId = personaProfile.Id.ToString(),
+        canonicalProfileId = canonicalProfileKey,
+        personaProfileId = personaProfileKey,
+        identityEncoding = "stable fixture-local labels; runtime ProfileId values are not exported",
         trustedStoreLinkCount = identityLinkStore.Links.Count,
         resolvesCanonicalToPersona = identityLinkStore.IsLinked(profile.Id, personaProfile.Id),
         resolvesPersonaToCanonical = identityLinkStore.IsLinked(personaProfile.Id, profile.Id),
         ordinaryRepresentationIncludesLinkMetadata = ordinaryProjectionExposesIdentityLinks,
-        ordinaryRepresentationProfileId = ordinaryRepresentation.Id.ToString(),
+        ordinaryRepresentationProfileId = canonicalProfileKey,
         storage = "in-memory fixture only; no durable storage",
         ownershipVerification = "not established by link kind or store"
     },
@@ -114,8 +121,8 @@ var fixture = new
         emittedBy = "Fixture host adapter after an explicit RepresentTo call",
         record = new
         {
-            profileId = recordedAccess.ProfileId.ToString(),
-            observerId = recordedAccess.Observer.ToString(),
+            profileId = canonicalProfileKey,
+            observerId = accessObserverKey,
             accessedAt = recordedAccess.AccessedAt
         },
         recorderReceivedCount = accessRecorder.Records.Count,
