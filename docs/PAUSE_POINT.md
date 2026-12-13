@@ -3,6 +3,18 @@
 
 # Profiles development pause point
 
+## 2026-12-13 pseudonymous exclusion contract and Pages clarification
+
+- Active branch remains `development`; the required permanent branch set remains exactly `development` + `master`. The current owner-controlled third branch is still `feature/ci-ai-profile-binding-store-contract`; do not delete it or close draft PR #9 automatically.
+- Source checkpoint before this pause-point refresh: [`87a946ba0c0855b159d6b28d9fddf1becf0eb2e2`](https://github.com/TrentBest/TheSingularityWorkshop.Profiles/commit/87a946ba0c0855b159d6b28d9fddf1becf0eb2e2). This contains the Pages experience clarification; the preceding focused test assertion is [`b55571b66f8b8840b18013a791935a27137e9c27`](https://github.com/TrentBest/TheSingularityWorkshop.Profiles/commit/b55571b66f8b8840b18013a791935a27137e9c27).
+- Clarified a material privacy semantic without changing the public API or runtime behavior: excluded observers receive no display name or claims, but the stable `ProfileId` remains in the representation. This is pseudonymous, not anonymous or unlinkable; representations with the same ID can be correlated.
+- Aligned `docs/PRIVACY.md`, `docs/DOMAIN_DEFINITION.md`, `docs/HOW_TO.md`, `docs/PAGES_EXPERIENCE.md`, `site/index.html`, and `docs/UML/TEST_TRACEABILITY.md`. Renamed the regression test to `ExcludedObserverReceivesOnlyMinimalPseudonymousRepresentation` and added an assertion that the stable ID is shared across different observer projections. The host must provide recipient-specific pseudonyms or avoid exposing the stable ID when unlinkability is required; Profiles does not currently implement that facility.
+- Exact-head [Build, Test, Coverage, and Pack #49078855368](https://github.com/TrentBest/TheSingularityWorkshop.Profiles/actions/runs/49078855368) passed on source SHA `87a946ba0c0855b159d6b28d9fddf1becf0eb2e2`. Documentation/provenance audit, public-type documentation audit, restore, build, tests with coverage, package pack, and package audit passed. Package artifact ID `16661800563` (136,876 bytes; SHA-256 `595e8f6a83ebc1cdde79431887d28d695d699ccc11327ba540907e69a76fdc69`); test-results artifact ID `16660474500`. NuGet publication was skipped.
+- The earlier Pages run associated with the rapid source updates was cancelled by workflow concurrency; a new exact-head Pages artifact validation is expected from the pause-point commit. No Pages deployment is authorized or claimed.
+- StoryBuilder coordination: [issue #20 comment 7667735658](https://github.com/TrentBest/StoryBuilder/issues/20#issuecomment-7667735658) records the corrected pseudonymous-exclusion semantics and renews the request for StoryBuilder-authored Profiles destination/room/scene/beat IDs plus an immutable authored-edition digest. No canonical IDs/digest have been supplied; the Hall remains browser-native wayfinding, not a walkable spatial runtime or StoryBuilder runtime integration.
+- No Pages deployment, NuGet publication, merge, release, master-branch write, or branch deletion was performed.
+
+
 ## 2026-12-13 deterministic package-fixture checkpoint
 
 - Implementation/documentation checkpoint: [`b7cf8c2d5ae8c90efe57ab1e24524d4d4acda6f3`](https://github.com/TrentBest/TheSingularityWorkshop.Profiles/commit/b7cf8c2d5ae8c90efe57ab1e24524d4d4acda6f3). Work remains on `development`; the intended permanent branch set remains exactly `development` + `master`.
