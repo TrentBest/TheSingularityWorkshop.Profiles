@@ -250,3 +250,11 @@ No package publication, release creation, branch merge, branch deletion, or Page
 - At the time of this checkpoint, exact-head Build/Test/Coverage/Pack and Pages workflows for `be75cb4` were running; Sith Policy was pending. The prior Pages run on `588e12b` built and validated successfully but skipped deployment. The branch inventory remains `development`, `master`, and owner-controlled `feature/ci-ai-profile-binding-store-contract`; no branch was deleted.
 - StoryBuilder #20 and Experiences #71 have received the murder-mystery handoff request; Renderer #29 has received the Profiles FPS frame-handoff requirements; Visualize #62 has no response yet. No canonical mystery edition, validated puzzle export, or end-to-end browser 3D host path has been confirmed.
 - No Pages deployment, NuGet publication, merge, release, master write, branch deletion, or cross-repository code/dependency change occurred.
+
+
+## 2026-12-13 mutable domain lifecycle documentation checkpoint
+
+- Source review of `Profile`, `ProfileGroup`, `ProfileIdentityLinkStore`, `ProfileClaim`, and `ProfileRepresentation` identified an important consumer contract that was not stated together in one place: Profiles objects are mutable in-process models, not thread-safe concurrent containers or universally immutable snapshots.
+- Clarified the distinction between live read-only views (`Profile.Claims`, `Groups`, `Relationships`), defensive structural copies (for example `ExcludedEntities`, `ProfileGroup.Members`, and representation claim dictionary structure), and shallow claim-value references (`ProfileClaim.Value`). Also documented that `ProfileIdentityLinkStore.Links` is a read-only wrapper over mutable store contents.
+- Updated [DOMAIN_DEFINITION.md](DOMAIN_DEFINITION.md), [CONSUMING.md](CONSUMING.md), and [DOCUMENTATION_AUDIT.md](DOCUMENTATION_AUDIT.md). This is a documentation-only clarification; no public API or runtime behavior changed. Hosts must own synchronization, mutation lifecycle, and immutable snapshot policy when sharing objects across concurrent operations.
+- Changes are on `development`; exact-head Build/Test/Coverage/Pack and Pages artifact validation must be checked before treating this checkpoint as verified. No Pages deployment, NuGet publication, merge, release, `master` write, or branch deletion was performed.
