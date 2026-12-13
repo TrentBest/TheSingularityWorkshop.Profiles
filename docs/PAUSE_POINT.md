@@ -1,3 +1,13 @@
+## 2026-12-13 FPS manifestation architecture audit
+
+- Profiles Pages contract checkpoint: [f2ad0293](https://github.com/TrentBest/TheSingularityWorkshop.Profiles/commit/f2ad0293b326e1660b04bcd607954dc832a63b5a). The Pages experience contract now includes an explicit source-backed inventory of Renderer/Visualize contracts and the missing browser FPS host path.
+- Renderer development exposes observer-relative scene/frame contracts including `RenderSceneSnapshot`, `RenderView`, `RenderFrame`, and `RenderDrawCommand`, with semantic entity/resource identities and source revision fields. This is a viable handoff foundation, not by itself a running scene host.
+- Visualize development exposes `IVisualizerFrameAdapter<TSourceFrame>`, `IVisualizerBackend`, `VisualizerSceneSnapshot`, and `SvgVisualizerBackend`. The SVG backend produces static CPU artifacts, not an interactive 3D surface. Visualize #54's Vulkan evidence is offscreen/software Vulkan; its AnyApp host presentation phase remains separate. Neither is browser FPS evidence.
+- Opened [Visualize #62](https://github.com/TrentBest/TheSingularityWorkshop.Visualize/issues/62) to define/audit the browser-hosted 3D manifestation path without inventing a backend. Existing [Renderer #29](https://github.com/TrentBest/TheSingularityWorkshop.Renderer/issues/29) received the Profiles consumer frame-handoff request.
+- StoryBuilder received the owner direction and room-domain teaching intents through [#20 comment 7677558021](https://github.com/TrentBest/StoryBuilder/issues/20#issuecomment-7677558021), and the ecosystem index through [#21 comment 7677570316](https://github.com/TrentBest/StoryBuilder/issues/21#issuecomment-7677570316). Canonical Profiles place/scene/beat IDs and immutable authored-edition digest remain unprovided.
+- First playable acceptance remains Threshold → Mirror Gallery, driven by the package-generated v4 fictional fixture. Profiles must not implement another renderer, physics engine, locomotion/runtime, or JavaScript copy of domain rules.
+- Current Pages remains browser-native and is not an FPS. No Pages deployment, NuGet publication, merge, release, master write, or branch deletion occurred.
+
 ## 2026-12-13 immersive FPS direction reset
 
 - Owner clarified that the Profiles Pages destination must become an immersive **3D first-person environment**, not a webpage, tabbed console, scrolling corridor, or decorative 2D dashboard. The browser is a delivery surface; the product metaphor is inhabiting the Identity & Trust institution.
