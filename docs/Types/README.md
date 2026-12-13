@@ -25,7 +25,7 @@ This directory documents individual public types. Source and XML API documentati
 | `ProfileIdentityLinkKind` | [ProfileIdentityLink.cs](../../ProfileIdentityLink.cs) | [ProfileIdentityLinkKind](ProfileIdentityLinkKind.md) |
 | `ProfileIdentityLinkStore` | [ProfileIdentityLinkStore.cs](../../ProfileIdentityLinkStore.cs) | [ProfileIdentityLinkStore](ProfileIdentityLinkStore.md) |
 | `ExternalIdentityReference` | [ExternalIdentityBinding.cs](../../ExternalIdentityBinding.cs) | [ExternalIdentityReference](ExternalIdentityReference.md) |
-| `ProfileExternalIdentityBinding` | [ExternalIdentityBinding.cs](../../ExternalIdentityBinding.cs) | [ProfileExternalIdentityBinding](ProfileExternalIdentityBinding.md) |
+| `ProfileExternalIdentityBinding` | [ExternalIdentityBinding.cs](../../ExternalIdentityBinding.cs) | [ProfileExternalIdentityBinding](ProfileExternalIdentityBinding.md) |\n| `IProfileExternalIdentityBindingStore` | [IProfileExternalIdentityBindingStore.cs](../../IProfileExternalIdentityBindingStore.cs) | [IProfileExternalIdentityBindingStore](IProfileExternalIdentityBindingStore.md) |
 | `ProfileDataLicensePolicy` | [ProfileDataLicensePolicy.cs](../../ProfileDataLicensePolicy.cs) | [ProfileDataLicensePolicy](ProfileDataLicensePolicy.md) |
 | `ProfileAccessRecord` | [ProfileAccessLog.cs](../../ProfileAccessLog.cs) | [ProfileAccessRecord](ProfileAccessRecord.md) |
 | `IProfileAccessRecorder` | [ProfileAccessLog.cs](../../ProfileAccessLog.cs) | [IProfileAccessRecorder](IProfileAccessRecorder.md) |
@@ -35,7 +35,7 @@ This directory documents individual public types. Source and XML API documentati
 | `IProfileAssumptionResolver` | [Assumptions.cs](../../Assumptions.cs) | [IProfileAssumptionResolver](IProfileAssumptionResolver.md) |
 | `ProfileAssumptionResolver` | [Assumptions.cs](../../Assumptions.cs) | [ProfileAssumptionResolver](ProfileAssumptionResolver.md) |
 
-**Coverage status:** All 25 of the 25 top-level public declarations have focused type pages. This is per-type reference coverage only; companion UML neighborhoods, sequences, use cases, and exhaustive test traceability remain separate work. The source inventory is manually reviewed, while CI now discovers root-level public declarations and checks that every type has a focused page and appears in the type index, API map, and UML inventory. This is a documentation-coverage drift check—not source generation, member-level API verification, or proof of test completeness.
+**Coverage status:** All 26 of the 26 top-level public declarations have focused type pages. This is per-type reference coverage only; companion UML neighborhoods, sequences, use cases, and exhaustive test traceability remain separate work. The source inventory is manually reviewed, while CI now discovers root-level public declarations and checks that every type has a focused page and appears in the type index, API map, and UML inventory. This is a documentation-coverage drift check—not source generation, member-level API verification, or proof of test completeness.
 
 ## Recommended documentation batches
 
@@ -44,7 +44,7 @@ This directory documents individual public types. Source and XML API documentati
 3. **Representation and exposure:** `ProfileRepresentation`, `ProfilePublicDataReport`, `ProfilePublicDataReporter` — documented.
 4. **Groups and relationships:** `ProfileGroup`, `ProfileRelationship` — documented.
 5. **Assumptions:** `AssumptionDefinition`, `AssumptionResult`, `AssumptionResultKind`, `IProfileAssumptionResolver`, `ProfileAssumptionResolver` — documented.
-6. **Identity links and external bindings:** `ProfileIdentityLink`, `ProfileIdentityLinkKind`, `ProfileIdentityLinkStore`, `ExternalIdentityReference`, `ProfileExternalIdentityBinding` — documented.
+6. **Identity links and external bindings:** `ProfileIdentityLink`, `ProfileIdentityLinkKind`, `ProfileIdentityLinkStore`, `ExternalIdentityReference`, `ProfileExternalIdentityBinding`, `IProfileExternalIdentityBindingStore` — documented.
 7. **Licensing and access transparency:** `ProfileDataLicensePolicy`, `ProfileAccessRecord`, `IProfileAccessRecorder` — documented.
 
 ## Page standard
