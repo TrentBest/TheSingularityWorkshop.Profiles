@@ -277,3 +277,11 @@ No package publication, release creation, branch merge, branch deletion, or Page
 - Experiences `samples/CapsuleClinic.Web` demonstrates a real authoritative browser input → semantic intent → session → snapshot → Renderer → Visualize → GUI.SVG path, but it is a CPU/SVG four-pane puzzle, not 3D FPS. `samples/Lenny.MotionHost` is a synthetic C# prescribed-motion composition sample, not a browser movement or collision host.
 - Updated `docs/PAGES_EXPERIENCE.md` and `docs/DOCUMENTATION_AUDIT.md` to record the available reusable pieces and exact missing Profiles composition. The remaining gap is not simply “no browser WebGPU”; it is a revision-pinned Profiles scene → actual Renderer frame → Visualize WebGPU manifestation → host/Physics collision-aware locomotion/input/lifecycle integration, with reproducible browser evidence.
 - No Profiles runtime adapter, duplicate renderer, collision system, or narrative canon was added. Exact-head CI is required after these documentation commits. No deployment, NuGet publication, merge, release, `master` write, or branch deletion occurred.
+
+
+## 2026-12-13 Renderer-to-Visualize adapter source verification
+
+- Verified Visualize `integrations/RendererAdapter/RendererFrameAdapter.cs`: it implements `IVisualizerFrameAdapter<RenderFrame>`, preserves ordered commands, transforms, index ranges, entity identity, representation mapping, and resource mapping; `AdaptWithProvenance` retains Renderer `SourceId` and `SourceRevision` in `RendererVisualizerFrame`.
+- This C# CPU frame adapter and the Starbase 01 browser WebGPU runner are separate pieces. The Starbase runner uses procedural geometry and does not consume the adapted `VisualizerFrame`/resource catalog. The missing bridge is a Visualize-owned browser WebGPU backend/host that consumes that frame/resource contract and retains source provenance through presentation/inspection.
+- Updated the Profiles Pages handoff table and audit narrative to avoid claiming the Renderer-to-Visualize adapter is missing. Host/Physics collision-aware locomotion, interaction, accessibility, and lifecycle remain separate acceptance gates.
+- No cross-repository implementation was changed. Exact-head CI remains required. No deployment, package publication, merge, release, `master` write, or branch deletion occurred.
