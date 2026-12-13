@@ -58,6 +58,22 @@ The browser is only the delivery surface. The visitor should experience the Prof
 - Keep StoryBuilder-authored narrative references separate from Profiles domain fixture IDs. Consume canonical place/scene/beat IDs and immutable authored-edition digest only after StoryBuilder supplies them.
 - Do not implement a competing renderer, visualization backend, physics system, navigation engine, or runtime in the Profiles domain package. The required composition path is StoryBuilder-authored scene references → Profiles semantic fixture → Renderer observer-relative frame → Visualize manifestation → Experiences/host movement, interaction, and lifecycle. Mark every missing adapter honestly.
 
+### Verified presentation handoff status (2026-12-13)
+
+The current source audit finds useful building blocks, but not a completed browser FPS pipeline:
+
+| Layer | Existing source-backed contract | Current evidence / limitation |
+|---|---|---|
+| Profiles | Deterministic package fixture v4 with six disclosure scenarios, three assumption outcomes, private Persona-link proof, and explicit access-recorder handoff | Executable .NET fixture; fictional and fixture-local IDs; not a live identity service |
+| Renderer | `RenderSceneSnapshot`, `RenderView`, `RenderFrame`, `RenderDrawCommand`, stable entity/resource IDs, observer-relative representation and source revision fields | Renderer-neutral scene/frame contracts exist; no Profiles-specific scene adapter or complete host runtime is established by this audit |
+| Visualize | `IVisualizerFrameAdapter<TSourceFrame>`, `IVisualizerBackend`, `VisualizerSceneSnapshot`; static `SvgVisualizerBackend` | SVG backend is a CPU-side static artifact, not an interactive 3D host surface |
+| GPU execution | Optional Vulkan path with offscreen GPU pixel proof | The current proof is software Vulkan/lavapipe; Visualize #54 still identifies AnyApp host presentation as a separate gate. It is not proof of browser-hosted 3D presentation |
+| Experience / host | Must own camera, FPS locomotion, collision/reachability, input dispatch, interaction range, accessibility and lifecycle | No verified end-to-end Profiles Pages FPS host/adapter was identified in this source audit |
+
+Useful source references: [Renderer RenderSceneSnapshot](https://github.com/TrentBest/TheSingularityWorkshop.Renderer/blob/development/RenderSceneSnapshot.cs), [Renderer RenderView](https://github.com/TrentBest/TheSingularityWorkshop.Renderer/blob/development/RenderView.cs), [Renderer RenderFrame](https://github.com/TrentBest/TheSingularityWorkshop.Renderer/blob/development/RenderFrame.cs), [Visualize IVisualizerBackend](https://github.com/TrentBest/TheSingularityWorkshop.Visualize/blob/development/IVisualizerBackend.cs), [Visualize IVisualizerFrameAdapter](https://github.com/TrentBest/TheSingularityWorkshop.Visualize/blob/development/IVisualizerFrameAdapter.cs), [Visualize SvgVisualizerBackend](https://github.com/TrentBest/TheSingularityWorkshop.Visualize/blob/development/SvgVisualizerBackend.cs), and [Visualize GPU/host presentation gate #54](https://github.com/TrentBest/TheSingularityWorkshop.Visualize/issues/54).
+
+This means the first FPS slice is currently **blocked on a verified manifestation and host path**, not on inventing new Profiles domain types. The correct next move is to adapt the existing scene/frame/resource contracts and assign each missing adapter to its owning repository. Do not write a second renderer or imply that the static SVG or offscreen Vulkan evidence is an FPS scene.
+
 ### First vertical slice
 
 The first acceptance slice is a real 3D Threshold-to-Mirror Gallery traversal: spawn at the institution threshold, move through the connected space, approach and left-click the Mirror Gallery exhibit, and inspect the two fictional Profiles plus their private Persona link through the package-generated v4 evidence. The exhibit must explicitly show that ordinary representations do not expose the private link and that the link does not prove common ownership, authentication, or authorization. The next slice adds Relationship Rooms, Quiet Vault, Exchange, and Observatory as connected destinations.
