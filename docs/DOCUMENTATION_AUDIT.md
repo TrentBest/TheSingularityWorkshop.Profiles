@@ -111,3 +111,10 @@ A direct inspection of all 16 root-level C# implementation files on development 
 
 <!-- THE SINGULARITY WORKSHOP FOOTER -->
 <p align="center"><img src="https://raw.githubusercontent.com/TrentBest/FSM_API/master/Documentation/Branding/TheSingularityWorkshop.png" alt="The Singularity Workshop" width="200" /></p>
+
+
+## Browser WebGPU / host-contract evidence refresh — 2026-12-13
+
+A follow-up Visualize source inventory found additional browser WebGPU examples beyond Starbase 01. The [Soldier Field runner](https://github.com/TrentBest/TheSingularityWorkshop.Visualize/tree/development/samples/SoldierField/WebGpuRunner) exposes a versioned same-origin host observer API with validated scene/observer identity, coordinate space, pose, perspective projection, and logical viewport; its scene is still procedural and the API does not provide collision-aware player locomotion. The [Array-First runner](https://github.com/TrentBest/TheSingularityWorkshop.Visualize/tree/development/samples/ArrayFirstWorkload/WebGpuRunner) consumes the shared binary workload dataset and accepts a versioned Renderer decision trace to gate near/far cohort uploads. The trace contract validates ordered frame decisions, but the sample README explicitly describes the trace as synthetic deterministic input with simulated refresh completion, not a live cross-process Renderer frame or scene.
+
+These findings strengthen the browser WebGPU and host-observer evidence without closing the central Profiles integration gap. Visualize's C# `RendererFrameAdapter` still has no verified browser WebGPU consumer that receives the adapted `VisualizerFrame`, logical resource catalog, and provenance sidecar. The host/Experience still needs collision-aware locomotion, interaction focus/range, accessibility, and lifecycle. `docs/PAGES_EXPERIENCE.md` now distinguishes the three WebGPU proofs and their exact evidence boundaries. No Profiles runtime/API implementation was added.
