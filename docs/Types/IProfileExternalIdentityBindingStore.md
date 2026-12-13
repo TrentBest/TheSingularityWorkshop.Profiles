@@ -50,7 +50,7 @@ else
 }
 ```
 
-The issuer and subject must come from the validated authentication result, not untrusted request fields. CiAi independently owns entitlement and ADP admission decisions.
+The issuer and subject must come from the validated authentication result, not untrusted request fields. Profiles treats both as opaque strings and does not normalize them; host code must apply provider-appropriate canonicalization consistently before constructing references and storing them. CiAi independently owns entitlement and ADP admission decisions.
 
 ## 05 — Choose your next step
 
