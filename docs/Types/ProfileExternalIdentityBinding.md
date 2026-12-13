@@ -30,6 +30,8 @@ var binding = new ProfileExternalIdentityBinding(profile.Id, external);
 
 Only create this mapping after the host's trusted authentication and authorization flow has established that the association is permitted.
 
+**Current contract limitation:** this record contains only `ProfileId` and `ExternalIdentityReference`. It has no binding status, verification timestamp, or verification-provenance field. Do not infer that a mapping is verified merely because it exists. The host must preserve the evidence and lifecycle state that justified the mapping in its protected persistence/audit boundary, and must resolve only mappings that remain eligible for use. A future Profiles contract change must be coordinated with consuming host adapters rather than silently adding trust semantics here.
+
 Relevant test: `ExternalIdentityBindingRequiresInitializedProfileId`.
 
 ## 05 — Choose your next step
