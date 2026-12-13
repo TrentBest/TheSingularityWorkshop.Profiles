@@ -114,6 +114,18 @@ The result is only as trustworthy as the resolver, inputs, and proof semantics. 
 - **Access transparency vs. surveillance:** minimal information about access vs. unrelated private information about the accessor.
 - **Domain contract vs. infrastructure:** portable semantics vs. persistence, transport, UI, and external authority.
 
+## 9. Mutation, snapshots, and concurrency semantics
+
+The core objects are mutable in-process domain objects, not immutable snapshots or concurrent collections. This distinction matters when a host shares them across requests or threads:
+
+- `Profile` supports mutation through its setters and collection methods. Its `Claims`, `Groups`, and `Relationships` properties are read-only views over the live underlying collections; they prevent mutation through that view but can reflect later changes to the profile.
+- `ProfileGroup` membership and `ProfileIdentityLinkStore` contents are mutable. Their exposed read-only collections do not make the owning object immutable; in particular, the identity-link store exposes a read-only wrapper over its current list.
+- `ExcludedEntities`, group `Members`, disclosure audience sets, and `ProfileRepresentation.Claims` use copied collection structures. These are structural copies, not deep copies of arbitrary objects stored as claim values.
+- `ProfileClaim.Value` is retained by reference and is not deep-cloned. A representation copies its claims dictionary, but mutable claim values remain shared references. Prefer immutable value objects and treat claim values as immutable after publication.
+- The mutable domain objects do not provide internal synchronization or a thread-safety guarantee. A host should confine mutation to a single owner/context or coordinate access externally; do not mutate a profile or its groups while another thread is enumerating or creating a representation.
+
+A read-only interface is an API boundary, not a concurrency primitive, deep immutable snapshot, or authorization boundary. Hosts that need durable, concurrent, or cross-process behavior must define those guarantees in their own persistence and application layer.
+
 ## 9. Using Profiles
 
 - [Consuming Profiles](CONSUMING.md) — installation, common tasks, and code examples.
