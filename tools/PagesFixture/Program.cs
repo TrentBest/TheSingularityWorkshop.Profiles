@@ -95,7 +95,7 @@ if (!identityLinkStore.IsLinked(profile.Id, personaProfile.Id)
 
 var fixture = new
 {
-    schema = "profiles.package-observer-fixture.v4",
+    schema = "profiles.package-observer-fixture",
     sourceSha,
     generatedBy = ".NET 10 · TheSingularityWorkshop.Profiles public API",
     fictionalData = true,
