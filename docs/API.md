@@ -67,7 +67,7 @@ Describes a proposition using a stable key, human-readable description, and appl
 
 ### `AssumptionResult` and `AssumptionResultKind`
 
-The result carries the assumption key, outcome, and optional proof text. Outcomes are `Satisfied`, `NotSatisfied`, or `Unknown`; Unknown is not equivalent to false.
+The result carries the assumption key, outcome, and optional proof text. Construction and `with` updates reject blank keys and undefined enum values. Outcomes are `Satisfied`, `NotSatisfied`, or `Unknown`; Unknown is not equivalent to false.
 
 ### `IProfileAssumptionResolver` and `ProfileAssumptionResolver`
 
