@@ -33,6 +33,10 @@ public sealed class Profile
     /// <summary>Stable identity.</summary>
     public ProfileId Id { get; }
 
+    /// <summary>Owner-controlled opt-in policy for potential licensing of selected profile attributes.</summary>
+    /// <remarks>This policy does not authorize a transaction or expose values in observer representations.</remarks>
+    public ProfileDataLicensePolicy DataLicensePolicy { get; } = new();
+
     /// <summary>Entity kind.</summary>
     public ProfileEntityKind Kind { get; }
 
