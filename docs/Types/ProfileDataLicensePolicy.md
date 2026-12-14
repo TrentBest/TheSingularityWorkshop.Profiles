@@ -5,7 +5,7 @@
 
 ## 1. What
 
-`ProfileDataLicensePolicy` is a mutable sealed class describing an owner's explicit willingness to make selected profile attributes eligible for data licensing. It combines an enablement switch with an ordinal, case-sensitive attribute-key allow-list.
+`ProfileDataLicensePolicy` is a mutable sealed class describing an owner's explicit willingness to make selected profile attributes eligible for data licensing. It combines an enablement switch with an ordinal, case-sensitive attribute-key allow-list. Each `Profile` owns an independent instance through its `DataLicensePolicy` property; policies are not shared between profiles and are not included in observer representations.
 
 **Source:** [ProfileDataLicensePolicy.cs](../../ProfileDataLicensePolicy.cs)
 
@@ -28,7 +28,8 @@ Keys use `StringComparer.Ordinal`, so matching is exact and case-sensitive. All 
 ## 4. See it in a minute
 
 ```csharp
-var policy = new ProfileDataLicensePolicy();
+var profile = new Profile(ProfileEntityKind.Individual, "Ari");
+var policy = profile.DataLicensePolicy;
 policy.Allow("display-name");
 
 bool eligibleBeforeEnablement = policy.CanLicense("display-name"); // false
@@ -41,7 +42,7 @@ The result means only that the key passes this local policy. A host must still o
 
 ## 5. Choose your next step
 
-- Review [Profile](Profile.md) for the profile that owns claims and disclosure behavior.
+- Review [Profile](Profile.md) for the aggregate that owns this policy alongside claims and disclosure behavior.
 - Review [ProfileRepresentation](ProfileRepresentation.md) for observer-specific disclosure; it is not a licensing contract.
 - Review [API](../API.md) and [Privacy](../PRIVACY.md) for broader domain boundaries.
 - Add or update tests when changing enablement, allow-list, or key-validation semantics.
