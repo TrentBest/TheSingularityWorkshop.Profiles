@@ -15,13 +15,16 @@ Profile
   +-- Groups
   +-- Relationships
   +-- Exclusions
+  +-- DataLicensePolicy (owner opt-in; separate from disclosure)
   +-- Representations
   |
   v
 Observer
 ~~~
 
-The core does not own persistence, transport, rendering, communications, or jurisdiction enforcement.
+The core does not own persistence, transport, rendering, communications, marketplace transactions, or jurisdiction enforcement.
+
+Each `Profile` owns an independent `ProfileDataLicensePolicy`. This is an owner-controlled eligibility allow-list, not a transaction, consent receipt, or permission to bypass disclosure. It is deliberately excluded from `ProfileRepresentation`; observer disclosure and potential economic use remain separate decisions.
 
 ## Micro-data
 
