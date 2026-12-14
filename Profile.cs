@@ -82,6 +82,7 @@ public sealed class Profile
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(attributeKey);
         _rules.Remove(attributeKey);
+        DataLicensePolicy.Disallow(attributeKey);
         return _claims.Remove(attributeKey);
     }
 
