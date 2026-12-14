@@ -17,7 +17,7 @@ It is not a persistence adapter, authentication provider, authorization engine, 
 
 ## 03 — How
 
-`Add` rejects null, ignores a duplicate record, and appends a new link. `Remove` removes one exact `ProfileIdentityLink` value, including its canonical/linked direction and kind; it returns false when that exact record is absent. Removing one kind does not remove another link between the same profiles. `Links` returns `List<T>.AsReadOnly()`: callers cannot mutate through that view, but it is a live wrapper over the store's list, not a frozen snapshot. `IsLinked` tests both orientations of the pair and does not filter by link kind.
+`Add` rejects null, ignores a duplicate record, and appends a new link. `Remove` removes one exact `ProfileIdentityLink` value, including its canonical/linked direction and kind; it returns false when that exact record is absent. Removing one kind does not remove another link between the same profiles. `Links` returns `List<T>.AsReadOnly()`: callers cannot mutate through that view, but it is a live wrapper over the store's list, not a frozen snapshot. `IsLinked` requires two initialized profile IDs, tests both orientations of the pair, and does not filter by link kind.
 
 The constructor of `ProfileIdentityLink` already rejects self-links; `Add` repeats that invariant check. The store does not independently verify ownership or relationship truth.
 
