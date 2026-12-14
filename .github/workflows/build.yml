@@ -162,7 +162,7 @@ jobs:
 
               expected = {
                   "id": "TheSingularityWorkshop.Profiles",
-                  "version": "0.1.0-alpha.1",
+                  "version": "1.0.0",
                   "readme": "README.md",
               }
               for tag, expected_value in expected.items():
