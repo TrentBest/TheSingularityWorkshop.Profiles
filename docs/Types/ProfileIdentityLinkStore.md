@@ -7,7 +7,7 @@
 
 `ProfileIdentityLinkStore` is an in-memory collection for private `ProfileIdentityLink` values, intended for trusted identity infrastructure.
 
-**Declaration:** sealed class. It provides `Add`, `Links`, and `IsLinked`.
+**Declaration:** sealed class. It provides `Add`, `Remove`, `Links`, and `IsLinked`.
 
 ## 02 — Why
 
@@ -17,7 +17,7 @@ It is not a persistence adapter, authentication provider, authorization engine, 
 
 ## 03 — How
 
-`Add` rejects null, ignores a duplicate record, and appends a new link. `Links` returns `List<T>.AsReadOnly()`: callers cannot mutate through that view, but it is a live wrapper over the store's list, not a frozen snapshot. `IsLinked` tests both orientations of the pair and does not filter by link kind.
+`Add` rejects null, ignores a duplicate record, and appends a new link. `Remove` removes one exact `ProfileIdentityLink` value, including its canonical/linked direction and kind; it returns false when that exact record is absent. Removing one kind does not remove another link between the same profiles. `Links` returns `List<T>.AsReadOnly()`: callers cannot mutate through that view, but it is a live wrapper over the store's list, not a frozen snapshot. `IsLinked` tests both orientations of the pair and does not filter by link kind.
 
 The constructor of `ProfileIdentityLink` already rejects self-links; `Add` repeats that invariant check. The store does not independently verify ownership or relationship truth.
 
@@ -33,11 +33,14 @@ store.Add(new ProfileIdentityLink(
     ProfileIdentityLinkKind.Publisher));
 
 bool associated = store.IsLinked(canonicalId, publisherId);
+
+// After a trusted unlink decision, remove that exact relationship.
+store.Remove(store.Links.Single(link => link.Kind == ProfileIdentityLinkKind.Publisher));
 ```
 
 Keep the store behind trusted infrastructure. Do not expose its link list through public profile projections.
 
-Relevant tests: `IdentityLinksRemainPrivateToTrustedInfrastructure`, `IdentityLinkStoreRejectsSelfLink`, `IdentityLinkStoreDoesNotDuplicateLinks`, `IdentityLinkStoreResolvesPairsSymmetricallyWithoutKindFiltering`, and `IdentityLinkStoreLinksViewIsReadOnlyAndLive`.
+Relevant tests: `IdentityLinksRemainPrivateToTrustedInfrastructure`, `IdentityLinkStoreRejectsSelfLink`, `IdentityLinkStoreDoesNotDuplicateLinks`, `IdentityLinkStoreResolvesPairsSymmetricallyWithoutKindFiltering`, and `IdentityLinkStoreCanRemoveExactLinkKindWithoutRemovingOtherAssociations`, and `IdentityLinkStoreLinksViewIsReadOnlyAndLive`.
 
 ## 05 — Choose your next step
 
