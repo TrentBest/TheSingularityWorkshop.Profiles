@@ -470,6 +470,52 @@ public sealed class ProfileTests
     }
 
     [Fact]
+    public void RemovingGroupWithdrawsItsDisclosureAndAvatarConfiguration()
+    {
+        var profile = CreateProfile();
+        var observer = ProfileId.New();
+        var group = profile.DefineGroup("Friends");
+        var externalGroupId = ProfileId.New();
+        group.Add(observer);
+
+        profile.SetPublicAvatar("public-avatar");
+        profile.SetGroupAvatar("Friends", "friends-avatar");
+        profile.SetClaim(new ProfileClaim(
+            ProfileAttributeDefinition.Create("shared", typeof(string)),
+            "shared-value"));
+        profile.SetDisclosureRule(new DisclosureRule(
+            "shared",
+            DisclosureScope.Group,
+            allowedGroups: new HashSet<ProfileId> { group.Id, externalGroupId }));
+
+        var groupsView = profile.Groups;
+        var beforeRemoval = profile.RepresentTo(observer);
+        Assert.Equal("friends-avatar", beforeRemoval.Avatar);
+        Assert.Equal("shared-value", beforeRemoval.Claims["shared"]);
+
+        Assert.True(profile.RemoveGroup("Friends"));
+        Assert.False(profile.RemoveGroup("Friends"));
+        Assert.DoesNotContain("Friends", groupsView.Keys);
+
+        // A detached reference remains a mutable object, but no longer contributes
+        // membership to the owning Profile.
+        group.Add(observer);
+        var ownerGroupOnly = profile.RepresentTo(observer, new HashSet<ProfileId> { group.Id });
+        Assert.Equal("public-avatar", ownerGroupOnly.Avatar);
+        Assert.DoesNotContain("shared", ownerGroupOnly.Claims.Keys);
+
+        // Independently supplied host membership remains valid when the rule allowed it.
+        var hostGroupRepresentation = profile.RepresentTo(
+            observer,
+            new HashSet<ProfileId> { externalGroupId });
+        Assert.Equal("shared-value", hostGroupRepresentation.Claims["shared"]);
+
+        var replacement = profile.DefineGroup("Friends");
+        Assert.NotEqual(group.Id, replacement.Id);
+        Assert.Empty(replacement.Members);
+    }
+
+    [Fact]
     public void RelationshipsRejectUninitializedEndpointsAndBlankTypes()
     {
         var valid = ProfileId.New();
