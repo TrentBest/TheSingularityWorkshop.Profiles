@@ -337,3 +337,13 @@ The current StoryBuilder authored-scene/beat manifest is still named with a numb
 - Exact source/test checkpoint: [`aa24e6dce3e198887fdad61f862c7944bbdb6c65`](https://github.com/TrentBest/TheSingularityWorkshop.Profiles/commit/aa24e6dce3e198887fdad61f862c7944bbdb6c65). [Build/Test/Coverage/Pack #49191402793](https://github.com/TrentBest/TheSingularityWorkshop.Profiles/actions/runs/49191402793) passed, including documentation/provenance audits, restore, build, tests with coverage, package pack, and package audit. NuGet publication was skipped.
 - The store remains an in-memory domain collection, not a durable or thread-safe persistence service. The host still owns authorization of link/unlink operations, identity verification, protected storage, audit history, and concurrency control. No private link is exposed through ordinary representations.
 - This does not add persona activation/switching, prove common ownership, or authenticate either profile. No Pages deployment, publication, merge, release, `master` write, or branch deletion occurred.
+
+
+## 2026-12-14 — package metadata and target-framework alignment
+
+- A source/feed audit found that `TheSingularityWorkshop.Profiles.csproj` and the package audit still named `0.1.0-alpha.1`, while the public NuGet feed lists the historical published `0.1.0-alpha.2` prerelease targeting .NET 8.0. Current `development` source targets .NET 10.0 through `Directory.Build.props`.
+- The owner’s package-version policy rejects pre-1.0.0 package version shapes for new development candidates. The project metadata and packed-package workflow assertion now target **1.0.0**. This is an unpublished development candidate, not a release or claim that NuGet currently serves 1.0.0.
+- Updated `docs/PUBLISHING.md`, `docs/CONSUMING.md`, and `README.md` to distinguish the immutable historical .NET 8 prerelease from the current .NET 10 development candidate. The package build workflow validates the candidate version and remains a validation/packaging workflow unless the separately gated publish action is explicitly authorized.
+- This metadata change has not yet been validated on its exact final head. Do not treat the prior green build/pack runs as evidence for the new candidate until a new exact-head run succeeds.
+- No package publication, release, merge, deployment, `master` write, branch deletion, or credential/configuration change occurred.
+
