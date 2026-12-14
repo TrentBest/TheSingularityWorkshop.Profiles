@@ -453,6 +453,46 @@ public sealed class ProfileTests
     }
 
     [Fact]
+    public void RemovingAvatarSelectionsRestoresTheNextFallback()
+    {
+        var profile = CreateProfile();
+        var observer = ProfileId.New();
+        var friends = profile.DefineGroup("Friends");
+        friends.Add(observer);
+
+        profile.SetPublicAvatar("public");
+        profile.SetGroupAvatar("Friends", "group");
+        profile.SetAvatar(observer, "direct");
+
+        Assert.Equal("direct", profile.RepresentTo(observer).Avatar);
+
+        Assert.True(profile.RemoveAvatar(observer));
+        Assert.Equal("group", profile.RepresentTo(observer).Avatar);
+
+        Assert.True(profile.RemoveGroupAvatar("Friends"));
+        Assert.Equal("public", profile.RepresentTo(observer).Avatar);
+
+        Assert.True(profile.RemovePublicAvatar());
+        Assert.False(profile.HasPublicAvatar);
+        Assert.Equal("anonymous", profile.RepresentTo(observer).Avatar);
+        Assert.False(profile.RemovePublicAvatar());
+    }
+
+    [Fact]
+    public void AvatarRemovalValidatesObserverAndGroupInputs()
+    {
+        var profile = CreateProfile();
+
+        Assert.Throws<ArgumentException>(() => profile.RemoveAvatar(default));
+        Assert.Throws<ArgumentException>(() => profile.RemoveGroupAvatar(" "));
+        Assert.Throws<KeyNotFoundException>(() => profile.RemoveGroupAvatar("Missing"));
+
+        var friends = profile.DefineGroup("Friends");
+        Assert.False(profile.RemoveGroupAvatar(friends.Name));
+        Assert.False(profile.RemoveAvatar(ProfileId.New()));
+    }
+
+    [Fact]
     public void DefiningAnExistingGroupPreservesItsMembership()
     {
         var profile = CreateProfile();

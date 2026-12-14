@@ -42,7 +42,8 @@ The aggregate is intentionally not a user account or a database abstraction.
 | `DefineGroup`, `RemoveGroup` | Create/reuse a group or remove its owned membership, avatar, and disclosure references |
 | `AddRelationship`, `RemoveRelationship` | Add a relationship or remove one exact owned relationship value |
 | `Exclude`, `RemoveExclusion` | Add/remove observer exclusion |
-| `SetAvatar`, `SetPublicAvatar`, `SetGroupAvatar` | Configure avatar selection |
+| `SetAvatar`, `SetPublicAvatar`, `SetGroupAvatar` | Configure observer, public, or group avatar selection |
+| `RemoveAvatar`, `RemovePublicAvatar`, `RemoveGroupAvatar` | Withdraw a selection and restore the next avatar fallback |
 | `RepresentTo` | Produce observer-specific projection |
 
 ### Representation behavior
@@ -91,7 +92,7 @@ This example is source-shaped and should be built against the current project be
 - [Privacy model](../PRIVACY.md)
 - [Consuming guide](../CONSUMING.md)
 - [Profile implementation](../../Profile.cs)
-- [Profile tests](../../tests/TheSingularityWorkshop.Profiles.Tests/ProfileTests.cs) — includes collection-view behavior, disclosure, group membership, exclusion, avatar precedence, and relationship ownership.
+- [Profile tests](../../tests/TheSingularityWorkshop.Profiles.Tests/ProfileTests.cs) — includes collection-view behavior, disclosure, group membership, exclusion, avatar precedence and removal/fallback behavior, and relationship ownership.
 
 <!-- THE SINGULARITY WORKSHOP FOOTER -->
 <p align="center"><img src="https://raw.githubusercontent.com/TrentBest/FSM_API/master/Documentation/Branding/TheSingularityWorkshop.png" alt="The Singularity Workshop avatar" width="200" /></p>

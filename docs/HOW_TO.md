@@ -139,6 +139,16 @@ Avatar resolution follows the current policy order:
 
 The strings are avatar identifiers/values for the consuming renderer; Profiles does not render images.
 
+Avatar choices can also be withdrawn without deleting the observer or group:
+
+~~~csharp
+person.RemoveAvatar(vipId);          // falls back to the group, then public avatar
+person.RemoveGroupAvatar("Friends"); // falls back to the public avatar
+person.RemovePublicAvatar();         // falls back to anonymous
+~~~
+
+RemoveAvatar rejects an uninitialized observer ID. RemoveGroupAvatar requires the named group to exist and returns false when that group has no avatar selection. All three removal methods return false when there is no selection to remove.
+
 ## Exclude an observer
 
 ~~~csharp

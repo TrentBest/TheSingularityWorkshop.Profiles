@@ -1,3 +1,10 @@
+## 2026-12-14 avatar-selection lifecycle completion
+
+- Profile avatar selection is now reversible at all three ownership scopes: RemoveAvatar withdraws one observer-specific choice, RemoveGroupAvatar withdraws a choice for an existing group, and RemovePublicAvatar withdraws the default choice. Each reports whether a selection was actually removed.
+- Representation automatically falls through the existing precedence order after withdrawal: direct observer → first matching group → public/default → anonymous. Removing a group still removes its group-avatar selection as part of group lifecycle.
+- Added regression coverage for the full fallback chain, idempotent removal results, invalid observer IDs, blank group names, and missing group names. Updated the Profile type reference, API map, how-to guide, and test traceability.
+- This is a domain lifecycle increment only. Profiles still supplies avatar identifiers; it does not render images or own renderer/host behavior. Exact-head validation is pending.
+
 ## 2026-12-14 upstream StoryBuilder / Renderer / Visualize handoff status
 
 - StoryBuilder development head: [3816ebf](https://github.com/TrentBest/StoryBuilder/commit/3816ebf406ddc8c9e25f7689239712c7cf1e340c). The existing profiles destination remains readiness: unverified with canonicalRoute: null. Issue #20 still has no StoryBuilder-owner response to Profiles' request for the canonical destination/place, selected scene/revision/beat records, mystery case/clue/cast/knowledge/chronology/solution records, and immutable authored-edition identity/digest.

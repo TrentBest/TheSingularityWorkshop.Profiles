@@ -221,6 +221,32 @@ public sealed class Profile
         return this;
     }
 
+    /// <summary>Removes an observer-specific avatar selection and restores the next fallback.</summary>
+    /// <param name="observer">The initialized observer whose avatar selection should be removed.</param>
+    /// <returns><see langword="true"/> when a selection was removed; otherwise <see langword="false"/>.</returns>
+    public bool RemoveAvatar(ProfileId observer)
+    {
+        EnsureInitialized(observer, nameof(observer));
+        return _avatars.Remove(ObserverAvatarKey(observer));
+    }
+
+    /// <summary>Removes the public/default avatar selection.</summary>
+    /// <returns><see langword="true"/> when a selection was removed; otherwise <see langword="false"/>.</returns>
+    public bool RemovePublicAvatar() => _avatars.Remove(ProfileAvatarKey);
+
+    /// <summary>Removes the avatar selection for an existing group.</summary>
+    /// <param name="groupName">The exact name of an existing group.</param>
+    /// <returns><see langword="true"/> when a selection was removed; otherwise <see langword="false"/>.</returns>
+    /// <exception cref="KeyNotFoundException">The named group does not exist.</exception>
+    public bool RemoveGroupAvatar(string groupName)
+    {
+        ArgumentException.ThrowIfNullOrWhiteSpace(groupName);
+        if (!_groups.ContainsKey(groupName))
+            throw new KeyNotFoundException($"Group '{groupName}' does not exist.");
+
+        return _avatars.Remove(GroupAvatarKey(groupName));
+    }
+
     /// <summary>Creates the observer-specific representation.</summary>
     public ProfileRepresentation RepresentTo(ProfileId observer, IReadOnlySet<ProfileId>? observerGroups = null)
     {
