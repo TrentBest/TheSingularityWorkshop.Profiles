@@ -669,6 +669,34 @@ public sealed class ProfileTests
     }
 
     [Fact]
+    public void IdentityLinkStoreCanRemoveExactLinkKindWithoutRemovingOtherAssociations()
+    {
+        var canonical = new Profile(ProfileEntityKind.Individual, "Ari");
+        var persona = new Profile(ProfileEntityKind.Individual, "Ari Personal");
+        var publisher = new Profile(ProfileEntityKind.Organization, "Ari Press");
+        var store = new ProfileIdentityLinkStore();
+        var personaLink = new ProfileIdentityLink(
+            canonical.Id, persona.Id, ProfileIdentityLinkKind.Persona);
+        var publisherLink = new ProfileIdentityLink(
+            canonical.Id, publisher.Id, ProfileIdentityLinkKind.Publisher);
+        store.Add(personaLink);
+        store.Add(publisherLink);
+        var liveView = store.Links;
+
+        Assert.True(store.Remove(personaLink));
+        Assert.False(store.Remove(personaLink));
+        Assert.DoesNotContain(personaLink, liveView);
+        Assert.Contains(publisherLink, liveView);
+        Assert.False(store.IsLinked(canonical.Id, persona.Id));
+        Assert.True(store.IsLinked(canonical.Id, publisher.Id));
+
+        Assert.True(store.Remove(publisherLink));
+        Assert.False(store.IsLinked(canonical.Id, publisher.Id));
+        Assert.Empty(liveView);
+        Assert.Throws<ArgumentNullException>(() => store.Remove(null!));
+    }
+
+    [Fact]
     public void IdentityLinkStoreLinksViewIsReadOnlyAndLive()
     {
         var canonical = ProfileId.New();
