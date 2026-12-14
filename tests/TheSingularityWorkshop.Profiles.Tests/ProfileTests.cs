@@ -906,8 +906,8 @@ public sealed class ProfileTests
         Assert.Throws<ArgumentException>(() => new ProfileAccessRecord(profileId, default, time));
 
         var record = new ProfileAccessRecord(profileId, observerId, time);
-        Assert.Throws<ArgumentException>(() => record with { ProfileId = default });
-        Assert.Throws<ArgumentException>(() => record with { Observer = default });
+        Assert.Throws<ArgumentException>(() => { _ = record with { ProfileId = default }; });
+        Assert.Throws<ArgumentException>(() => { _ = record with { Observer = default }; });
 
         var (deconstructedProfile, deconstructedObserver, deconstructedTime) = record;
         Assert.Equal(profileId, deconstructedProfile);
