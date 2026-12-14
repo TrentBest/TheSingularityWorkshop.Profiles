@@ -37,7 +37,7 @@ The aggregate is intentionally not a user account or a database abstraction.
 | `SetClaim`, `SetDisclosureRule` | Add/replace claim and audience rule |
 | `RemoveClaim` | Remove a claim and its associated disclosure rule |
 | `RemoveDisclosureRule` | Withdraw disclosure policy while retaining the claim; absent rules deny representation |
-| `DefineGroup`, `AddRelationship`, `RemoveRelationship` | Add group/relationship and remove one exact owned relationship value |
+| `DefineGroup`, `RemoveGroup` | Create/reuse a group or remove its owned membership, avatar, and disclosure references |\n| `AddRelationship`, `RemoveRelationship` | Add a relationship or remove one exact owned relationship value |
 | `Exclude`, `RemoveExclusion` | Add/remove observer exclusion |
 | `SetAvatar`, `SetPublicAvatar`, `SetGroupAvatar` | Configure avatar selection |
 | `RepresentTo` | Produce observer-specific projection |
@@ -56,7 +56,7 @@ For the exact audience predicates see [DisclosureRule](../API.md) and [Disclosur
 ### Ownership, mutation, and security boundaries
 
 - `Claims`, `Groups`, and `Relationships` are live read-only views: later mutations through the Profile API are reflected in them. `ExcludedEntities` is different: each access returns an independent snapshot.
-- `DefineGroup` returns the existing group when the name is already defined; it does not replace that group's membership. Group membership is managed by the returned `ProfileGroup`.
+- `DefineGroup` returns the existing group when the name is already defined; it does not replace that group's membership. Group membership is managed by the returned `ProfileGroup`. `RemoveGroup(name)` removes the named group from the live `Groups` view, removes its group-avatar selection, and removes that group's ID from this Profile's group-scoped disclosure rules while preserving other allowed group IDs. A previously returned `ProfileGroup` reference becomes detached and no longer contributes membership to this Profile; defining the same name again creates a new group ID.
 - `AddRelationship` and `RemoveRelationship` accept only relationships whose `Subject` is this profile's `Id`; removal uses record equality and removes one matching occurrence. The relationship's other endpoint may refer to another profile.
 - `RemoveClaim` removes both the claim and the disclosure rule for its key, preventing a future claim with the same key from inheriting stale audience permission. `RemoveDisclosureRule` is the separate operation for retaining a claim while withdrawing its representation permission; without a rule, the claim is not projected.
 - `PublicAttributeKeys` reports existing claims whose matching rule has `DisclosureScope.Public`; a public rule without a corresponding claim is not listed. `IsDisplayNamePublic` checks the separate `display-name` rule.
