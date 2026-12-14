@@ -137,6 +137,15 @@ jobs:
           payload = json.loads(fixture.read_text(encoding="utf-8"))
           if payload.get("schema") != "profiles.package-observer-fixture" or payload.get("sourceSha") != os.environ["SOURCE_SHA"]:
               raise SystemExit("FAIL: package fixture schema or source SHA does not match this build")
+          licensing = payload.get("dataLicensing", {})
+          if licensing.get("contract") != "Profile.DataLicensePolicy" or licensing.get("ownerProfileId") != "profile:canonical":
+              raise SystemExit("FAIL: package fixture must identify the Profile-owned licensing policy")
+          if licensing.get("enabled") is not True or licensing.get("allowedAttributeKeys") != ["preferredGenres"]:
+              raise SystemExit("FAIL: package fixture licensing allow-list does not match the owner policy")
+          if licensing.get("preferredGenresEligible") is not True or licensing.get("contactEmailEligible") is not False:
+              raise SystemExit("FAIL: package fixture licensing eligibility must follow the exact allow-list")
+          if licensing.get("transactionAuthorized") is not False or licensing.get("transactionWorkflow") != "not provided by Profiles" or licensing.get("disclosureIndependent") is not True:
+              raise SystemExit("FAIL: package fixture must preserve the licensing/disclosure/transaction boundary")
           access = payload.get("accessRecording", {})
           access_record = access.get("record", {})
           if access.get("contract") != "ProfileAccessRecord + IProfileAccessRecorder" or access.get("automaticFromRepresentTo") is not False:
