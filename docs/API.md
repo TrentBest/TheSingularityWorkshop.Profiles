@@ -77,7 +77,7 @@ The interface is the integration boundary. The default in-process resolver evalu
 
 ### `ProfileIdentityLink`, `ProfileIdentityLinkKind`, and `ProfileIdentityLinkStore`
 
-Represent and keep private links between canonical and linked profiles. The store is an in-memory implementation for trusted identity infrastructure, not a persistence adapter. Ordinary profile representations do not expose these links.
+Represent and keep private links between canonical and linked profiles. The store is an in-memory implementation for trusted identity infrastructure, not a persistence adapter. It supports adding and removing exact links and checking pair existence. Ordinary profile representations do not expose these links.
 
 ### `ExternalIdentityReference` and `ProfileExternalIdentityBinding`
 
