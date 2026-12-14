@@ -87,6 +87,8 @@ var anotherPlayer = new Profile(ProfileEntityKind.Individual, "Morgan")
 
 Available scopes are Private, Public, Group, and Explicit. For an Explicit rule, pass `allowedObservers` (observer IDs); for a Group rule, pass `allowedGroups` (group IDs). These are separate named parameters on purpose: a group ID is not an observer ID, and the API should make that distinction visible in the call site.
 
+Profile-owned groups have an explicit retirement operation. Call `RemoveGroup(name)` on the owning Profile when that audience is no longer valid; it removes the group, its group-avatar selection, and that group's ID from the Profile's group-scoped disclosure rules while preserving other allowed group IDs. Previously returned group references become detached. Trusted host-supplied group context remains independent and can satisfy a rule only when its ID remains in that rule's allow-list.
+
 ~~~text
 Profile (owned domain information)
    |
