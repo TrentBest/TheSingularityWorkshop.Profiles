@@ -156,7 +156,7 @@ Canonical Profile
        +--> experience identity
 ~~~
 
-Use `ProfileIdentityLink` and `ProfileIdentityLinkStore` in trusted infrastructure that needs to know about those private relationships. Ordinary representations do not emit the link.
+Use `ProfileIdentityLink` and `ProfileIdentityLinkStore` in trusted infrastructure that needs to know about those private relationships. The in-memory store supports adding a link and removing that exact link value when the host authorizes an unlink; removing one link kind does not remove another kind between the same profiles. Ordinary representations do not emit the link. The store is not durable, authenticated, or thread-safe infrastructure.
 
 ## Data licensing
 
