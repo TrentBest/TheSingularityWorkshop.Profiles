@@ -5,7 +5,7 @@
 
 ## 01 — What
 
-`AssumptionResult` is a sealed record containing an `AssumptionKey`, an `AssumptionResultKind`, and an optional `Proof` string. Its computed `IsSatisfied` property is true only when `Kind == Satisfied`.
+`AssumptionResult` is a sealed record containing an `AssumptionKey`, an `AssumptionResultKind`, and an optional `Proof` string. Construction and `with` updates reject blank keys and undefined outcome values. Its computed `IsSatisfied` property is true only when `Kind == Satisfied`; explicit deconstruction is retained.
 
 Source: [Assumptions.cs](../../Assumptions.cs).
 
@@ -15,7 +15,7 @@ The result carries the minimum outcome information needed by a consuming experie
 
 ## 03 — How
 
-The positional record exposes its constructor values. `IsSatisfied` is a convenience boolean; it is false for both `NotSatisfied` and `Unknown`, so consumers that need to distinguish those outcomes must inspect `Kind`.
+The record exposes its constructor values and validates both the assumption key and the three-state outcome at construction and on `with` updates. `IsSatisfied` is a convenience boolean; it is false for both `NotSatisfied` and `Unknown`, so consumers that need to distinguish those outcomes must inspect `Kind`.
 
 The default resolver currently supplies the literal proof label `profile-claim` for a satisfied result and no proof for the other outcomes. This is descriptive provenance, not a cryptographic proof, verifier signature, or independently validated evidence artifact.
 
