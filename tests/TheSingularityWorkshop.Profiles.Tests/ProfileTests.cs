@@ -834,6 +834,32 @@ public sealed class ProfileTests
     }
 
     [Fact]
+    public void EachProfileOwnsAnIndependentDataLicensePolicyOutsideObserverProjection()
+    {
+        var owner = CreateProfile();
+        var other = CreateProfile();
+        var observer = ProfileId.New();
+
+        Assert.NotSame(owner.DataLicensePolicy, other.DataLicensePolicy);
+        owner.DataLicensePolicy.Allow("language");
+        Assert.False(owner.DataLicensePolicy.CanLicense("language"));
+
+        owner.DataLicensePolicy.Enabled = true;
+        Assert.True(owner.DataLicensePolicy.CanLicense("language"));
+        Assert.False(other.DataLicensePolicy.CanLicense("language"));
+
+        owner.SetClaim(new ProfileClaim(
+            ProfileAttributeDefinition.Create("language", typeof(string)),
+            "en-US"));
+        owner.SetDisclosureRule(new DisclosureRule("language", DisclosureScope.Public));
+
+        var representation = owner.RepresentTo(observer);
+        Assert.Equal("en-US", representation.Claims["language"]);
+        Assert.DoesNotContain("DataLicensePolicy", representation.Claims.Keys);
+        Assert.DoesNotContain("language-license-policy", representation.Claims.Keys);
+    }
+
+    [Fact]
     public void LicensingRequiresExplicitEnablementAndAttributeAllowList()
     {
         var policy = new ProfileDataLicensePolicy();
