@@ -150,7 +150,8 @@ Profiles is designed to remain independently useful. Workshop applications may u
 
 - **Package:** TheSingularityWorkshop.Profiles
 - **Target framework:** .NET 10
-- **Current source package version:** 0.1.0-alpha.1 (confirm the published feed before relying on package availability)
+- **Current development package candidate:** 1.0.0 (not published)
+- **Existing NuGet publication:** 0.1.0-alpha.2 prerelease targeting .NET 8.0; the current development source targets .NET 10.0. The next release is a separate, explicitly authorized action.
 - XML documentation is enabled; warnings are treated as errors.
 - The README includes live links for license, NuGet version/downloads, build status, last commit, and Codecov coverage.
 - The package is not a legal-compliance certificate or a guarantee that a consuming application's policies satisfy any jurisdiction.
