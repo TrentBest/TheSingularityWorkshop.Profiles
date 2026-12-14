@@ -121,7 +121,7 @@ jobs:
           if 'id="identity-link-proof"' not in page_text or 'id="identity-link-output"' not in page_text or "The Mirror Gallery: one identity, separate personas" not in page_text:
               raise SystemExit("FAIL: Mirror Gallery must present the package-backed private persona exhibit")
           record = {
-              "schema": "profiles.pages-build.v1",
+              "schema": "profiles.pages-build",
               "repository": os.environ["REPOSITORY"],
               "sourceRef": os.environ["SOURCE_REF"],
               "sourceSha": os.environ["SOURCE_SHA"],
@@ -135,7 +135,7 @@ jobs:
           if not fixture.is_file():
               raise SystemExit("FAIL: package-backed observer fixture was not generated")
           payload = json.loads(fixture.read_text(encoding="utf-8"))
-          if payload.get("schema") != "profiles.package-observer-fixture.v4" or payload.get("sourceSha") != os.environ["SOURCE_SHA"]:
+          if payload.get("schema") != "profiles.package-observer-fixture" or payload.get("sourceSha") != os.environ["SOURCE_SHA"]:
               raise SystemExit("FAIL: package fixture schema or source SHA does not match this build")
           access = payload.get("accessRecording", {})
           access_record = access.get("record", {})
