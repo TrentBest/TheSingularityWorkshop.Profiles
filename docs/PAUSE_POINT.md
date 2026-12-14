@@ -361,3 +361,12 @@ The current StoryBuilder authored-scene/beat manifest is still named with a numb
 - The same source/docs state before the test-only assertion correction passed [Profiles Pages #49193003688](https://github.com/TrentBest/TheSingularityWorkshop.Profiles/actions/runs/49193003688) at source SHA `83a495033de2bdd33e0582ae2b0502371dd1916f`. Artifact ID `16709312063`, 26,084 bytes, SHA-256 `7e40d9eb954d019296666243a11f7200cf91eefadfc5ba70e5787b7de4a66239`. The deploy job was skipped; this is validated artifact evidence, not a live Pages deployment.
 - Sith Policy [#49193081970](https://github.com/TrentBest/TheSingularityWorkshop.Profiles/actions/runs/49193081970) failed because the branch inventory still contains `development`, `master`, and `feature/ci-ai-profile-binding-store-contract`. Its evidence refresh records the same third branch; no branch was deleted or moved.
 
+
+
+## 2026-12-14 — Profile-owned group removal lifecycle
+
+- Added `Profile.RemoveGroup(string)` as the aggregate lifecycle operation for user-defined disclosure groups. It returns false for an absent name; on removal it updates the live `Groups` view, removes the group's avatar selection, and removes that group ID from every group-scoped disclosure rule while preserving other allowed group IDs.
+- Previously returned `ProfileGroup` references become detached mutable objects and no longer contribute membership to the owning Profile. Re-defining the same name creates a fresh group ID. Trusted host-supplied group context remains independent and can still satisfy a rule only when its ID remains in that rule's allow-list.
+- Added a regression covering live group-view updates, duplicate removal, stale detached membership, avatar fallback, disclosure withdrawal, preservation of a separate host group, and fresh identity on redefinition.
+- Updated the focused Profile/ProfileGroup pages, API map, and domain definition. Exact-head CI is required before treating the implementation and documentation as validated.
+- No deployment, NuGet publication, merge, release, `master` write, branch deletion, or credential/configuration change.
