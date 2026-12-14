@@ -47,7 +47,7 @@ Observer-specific projection of a profile. Its constructor rejects an uninitiali
 
 ### `ProfilePublicDataReport` and `ProfilePublicDataReporter`
 
-The report contains owner-facing metadata: existing claim keys with Public rules, whether the special `display-name` rule is Public, and whether a public/default avatar is configured. The reporter does not copy claim values and does not calculate the final representation for every possible observer.
+The report contains owner-facing metadata: existing claim keys with Public rules, whether the special `display-name` rule is Public, and whether a public/default avatar is configured. Its constructor and `with` updates reject uninitialized profile IDs; attribute keys are validated and copied into a read-only snapshot. The reporter does not copy claim values and does not calculate the final representation for every possible observer.
 
 ## Groups and relationships
 
