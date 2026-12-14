@@ -102,14 +102,33 @@ Do not hand the complete Profile to an untrusted renderer, plugin, or remote app
 ## Model relationships
 
 ~~~csharp
-company.AddRelationship(
-    new ProfileRelationship(
-        company.Id,
-        player.Id,
-        "employs"));
+var employment = new ProfileRelationship(
+    company.Id,
+    player.Id,
+    "employs");
+company.AddRelationship(employment);
+
+// Remove that exact relationship when the domain relationship ends.
+company.RemoveRelationship(employment);
 ~~~
 
 The relationship subject must be the profile receiving the relationship. The package does not prescribe every relationship vocabulary; your application can define relationship types appropriate to its domain.
+
+## Remove a claim or withdraw disclosure
+
+Remove a claim when the aggregate should no longer retain that value. This also removes the claim's disclosure rule, so adding a new claim with the same key later does not silently restore old audience permission:
+
+~~~csharp
+bool removed = player.RemoveClaim("language");
+~~~
+
+If the value should remain in the Profile but no observer should receive it, remove only the rule. A claim without a disclosure rule is not included in representations:
+
+~~~csharp
+bool ruleRemoved = player.RemoveDisclosureRule("language");
+~~~
+
+These operations change the in-memory aggregate. A consuming host remains responsible for persisting the change, propagating it to replicas, and enforcing deletion/retention requirements across other copies.
 
 ## Groups
 
