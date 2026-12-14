@@ -20,6 +20,9 @@ The constructor rejects a null, empty, or whitespace name, generates `Id` with `
 - `Add`, `Remove`, and `Contains` reject uninitialized IDs and return the underlying set operation/result.
 - `Members` returns a new `HashSet<ProfileId>` on every access. Mutating that returned set does not change the group's actual membership.
 - Membership itself remains mutable through the group's methods.
+- The owning Profile can remove a group by its exact name with `RemoveGroup`. Removal detaches the group from the Profile, removes its group avatar, and withdraws that group's ID from the Profile's group-scoped disclosure rules while retaining any other allowed group IDs.
+- A caller that retained the removed `ProfileGroup` reference still has a detached mutable object; its later membership changes do not affect the Profile. Re-defining the same name creates a new group with a new ID.
+
 
 A group does not authenticate members, establish who is entitled to add them, or prove the provenance of membership. The host is responsible for controlling who can mutate group membership and which group IDs are supplied to disclosure evaluation.
 
