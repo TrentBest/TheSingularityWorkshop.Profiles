@@ -116,6 +116,39 @@ public sealed class Profile
         return group;
     }
 
+    /// <summary>Removes a group owned by this profile and withdraws its group-specific configuration.</summary>
+    /// <param name="name">The exact group name to remove.</param>
+    /// <returns><see langword="true"/> when the group existed and was removed; otherwise <see langword="false"/>.</returns>
+    /// <remarks>
+    /// Removing a group also removes its avatar selection and removes its ID from this profile's
+    /// group-scoped disclosure rules. Other allowed group IDs remain intact. Previously returned
+    /// references to the removed group become detached objects and no longer affect this profile.
+    /// </remarks>
+    public bool RemoveGroup(string name)
+    {
+        ArgumentException.ThrowIfNullOrWhiteSpace(name);
+        if (!_groups.Remove(name, out var group))
+            return false;
+
+        _avatars.Remove(GroupAvatarKey(name));
+
+        foreach (var (attributeKey, rule) in _rules.ToArray())
+        {
+            if (rule.Scope != DisclosureScope.Group || !rule.AllowedGroups.Contains(group.Id))
+                continue;
+
+            var remainingGroups = rule.AllowedGroups;
+            remainingGroups.Remove(group.Id);
+            _rules[attributeKey] = new DisclosureRule(
+                rule.AttributeKey,
+                rule.Scope,
+                allowedGroups: remainingGroups,
+                representationOverride: rule.RepresentationOverride);
+        }
+
+        return true;
+    }
+
     /// <summary>Adds a relationship owned by this profile.</summary>
     public Profile AddRelationship(ProfileRelationship relationship)
     {
