@@ -38,6 +38,9 @@ public interface IProfileExternalIdentityBindingStore
     /// Finds all external identities mapped to a profile. Returns an empty list when none exist.
     /// Ordering is implementation-defined.
     /// </summary>
+    /// <param name="profileId">Initialized profile identity to look up.</param>
+    /// <param name="cancellationToken">Cancellation request.</param>
+    /// <exception cref="ArgumentException">The profile ID is uninitialized.</exception>
     ValueTask<IReadOnlyList<ProfileExternalIdentityBinding>> FindByProfileAsync(
         ProfileId profileId,
         CancellationToken cancellationToken = default);

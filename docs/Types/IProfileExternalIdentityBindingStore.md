@@ -19,9 +19,9 @@ The interface does not authenticate callers, prove ownership, authorize account 
 
 - `TryAddAsync` must atomically enforce uniqueness for the issuer/subject pair across concurrent writers. It returns false rather than replacing an existing mapping, even if the requested target profile differs.
 - `FindByExternalIdentityAsync` resolves one mapping or returns null.
-- `FindByProfileAsync` returns all mapped external identities, or an empty list. Ordering is implementation-defined.
+- `FindByProfileAsync` returns all mapped external identities, or an empty list. Ordering is implementation-defined. It rejects an uninitialized/default `ProfileId` with `ArgumentException`; malformed identity input must not be silently reported as an empty result.
 - `RemoveAsync` unlinks the mapping. The host owns revocation/audit history and any recovery policy.
-- All operations accept cancellation tokens. Implementations must propagate cancellation and storage failures rather than treating failures as successful lookups.
+- All operations accept cancellation tokens. Implementations must honor cancellation before accessing the store and propagate cancellation and storage failures rather than treating failures as successful lookups.
 
 Production adapters must use durable storage and protect the mapping data with appropriate access controls. The contract itself is not a durable adapter and does not provide transaction coordination with other host or CiAi operations.
 

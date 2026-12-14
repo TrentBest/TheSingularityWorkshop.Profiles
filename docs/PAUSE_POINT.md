@@ -1,3 +1,11 @@
+## 2026-12-14 external identity lookup contract hardening
+
+- Exact current source/docs checkpoint before this increment: [6bffb699](https://github.com/TrentBest/TheSingularityWorkshop.Profiles/commit/6bffb699700bd90e62d4e1aced073a95b037d87d); automated Sith evidence-only branch head: [887374c](https://github.com/TrentBest/TheSingularityWorkshop.Profiles/commit/887374c06ef4b99086852d000fa49a50ab3958e1).
+- The external identity store contract now explicitly rejects an uninitialized/default ProfileId in FindByProfileAsync with ArgumentException. An invalid identity is not silently represented as an empty lookup result.
+- Expanded the test-only in-memory contract adapter and regression suite to prove this behavior and cancellation-before-access for all four store operations (TryAddAsync, FindByExternalIdentityAsync, FindByProfileAsync, RemoveAsync). This does not add a production persistence implementation or claim cross-process uniqueness.
+- Updated the public interface XML contract, type guide, and test traceability. The interface remains provider-neutral; authentication, account-link authorization, canonicalization, durable storage, and revocation history remain host responsibilities.
+- Exact-head build/test/coverage/package and Pages artifact validation are required after this checkpoint. NuGet publication and Pages deployment remain skipped; no merge, release, master write, branch deletion, credential change, or provider configuration change is authorized.
+
 ## 2026-12-13 FPS manifestation architecture audit
 
 - Profiles Pages contract checkpoint: [f2ad0293](https://github.com/TrentBest/TheSingularityWorkshop.Profiles/commit/f2ad0293b326e1660b04bcd607954dc832a63b5a). The Pages experience contract now includes an explicit source-backed inventory of Renderer/Visualize contracts and the missing browser FPS host path.

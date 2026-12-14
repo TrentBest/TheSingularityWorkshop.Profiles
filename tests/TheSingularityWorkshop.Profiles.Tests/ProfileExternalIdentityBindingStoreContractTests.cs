@@ -88,16 +88,32 @@ public sealed class ProfileExternalIdentityBindingStoreContractTests
     }
 
     [Fact]
+    public async Task FindByProfileRejectsUninitializedProfileId()
+    {
+        var store = new InMemoryBindingStore();
+
+        await Assert.ThrowsAsync<ArgumentException>(
+            () => store.FindByProfileAsync(default).AsTask());
+    }
+
+    [Fact]
     public async Task OperationsHonorCancellationBeforeAccessingTheStore()
     {
         var store = new InMemoryBindingStore();
         using var cancellation = new CancellationTokenSource();
         cancellation.Cancel();
 
+        var external = new ExternalIdentityReference("https://issuer.example", "subject-1");
+        var binding = new ProfileExternalIdentityBinding(ProfileId.New(), external);
+
         await Assert.ThrowsAnyAsync<OperationCanceledException>(
-            () => store.FindByExternalIdentityAsync(
-                new ExternalIdentityReference("https://issuer.example", "subject-1"),
-                cancellation.Token).AsTask());
+            () => store.TryAddAsync(binding, cancellation.Token).AsTask());
+        await Assert.ThrowsAnyAsync<OperationCanceledException>(
+            () => store.FindByExternalIdentityAsync(external, cancellation.Token).AsTask());
+        await Assert.ThrowsAnyAsync<OperationCanceledException>(
+            () => store.FindByProfileAsync(binding.ProfileId, cancellation.Token).AsTask());
+        await Assert.ThrowsAnyAsync<OperationCanceledException>(
+            () => store.RemoveAsync(external, cancellation.Token).AsTask());
     }
 
     private sealed class InMemoryBindingStore : IProfileExternalIdentityBindingStore
@@ -128,6 +144,9 @@ public sealed class ProfileExternalIdentityBindingStoreContractTests
             CancellationToken cancellationToken = default)
         {
             cancellationToken.ThrowIfCancellationRequested();
+            if (profileId == default)
+                throw new ArgumentException("A profile ID must be initialized.", nameof(profileId));
+
             IReadOnlyList<ProfileExternalIdentityBinding> bindings = _bindings.Values
                 .Where(binding => binding.ProfileId == profileId)
                 .ToArray();
