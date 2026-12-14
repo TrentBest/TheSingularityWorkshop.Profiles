@@ -250,6 +250,35 @@ Company
 
 Economy, MicroBundles, Experiences, and other Workshop packages may reference Profiles rather than invent competing identity models. Those integrations should be treated as design opportunities unless a specific adapter or working integration is documented.
 
+## Remove a claim or withdraw its disclosure
+
+Remove the value and its audience rule together when the Profile should no longer retain the claim:
+
+~~~csharp
+bool removed = person.RemoveClaim("location");
+~~~
+
+Removing the rule alone retains the claim in the aggregate but stops it from appearing in observer representations:
+
+~~~csharp
+bool ruleRemoved = person.RemoveDisclosureRule("location");
+~~~
+
+A missing disclosure rule is fail-closed. `RemoveClaim` also clears the matching rule so a later claim with the same key does not inherit old audience permission. These are in-memory aggregate operations; the host owns persistence, replication, and deletion across stored copies.
+
+## Remove an owned relationship
+
+`RemoveRelationship` accepts the exact relationship record owned by the Profile and removes one matching occurrence:
+
+~~~csharp
+var follows = new ProfileRelationship(person.Id, anotherProfileId, "follows");
+person.AddRelationship(follows);
+
+bool removed = person.RemoveRelationship(follows);
+~~~
+
+The relationship subject must remain the owning Profile's ID. This operation does not delete or mutate the other endpoint's profile or a reciprocal relationship owned by that endpoint.
+
 ## Keep application behavior outside Profiles
 
 Prefer:
