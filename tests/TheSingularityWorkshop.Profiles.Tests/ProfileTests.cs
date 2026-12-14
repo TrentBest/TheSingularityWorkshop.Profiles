@@ -498,6 +498,7 @@ public sealed class ProfileTests
         // Re-adding the same key must not inherit the removed public permission.
         profile.SetClaim(new ProfileClaim(definition, "fr-FR"));
         Assert.DoesNotContain("language", profile.RepresentTo(observer).Claims.Keys);
+        Assert.True(profile.RemoveClaim("language"));
         Assert.False(profile.RemoveClaim("language"));
         Assert.Throws<ArgumentException>(() => profile.RemoveClaim(" "));
     }
