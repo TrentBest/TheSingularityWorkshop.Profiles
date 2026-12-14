@@ -624,6 +624,41 @@ public sealed class ProfileTests
     }
 
     [Fact]
+    public void PublicDataReportValidatesIdentityAndDefensivelyCopiesAttributeKeys()
+    {
+        var profileId = ProfileId.New();
+        var keys = new List<string> { "age", "language" };
+        var report = new ProfilePublicDataReport(profileId, keys, true, false);
+
+        keys[0] = "email";
+        keys.Add("address");
+
+        Assert.Equal(new[] { "age", "language" }, report.PublicAttributes);
+        Assert.Throws<NotSupportedException>(() =>
+            ((IList<string>)report.PublicAttributes)[0] = "email");
+        Assert.Throws<ArgumentException>(() =>
+            new ProfilePublicDataReport(default, Array.Empty<string>(), false, false));
+        Assert.Throws<ArgumentNullException>(() =>
+            new ProfilePublicDataReport(profileId, null!, false, false));
+        Assert.Throws<ArgumentException>(() =>
+            new ProfilePublicDataReport(profileId, new[] { " " }, false, false));
+
+        Assert.Throws<ArgumentException>(() =>
+            _ = report with { ProfileId = default });
+
+        var replacementKeys = new List<string> { "publisher" };
+        var updated = report with { PublicAttributes = replacementKeys };
+        replacementKeys.Clear();
+        Assert.Equal(new[] { "publisher" }, updated.PublicAttributes);
+
+        var (deconstructedId, deconstructedKeys, displayNamePublic, avatarPublic) = report;
+        Assert.Equal(profileId, deconstructedId);
+        Assert.Equal(new[] { "age", "language" }, deconstructedKeys);
+        Assert.True(displayNamePublic);
+        Assert.False(avatarPublic);
+    }
+
+    [Fact]
     public void PublicDataReportIgnoresRulesWithoutMatchingClaims()
     {
         var profile = CreateProfile();
