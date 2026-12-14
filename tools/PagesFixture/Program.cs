@@ -33,6 +33,10 @@ profile.SetDisclosureRule(new DisclosureRule("display-name", DisclosureScope.Pub
 profile.SetDisclosureRule(new DisclosureRule("interests", DisclosureScope.Public));
 profile.SetPublicAvatar("profile-placeholder");
 
+// The profile-owned policy marks eligible keys only; it is not disclosure or transaction consent.
+profile.DataLicensePolicy.Allow("preferredGenres");
+profile.DataLicensePolicy.Enabled = true;
+
 var partners = profile.DefineGroup("Preferred partners");
 var groupMemberId = ProfileId.New();
 partners.Add(groupMemberId);
@@ -100,6 +104,18 @@ var fixture = new
     generatedBy = ".NET 10 · TheSingularityWorkshop.Profiles public API",
     fictionalData = true,
     profile = new { kind = profile.Kind.ToString(), displayName = profile.DisplayName },
+    dataLicensing = new
+    {
+        contract = "Profile.DataLicensePolicy",
+        ownerProfileId = canonicalProfileKey,
+        enabled = profile.DataLicensePolicy.Enabled,
+        allowedAttributeKeys = profile.DataLicensePolicy.AttributeKeys.OrderBy(key => key, StringComparer.Ordinal).ToArray(),
+        preferredGenresEligible = profile.DataLicensePolicy.CanLicense("preferredGenres"),
+        contactEmailEligible = profile.DataLicensePolicy.CanLicense("contactEmail"),
+        transactionAuthorized = false,
+        transactionWorkflow = "not provided by Profiles",
+        disclosureIndependent = true
+    },
     identityLinks = new
     {
         contract = "ProfileIdentityLink + ProfileIdentityLinkStore",
