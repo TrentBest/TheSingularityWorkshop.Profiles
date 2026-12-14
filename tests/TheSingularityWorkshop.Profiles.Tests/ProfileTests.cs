@@ -5,6 +5,10 @@ namespace TheSingularityWorkshop.Profiles.Tests;
 
 public sealed class ProfileTests
 {
+    private static readonly string[] ExpectedPublicAttributes = ["age", "language"];
+    private static readonly string[] BlankAttributeKeys = [" "];
+    private static readonly string[] ExpectedPublisherAttribute = ["publisher"];
+
     [Fact]
     public void AllSupportedEntityKindsCanBeRepresented()
     {
@@ -633,7 +637,7 @@ public sealed class ProfileTests
         keys[0] = "email";
         keys.Add("address");
 
-        Assert.Equal(new[] { "age", "language" }, report.PublicAttributes);
+        Assert.Equal(ExpectedPublicAttributes, report.PublicAttributes);
         Assert.Throws<NotSupportedException>(() =>
             ((IList<string>)report.PublicAttributes)[0] = "email");
         Assert.Throws<ArgumentException>(() =>
@@ -641,7 +645,7 @@ public sealed class ProfileTests
         Assert.Throws<ArgumentNullException>(() =>
             new ProfilePublicDataReport(profileId, null!, false, false));
         Assert.Throws<ArgumentException>(() =>
-            new ProfilePublicDataReport(profileId, new[] { " " }, false, false));
+            new ProfilePublicDataReport(profileId, BlankAttributeKeys, false, false));
 
         Assert.Throws<ArgumentException>(() =>
             _ = report with { ProfileId = default });
@@ -649,11 +653,11 @@ public sealed class ProfileTests
         var replacementKeys = new List<string> { "publisher" };
         var updated = report with { PublicAttributes = replacementKeys };
         replacementKeys.Clear();
-        Assert.Equal(new[] { "publisher" }, updated.PublicAttributes);
+        Assert.Equal(ExpectedPublisherAttribute, updated.PublicAttributes);
 
         var (deconstructedId, deconstructedKeys, displayNamePublic, avatarPublic) = report;
         Assert.Equal(profileId, deconstructedId);
-        Assert.Equal(new[] { "age", "language" }, deconstructedKeys);
+        Assert.Equal(ExpectedPublicAttributes, deconstructedKeys);
         Assert.True(displayNamePublic);
         Assert.False(avatarPublic);
     }
