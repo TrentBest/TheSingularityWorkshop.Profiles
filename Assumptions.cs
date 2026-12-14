@@ -43,10 +43,55 @@ public enum AssumptionResultKind
 }
 
 /// <summary>Result of resolving an assumption without exposing unrelated data.</summary>
-public sealed record AssumptionResult(string AssumptionKey, AssumptionResultKind Kind, string? Proof = null)
+public sealed record AssumptionResult
 {
+    private string _assumptionKey = string.Empty;
+    private AssumptionResultKind _kind;
+
+    /// <summary>Creates an assumption outcome with a non-empty key and defined outcome kind.</summary>
+    public AssumptionResult(string AssumptionKey, AssumptionResultKind Kind, string? Proof = null)
+    {
+        this.AssumptionKey = AssumptionKey;
+        this.Kind = Kind;
+        this.Proof = Proof;
+    }
+
+    /// <summary>Stable key identifying the resolved assumption.</summary>
+    public string AssumptionKey
+    {
+        get => _assumptionKey;
+        init
+        {
+            ArgumentException.ThrowIfNullOrWhiteSpace(value);
+            _assumptionKey = value;
+        }
+    }
+
+    /// <summary>Defined three-state outcome of the resolution.</summary>
+    public AssumptionResultKind Kind
+    {
+        get => _kind;
+        init
+        {
+            if (!Enum.IsDefined(value))
+                throw new ArgumentOutOfRangeException(nameof(Kind), value, "Unknown assumption result kind.");
+            _kind = value;
+        }
+    }
+
+    /// <summary>Optional explanatory proof/provenance text.</summary>
+    public string? Proof { get; init; }
+
     /// <summary>Whether the assumption is satisfied.</summary>
     public bool IsSatisfied => Kind == AssumptionResultKind.Satisfied;
+
+    /// <summary>Deconstructs the result into its constructor values.</summary>
+    public void Deconstruct(out string AssumptionKey, out AssumptionResultKind Kind, out string? Proof)
+    {
+        AssumptionKey = this.AssumptionKey;
+        Kind = this.Kind;
+        Proof = this.Proof;
+    }
 }
 
 /// <summary>Resolves experience assumptions against a profile.</summary>
