@@ -96,7 +96,7 @@ The current source audit finds useful building blocks, but not a completed brows
 
 | Layer | Existing source-backed contract | Current evidence / limitation |
 |---|---|---|
-| Profiles | Deterministic package fixture v4 with six disclosure scenarios, three assumption outcomes, private Persona-link proof, and explicit access-recorder handoff | Executable .NET fixture; fictional and fixture-local IDs; not a live identity service |
+| Profiles | Deterministic package fixture with six disclosure scenarios, three assumption outcomes, private Persona-link proof, and explicit access-recorder handoff | Executable .NET fixture; fictional and fixture-local IDs; not a live identity service |
 | Renderer | `RenderSceneSnapshot`, `RenderView`, `RenderFrame`, `RenderDrawCommand`, stable entity/resource IDs, observer-relative representation and source revision fields | Renderer-neutral scene/frame contracts exist; no Profiles-specific scene adapter or complete host runtime is established by this audit |
 | Visualize | `RendererFrameAdapter` implements `IVisualizerFrameAdapter<RenderFrame>` and preserves commands, transforms, ranges, entity/resource mapping, representation, plus `AdaptWithProvenance` source ID/revision; `IVisualizerBackend`/scene contracts; Starbase 01, Soldier Field, and Array-First browser WebGPU runners | The C# Renderer → Visualize adapter is implemented as a CPU frame conversion. Starbase 01 and Soldier Field provide separate procedural WebGPU scenes; Soldier Field adds a versioned same-origin host-controlled observer API. Array-First consumes a versioned Renderer-generated policy trace to gate near/far GPU cohort uploads, but its trace is synthetic deterministic policy input—not a live adapted `RenderFrame`. None of these runners currently consumes the C# adapter's `VisualizerFrame` plus logical resource catalog with provenance. Camera/observer control is not Physics locomotion/collision. |
 | GUI host seam | `GuiBuilders.Viewport` and `BlazorGuiRenderer.RenderWithHostedSurface` can delegate a semantic viewport to a host-supplied Blazor `RenderFragment` | This is an executable host-surface seam, not a complete spatial camera/input/resize/focus/disposal contract; the GUI integration guide explicitly leaves those gates open |
@@ -112,7 +112,7 @@ Separately, the C# [RendererFrameAdapter](https://github.com/TrentBest/TheSingul
 
 ### First vertical slice
 
-The first acceptance slice is a real 3D Threshold-to-Mirror Gallery traversal: spawn at the institution threshold, move through the connected space, approach and left-click the Mirror Gallery exhibit, and inspect the two fictional Profiles plus their private Persona link through the package-generated v4 evidence. The exhibit must explicitly show that ordinary representations do not expose the private link and that the link does not prove common ownership, authentication, or authorization. The next slice adds Relationship Rooms, Quiet Vault, Exchange, and Observatory as connected destinations.
+The first acceptance slice is a real 3D Threshold-to-Mirror Gallery traversal: spawn at the institution threshold, move through the connected space, approach and left-click the Mirror Gallery exhibit, and inspect the two fictional Profiles plus their private Persona link through the package-generated evidence. The exhibit must explicitly show that ordinary representations do not expose the private link and that the link does not prove common ownership, authentication, or authorization. The next slice adds Relationship Rooms, Quiet Vault, Exchange, and Observatory as connected destinations.
 
 The current six-door browser-native corridor is **not** this vertical slice. A successful static Pages build is not proof of 3D rendering, FPS input, collision, or runtime integration.
 
@@ -139,3 +139,8 @@ dotnet run --project tools/PagesFixture/PagesFixture.csproj --configuration Rele
 ```
 
 The public route remains unverified until a separately authorized deployment succeeds and the live site is inspected.
+
+
+## Fixture identifier correction — 2026-12-14
+
+The package-generated fixture uses the single current identifier `profiles.package-observer-fixture`. The previous `.v4` suffix was an erroneous development-iteration label: it did not represent four published compatibility generations and must not be copied into other pre-release contracts. The .NET producer, Pages workflow validator, browser consumer, and this documentation now use the same unversioned identifier. The fixture remains tied to its exact source revision through `sourceSha`; that revision identity is not a contract-version number. Future pre-release changes evolve this fixture in place on `development`.
