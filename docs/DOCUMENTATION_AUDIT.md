@@ -131,3 +131,8 @@ A source/feed comparison found a material mismatch: the current project metadata
 
 The development candidate is now **1.0.0** in the project metadata and packed-package audit. Publishing guidance, consumer guidance, and the README distinguish that unpublished .NET 10 candidate from the historical published .NET 8 prerelease. This does not modify or replace the published package. The package workflow must pass exact-head validation before this metadata change is treated as verified; NuGet publication remains separately gated.
 
+
+
+### Profile aggregate removal lifecycle — 2026-12-14
+
+A source review found that the mutable Profile aggregate could add/replace claims and relationships but offered no supported removal operation for either. This left a consumer needing to mutate the exposed read-only views (which is intentionally prohibited) or rebuild the aggregate to remove domain data. The aggregate now exposes `RemoveClaim`, `RemoveDisclosureRule`, and `RemoveRelationship`. Claim removal also removes the corresponding disclosure rule, preventing a later value under the same key from inheriting stale audience permission; rule-only removal retains the claim but makes it undisclosable by default. Relationship removal is exact-value and owner-scoped. Regression tests cover each behavior. These are in-memory domain mutations, not persistence deletion, replication, retention enforcement, or a security authorization service. Exact-head validation is pending.
