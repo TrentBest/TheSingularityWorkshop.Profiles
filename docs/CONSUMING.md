@@ -30,7 +30,7 @@ Add the package to a .NET 10 project:
 dotnet add package TheSingularityWorkshop.Profiles
 ~~~
 
-The current source package version is `0.1.0-alpha.1`. Confirm package availability on NuGet before depending on that version; repository source and a published package are not the same thing.
+The current `development` source builds package candidate `1.0.0`; it has **not** been published. The NuGet feed still lists the historical `0.1.0-alpha.2` prerelease, which targets .NET 8.0. Do not confuse that immutable published artifact with the current .NET 10 source candidate. The next package release must be explicitly authorized.
 
 ## Create an entity profile
 
