@@ -1,3 +1,9 @@
+## 2026-12-14 Pages data-use teaching boundary correction
+
+- The browser workbench's Data-use boundary panel retains illustrative local demand/offer/request/receipt interactions, but now labels the entire flow as a browser-session teaching mock. It explicitly states that the mock does not call `ProfileDataLicensePolicy`, check the package allow-list, authorize or execute a transaction, disclose package claim values, charge/settle money, revoke downstream copies, or create durable audit receipts.
+- The actual package-backed data-licensing evidence remains the deterministic .NET fixture: owner-controlled attribute eligibility only, separate from disclosure and transaction authorization. The host/marketplace owns any transaction, purpose, audience, payment, audit, and revocation workflows.
+- Updated the Pages experience plan to distinguish the local mock from package-backed policy behavior. No domain API or StoryBuilder-owned file changed. Exact-head Pages and build validation pending.
+
 ## 2026-12-14 mutable-domain concurrency contract alignment
 
 - Source XML remarks now state the actual concurrency boundary for Profile, ProfileGroup, ProfileDataLicensePolicy, and the in-memory ProfileIdentityLinkStore: these mutable domain objects are not thread-safe and do not synchronize concurrent reads/writes.
