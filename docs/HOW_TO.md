@@ -170,13 +170,17 @@ var publisher = new Profile(
     "Dragonforge Publishing");
 
 var links = new ProfileIdentityLinkStore();
-links.Add(new ProfileIdentityLink(
+var publisherLink = new ProfileIdentityLink(
     canonical.Id,
     publisher.Id,
-    ProfileIdentityLinkKind.Publisher));
+    ProfileIdentityLinkKind.Publisher);
+links.Add(publisherLink);
+
+// When the trusted host authorizes unlinking:
+links.Remove(publisherLink);
 ~~~
 
-The link is available to the trusted identity layer. It is not emitted by `RepresentTo`. Protect the link store as sensitive identity-resolution data.
+The link is available to the trusted identity layer. It is not emitted by `RepresentTo`. `Remove` deletes the exact link record and reports whether it was present. Protect the link store as sensitive identity-resolution data; this in-memory collection does not provide persistence or host authorization.
 
 ## Opt into data licensing
 
