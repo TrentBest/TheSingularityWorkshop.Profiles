@@ -24,6 +24,15 @@ public sealed class ProfileIdentityLinkStore
         _links.Add(link);
     }
 
+    /// <summary>Removes an exact private identity link.</summary>
+    /// <param name="link">The link to remove, including its canonical/linked direction and kind.</param>
+    /// <returns><see langword="true"/> when the exact link was removed; otherwise <see langword="false"/>.</returns>
+    public bool Remove(ProfileIdentityLink link)
+    {
+        ArgumentNullException.ThrowIfNull(link);
+        return _links.Remove(link);
+    }
+
     /// <summary>Returns links known to trusted identity infrastructure.</summary>
     public IReadOnlyList<ProfileIdentityLink> Links => _links.AsReadOnly();
 
