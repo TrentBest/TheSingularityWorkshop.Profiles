@@ -21,7 +21,7 @@ The record does not establish that an access was authenticated, authorized, succ
 - `Observer` identifies the observer recorded for the event.
 - `AccessedAt` carries the event timestamp as a `DateTimeOffset`.
 
-The positional record provides value-based record semantics. The declaration contains no persistence behavior, validation policy, reason field, or relationship to a particular storage technology. The owning host determines when an event should be emitted and how it is stored, protected, retained, and presented.
+The record preserves value-based record semantics and deconstruction. Construction and later `init` updates both reject an uninitialized profile or observer ID, including updates made through a `with` expression. The timestamp is retained as supplied; the type does not choose a clock or require UTC. The record contains no persistence behavior, reason field, or relationship to a particular storage technology. The owning host determines when an event should be emitted and how it is stored, protected, retained, and presented.
 
 ## 4. See it in a minute
 
