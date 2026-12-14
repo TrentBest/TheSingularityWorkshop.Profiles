@@ -123,3 +123,11 @@ These findings strengthen the browser WebGPU and host-observer evidence without 
 ## Pre-release contract identifier correction — 2026-12-14
 
 Profiles' own package-generated Pages fixture and build metadata now use neutral, unversioned identifiers. The previous numbered fixture label counted development iterations rather than published compatibility generations; the .NET producer, workflow validator, browser consumer, and Pages documentation have been corrected together. Exact source SHA remains separate from contract identity. The current StoryBuilder authored-scene/beat manifest still carries a numbered suffix in its upstream filename and identifier; Profiles has asked StoryBuilder to establish whether a real publication/compatibility obligation exists and, if not, correct the label in the owning repository. Profiles will not modify StoryBuilder-owned contracts. The external suffix is not treated here as proof of a released generation.
+
+
+### Package metadata and published-feed alignment — 2026-12-14
+
+A source/feed comparison found a material mismatch: the current project metadata declared `0.1.0-alpha.1`, while the NuGet feed lists the immutable published prerelease `0.1.0-alpha.2` targeting .NET 8.0. The current `development` source targets .NET 10.0. The repository's own package workflow also hard-coded the stale `alpha.1` value, so it could validate a package identity that did not match the published feed or the owner's pre-1.0.0 version policy.
+
+The development candidate is now **1.0.0** in the project metadata and packed-package audit. Publishing guidance, consumer guidance, and the README distinguish that unpublished .NET 10 candidate from the historical published .NET 8 prerelease. This does not modify or replace the published package. The package workflow must pass exact-head validation before this metadata change is treated as verified; NuGet publication remains separately gated.
+
