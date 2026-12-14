@@ -70,6 +70,17 @@ public sealed class Profile
         return this;
     }
 
+    /// <summary>Removes a claim and its associated disclosure rule.</summary>
+    /// <param name="attributeKey">The exact attribute key to remove.</param>
+    /// <returns><see langword="true"/> when a claim was removed; otherwise <see langword="false"/>.</returns>
+    /// <remarks>Removing the rule as well prevents a later claim with the same key from inheriting stale disclosure permission.</remarks>
+    public bool RemoveClaim(string attributeKey)
+    {
+        ArgumentException.ThrowIfNullOrWhiteSpace(attributeKey);
+        _rules.Remove(attributeKey);
+        return _claims.Remove(attributeKey);
+    }
+
     /// <summary>Defines or replaces disclosure for one micro-data attribute.</summary>
     public Profile SetDisclosureRule(DisclosureRule rule)
     {
@@ -81,6 +92,16 @@ public sealed class Profile
             rule.AllowedGroups,
             rule.RepresentationOverride);
         return this;
+    }
+
+    /// <summary>Removes the disclosure rule for an attribute without removing its claim.</summary>
+    /// <param name="attributeKey">The exact attribute key whose rule should be removed.</param>
+    /// <returns><see langword="true"/> when a rule was removed; otherwise <see langword="false"/>.</returns>
+    /// <remarks>A claim without a disclosure rule is not included in observer representations.</remarks>
+    public bool RemoveDisclosureRule(string attributeKey)
+    {
+        ArgumentException.ThrowIfNullOrWhiteSpace(attributeKey);
+        return _rules.Remove(attributeKey);
     }
 
     /// <summary>Creates a user-controlled group.</summary>
@@ -104,6 +125,18 @@ public sealed class Profile
 
         _relationships.Add(relationship);
         return this;
+    }
+
+    /// <summary>Removes an exact relationship owned by this profile.</summary>
+    /// <param name="relationship">The relationship value to remove.</param>
+    /// <returns><see langword="true"/> when one matching relationship was removed; otherwise <see langword="false"/>.</returns>
+    public bool RemoveRelationship(ProfileRelationship relationship)
+    {
+        ArgumentNullException.ThrowIfNull(relationship);
+        if (relationship.Subject != Id)
+            throw new ArgumentException("The relationship subject must be this profile.", nameof(relationship));
+
+        return _relationships.Remove(relationship);
     }
 
     /// <summary>Excludes an observer from detailed representations.</summary>
