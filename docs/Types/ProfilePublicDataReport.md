@@ -5,7 +5,7 @@
 
 ## 01 — What
 
-`ProfilePublicDataReport` is a sealed positional record describing selected public-exposure metadata for one profile.
+`ProfilePublicDataReport` is a sealed record describing selected public-exposure metadata for one profile. Its constructor and `with` updates reject uninitialized profile IDs; attribute keys are validated and copied into a read-only snapshot.
 
 Its fields are:
 
@@ -31,7 +31,7 @@ The report is created by [`ProfilePublicDataReporter.Create`](ProfilePublicDataR
 
 The report contains no claim values, avatar payload, observer-specific result, or group/explicit audience calculation. In particular, it does not prove that a value will be visible to every observer or that a host has published it.
 
-The record's `IReadOnlyList<string>` contract is an interface-level read-only view; the current reporter supplies a fresh array. Consumers should treat the returned collection as report data and avoid relying on stronger deep-immutability guarantees.
+The `PublicAttributes` property is a defensive, read-only snapshot for both direct construction and `with` updates. Mutating the caller's source list cannot change an existing report. The record retains its value-record behavior and explicit deconstruction contract.
 
 ## 04 — See it in a minute
 
