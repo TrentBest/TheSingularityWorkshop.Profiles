@@ -17,6 +17,8 @@ public sealed record ProfileRepresentation
         string? avatar,
         IReadOnlyDictionary<string, object?> claims)
     {
+        if (id.Value == Guid.Empty)
+            throw new ArgumentException("A profile ID must be initialized.", nameof(id));
         ArgumentNullException.ThrowIfNull(claims);
 
         Id = id;
