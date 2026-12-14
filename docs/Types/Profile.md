@@ -35,7 +35,9 @@ The aggregate is intentionally not a user account or a database abstraction.
 | `ExcludedEntities` | Snapshot of excluded observer IDs |
 | `PublicAttributeKeys`, `IsDisplayNamePublic`, `HasPublicAvatar` | Exposure metadata; public attribute keys include only existing claims with a matching `Public` rule |
 | `SetClaim`, `SetDisclosureRule` | Add/replace claim and audience rule |
-| `DefineGroup`, `AddRelationship` | Add group and profile-owned relationship |
+| `RemoveClaim` | Remove a claim and its associated disclosure rule |
+| `RemoveDisclosureRule` | Withdraw disclosure policy while retaining the claim; absent rules deny representation |
+| `DefineGroup`, `AddRelationship`, `RemoveRelationship` | Add group/relationship and remove one exact owned relationship value |
 | `Exclude`, `RemoveExclusion` | Add/remove observer exclusion |
 | `SetAvatar`, `SetPublicAvatar`, `SetGroupAvatar` | Configure avatar selection |
 | `RepresentTo` | Produce observer-specific projection |
@@ -55,7 +57,8 @@ For the exact audience predicates see [DisclosureRule](../API.md) and [Disclosur
 
 - `Claims`, `Groups`, and `Relationships` are live read-only views: later mutations through the Profile API are reflected in them. `ExcludedEntities` is different: each access returns an independent snapshot.
 - `DefineGroup` returns the existing group when the name is already defined; it does not replace that group's membership. Group membership is managed by the returned `ProfileGroup`.
-- `AddRelationship` accepts only relationships whose `Subject` is this profile's `Id`; the relationship's other endpoint may refer to another profile.
+- `AddRelationship` and `RemoveRelationship` accept only relationships whose `Subject` is this profile's `Id`; removal uses record equality and removes one matching occurrence. The relationship's other endpoint may refer to another profile.
+- `RemoveClaim` removes both the claim and the disclosure rule for its key, preventing a future claim with the same key from inheriting stale audience permission. `RemoveDisclosureRule` is the separate operation for retaining a claim while withdrawing its representation permission; without a rule, the claim is not projected.
 - `PublicAttributeKeys` reports existing claims whose matching rule has `DisclosureScope.Public`; a public rule without a corresponding claim is not listed. `IsDisplayNamePublic` checks the separate `display-name` rule.
 - Group IDs passed through `observerGroups` are trusted host context. Profiles does not authenticate or validate their provenance.
 - The original Profile remains readable to any code that already holds it. A representation does not revoke access to the source object.
