@@ -39,7 +39,8 @@ The aggregate is intentionally not a user account or a database abstraction.
 | `SetClaim`, `SetDisclosureRule` | Add/replace claim and audience rule |
 | `RemoveClaim` | Remove a claim and its associated disclosure rule |
 | `RemoveDisclosureRule` | Withdraw disclosure policy while retaining the claim; absent rules deny representation |
-| `DefineGroup`, `RemoveGroup` | Create/reuse a group or remove its owned membership, avatar, and disclosure references |\n| `AddRelationship`, `RemoveRelationship` | Add a relationship or remove one exact owned relationship value |
+| `DefineGroup`, `RemoveGroup` | Create/reuse a group or remove its owned membership, avatar, and disclosure references |
+| `AddRelationship`, `RemoveRelationship` | Add a relationship or remove one exact owned relationship value |
 | `Exclude`, `RemoveExclusion` | Add/remove observer exclusion |
 | `SetAvatar`, `SetPublicAvatar`, `SetGroupAvatar` | Configure avatar selection |
 | `RepresentTo` | Produce observer-specific projection |
