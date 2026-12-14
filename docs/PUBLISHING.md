@@ -4,8 +4,9 @@
 
 - Repository: TrentBest/TheSingularityWorkshop.Profiles
 - Package ID: TheSingularityWorkshop.Profiles
-- Current version: 0.1.0-alpha.1
-- Target framework: net8.0
+- Current development package candidate: 1.0.0 (not yet published)
+- Target framework: net10.0
+- Existing NuGet publication: 0.1.0-alpha.2, targeting .NET 8.0; this historical prerelease remains immutable. The next package candidate is 1.0.0 and must be explicitly released before it is described as published.
 - License: MIT
 
 ## NuGet Trusted Publishing
@@ -44,7 +45,7 @@ dotnet restore TheSingularityWorkshop.Profiles.csproj
 dotnet build TheSingularityWorkshop.Profiles.csproj --configuration Release
 dotnet test tests/TheSingularityWorkshop.Profiles.Tests/TheSingularityWorkshop.Profiles.Tests.csproj --configuration Release
 dotnet pack TheSingularityWorkshop.Profiles.csproj --configuration Release --output ./artifacts
-unzip -l ./artifacts/TheSingularityWorkshop.Profiles.0.1.0-alpha.1.nupkg
+unzip -l ./artifacts/TheSingularityWorkshop.Profiles.1.0.0.nupkg
 ~~~
 
 The shared `build.yml` workflow now runs restore, build, tests, coverage, Codecov upload, package creation, package-content/metadata audit, and artifact uploads. Run it manually with publication set to `false` to validate the package without using NuGet credentials.
