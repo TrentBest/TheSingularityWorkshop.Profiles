@@ -78,12 +78,12 @@ The current UML inventory names these declared types:
 | `ProfileRelationship.cs` | `ProfileRelationship` |
 | `ProfileRepresentation.cs` | `ProfileRepresentation` |
 
-A direct inspection of all 16 root-level C# implementation files on development confirmed 25 top-level public declarations. `tools/ContractAudit/audit_public_types.py` now discovers these root-level declarations during CI and verifies a focused type page plus entries in the type index, API map, and UML inventory. This is a coverage drift check—not a Roslyn semantic model, member-level API verification, generated call graph, or proof of test completeness. It does not enumerate nested/private declarations or all external consumers.
+A direct inspection of all 17 root-level C# implementation files on development confirmed 26 top-level public declarations, including the external identity binding store contract. `tools/ContractAudit/audit_public_types.py` now discovers these root-level declarations during CI and verifies a focused type page plus entries in the type index, API map, and UML inventory. This is a coverage drift check—not a Roslyn semantic model, member-level API verification, generated call graph, or proof of test completeness. It does not enumerate nested/private declarations or all external consumers.
 
 ### Existing coverage versus missing coverage
 
 - **Exists:** README, consumer guide, task recipes, theory, architecture, domain definition, privacy, API map, publishing guide, Gallery, contributor guide, LLM onboarding, documentation index, aggregate UML, and a Profile-centered UML/use-case page.
-- **Partial:** focused per-type documentation is complete for the 25 root-level public declarations and checked for index/API/UML coverage; per-type target-centered UML/use cases, source-to-test traceability, data ownership/mutability catalog, and architecture diagram coverage remain partial.
+- **Partial:** focused per-type documentation is complete for the 26 root-level public declarations and checked for index/API/UML coverage; per-type target-centered UML/use cases, source-to-test traceability, data ownership/mutability catalog, and architecture diagram coverage remain partial.
 - **Not yet systematic:** sequence diagrams for key interactions and activity/control-flow diagrams for meaningful alternatives, failures, and exceptions.
 - **Not appropriate by default:** deployment topology and MicroBundle/manifest diagrams; Profiles is a domain library and does not own host deployment or MicroBundles.
 
