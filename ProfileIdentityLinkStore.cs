@@ -40,7 +40,14 @@ public sealed class ProfileIdentityLinkStore
     /// Resolves whether two profiles are privately linked.
     /// </summary>
     public bool IsLinked(ProfileId first, ProfileId second)
-        => _links.Any(link =>
+    {
+        if (first.Value == Guid.Empty)
+            throw new ArgumentException("The first profile ID must be initialized.", nameof(first));
+        if (second.Value == Guid.Empty)
+            throw new ArgumentException("The second profile ID must be initialized.", nameof(second));
+
+        return _links.Any(link =>
             (link.CanonicalProfileId == first && link.LinkedProfileId == second) ||
             (link.CanonicalProfileId == second && link.LinkedProfileId == first));
+    }
 }
