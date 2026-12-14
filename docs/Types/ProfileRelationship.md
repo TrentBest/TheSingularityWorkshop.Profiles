@@ -19,7 +19,7 @@ The constructor rejects default/uninitialized subject and target IDs and a null,
 
 The record does not verify that either endpoint currently exists, load either profile, define reciprocal edges, normalize relationship names, or impose a controlled vocabulary. Those concerns belong to the consuming domain or host.
 
-`Profile.AddRelationship` additionally requires the relationship's `Subject` to equal the owning profile's `Id`. That ownership check is performed by the aggregate, not by the relationship record's standalone constructor.
+`Profile.AddRelationship` and `Profile.RemoveRelationship` additionally require the relationship's `Subject` to equal the owning profile's `Id`. `RemoveRelationship` removes one exact record-equal occurrence and returns false when no matching occurrence remains. That ownership check is performed by the aggregate, not by the relationship record's standalone constructor.
 
 ## 04 — See it in a minute
 
@@ -30,6 +30,9 @@ var follows = new ProfileRelationship(
     relationshipType: "follows");
 
 profile.AddRelationship(follows);
+
+// Later, remove that exact relationship from the owning aggregate.
+bool removed = profile.RemoveRelationship(follows);
 ```
 
 ## 05 — Choose your next step
