@@ -5,6 +5,7 @@ namespace TheSingularityWorkshop.Profiles;
 /// Ordinary profile representations must not expose these links. Legal disclosure is an
 /// external policy decision and must be backed by whatever valid authority the applicable
 /// jurisdiction requires; this core does not attempt to determine legal sufficiency.
+/// This in-memory store is not thread-safe; callers must serialize concurrent access.
 /// </remarks>
 public sealed class ProfileIdentityLinkStore
 {

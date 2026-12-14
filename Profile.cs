@@ -3,7 +3,7 @@ using System.Collections.ObjectModel;
 namespace TheSingularityWorkshop.Profiles;
 
 /// <summary>Runtime profile sovereignty boundary for one ecosystem entity.</summary>
-/// <remarks>Persistence, transport, rendering, and jurisdiction policy remain outside this type.</remarks>
+/// <remarks>Persistence, transport, rendering, and jurisdiction policy remain outside this type. This mutable aggregate is not thread-safe; callers must serialize concurrent mutation, representation, and collection access.</remarks>
 public sealed class Profile
 {
     private readonly Dictionary<string, ProfileClaim> _claims = new(StringComparer.Ordinal);

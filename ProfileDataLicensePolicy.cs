@@ -6,7 +6,7 @@ namespace TheSingularityWorkshop.Profiles;
 /// <remarks>
 /// Ordinary disclosure is not consent to sell. A separate marketplace or transaction layer
 /// should create the actual offer, obtain the user's authorization, settle payment, and record
-/// revocation or expiry. No platform fee is embedded in this policy.
+/// revocation or expiry. No platform fee is embedded in this policy. This mutable policy is not thread-safe; callers must serialize concurrent reads and writes.
 /// </remarks>
 public sealed class ProfileDataLicensePolicy
 {

@@ -22,6 +22,7 @@ The aggregate is intentionally not a user account or a database abstraction.
 - **Kind:** `public sealed class`.
 - **Construction:** `Profile(ProfileEntityKind kind, string? displayName = null)`; validates the enum and creates a new `ProfileId`.
 - **Owned mutable state:** claim/rule/avatar/group dictionaries, relationship list, exclusion set, and a per-profile `DataLicensePolicy` instance.
+- **Concurrency:** the aggregate is not thread-safe. A host must serialize mutation, `RepresentTo`, and collection enumeration; read-only views do not make concurrent access safe.
 - **Licensing boundary:** `DataLicensePolicy` is not part of `RepresentTo`; it does not disclose values or authorize a transaction. The host/marketplace must separately obtain transaction-specific consent and enforce purpose, price, settlement, revocation, and expiry.
 - **Read views:** `Claims`, `Groups`, and `Relationships` expose read-only wrappers over the aggregate's live collections; `ExcludedEntities` returns a new set snapshot. The wrappers prevent callers from changing collection structure through these properties, but do not make contained `ProfileClaim` or `ProfileGroup` objects deeply immutable.
 - **Mutation:** fluent methods update the aggregate and generally return `this`; `DefineGroup` returns the existing or newly created group.

@@ -1,3 +1,10 @@
+## 2026-12-14 mutable-domain concurrency contract alignment
+
+- Source XML remarks now state the actual concurrency boundary for Profile, ProfileGroup, ProfileDataLicensePolicy, and the in-memory ProfileIdentityLinkStore: these mutable domain objects are not thread-safe and do not synchronize concurrent reads/writes.
+- The consumer guide already defines the host obligation to serialize mutation, representation, and collection access or publish host-created immutable snapshots. Type references now repeat that constraint where each mutable object is documented.
+- No locks, transaction semantics, persistence, or cross-process guarantees were introduced. This is an explicit contract/documentation alignment, not a concurrency implementation.
+- Exact-head documentation/build/package/Pages validation is pending.
+
 ## 2026-12-14 avatar-selection lifecycle completion
 
 - Profile avatar selection is now reversible at all three ownership scopes: RemoveAvatar withdraws one observer-specific choice, RemoveGroupAvatar withdraws a choice for an existing group, and RemovePublicAvatar withdraws the default choice. Each reports whether a selection was actually removed.

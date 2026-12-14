@@ -1,6 +1,7 @@
 namespace TheSingularityWorkshop.Profiles;
 
 /// <summary>A user-controlled group whose membership can control disclosure.</summary>
+/// <remarks>Membership mutation and snapshot reads are not synchronized. Callers must serialize concurrent access; the Members snapshot does not make the group thread-safe.</remarks>
 public sealed class ProfileGroup
 {
     private readonly HashSet<ProfileId> _members = [];
