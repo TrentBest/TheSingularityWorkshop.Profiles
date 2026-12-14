@@ -672,13 +672,12 @@ public sealed class ProfileTests
     public void IdentityLinkStoreCanRemoveExactLinkKindWithoutRemovingOtherAssociations()
     {
         var canonical = new Profile(ProfileEntityKind.Individual, "Ari");
-        var persona = new Profile(ProfileEntityKind.Individual, "Ari Personal");
-        var publisher = new Profile(ProfileEntityKind.Organization, "Ari Press");
+        var linkedProfile = new Profile(ProfileEntityKind.Individual, "Ari Persona");
         var store = new ProfileIdentityLinkStore();
         var personaLink = new ProfileIdentityLink(
-            canonical.Id, persona.Id, ProfileIdentityLinkKind.Persona);
+            canonical.Id, linkedProfile.Id, ProfileIdentityLinkKind.Persona);
         var publisherLink = new ProfileIdentityLink(
-            canonical.Id, publisher.Id, ProfileIdentityLinkKind.Publisher);
+            canonical.Id, linkedProfile.Id, ProfileIdentityLinkKind.Publisher);
         store.Add(personaLink);
         store.Add(publisherLink);
         var liveView = store.Links;
@@ -687,11 +686,10 @@ public sealed class ProfileTests
         Assert.False(store.Remove(personaLink));
         Assert.DoesNotContain(personaLink, liveView);
         Assert.Contains(publisherLink, liveView);
-        Assert.False(store.IsLinked(canonical.Id, persona.Id));
-        Assert.True(store.IsLinked(canonical.Id, publisher.Id));
+        Assert.True(store.IsLinked(canonical.Id, linkedProfile.Id));
 
         Assert.True(store.Remove(publisherLink));
-        Assert.False(store.IsLinked(canonical.Id, publisher.Id));
+        Assert.False(store.IsLinked(canonical.Id, linkedProfile.Id));
         Assert.Empty(liveView);
         Assert.Throws<ArgumentNullException>(() => store.Remove(null!));
     }
