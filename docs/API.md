@@ -43,7 +43,7 @@ Connects an attribute key to a disclosure policy. `AllowedObservers` contains ob
 
 ### `ProfileRepresentation`
 
-Observer-specific projection of a profile. Its claims dictionary is copied and read-only, protecting the collection structure but not deep-cloning arbitrary values stored inside it. It is intentionally distinct from the mutable Profile aggregate.
+Observer-specific projection of a profile. Its constructor rejects an uninitialized ProfileId and requires a non-null claims dictionary. The claims dictionary is copied and read-only, protecting the collection structure but not deep-cloning arbitrary values stored inside it. It is intentionally distinct from the mutable Profile aggregate.
 
 ### `ProfilePublicDataReport` and `ProfilePublicDataReporter`
 
@@ -93,7 +93,7 @@ Explicit opt-in allow-list owned by one `Profile` through `DataLicensePolicy`. I
 
 ### `ProfileAccessRecord` and `IProfileAccessRecorder`
 
-A minimal access event containing profile, observer, and timestamp, plus the boundary through which the host can receive that event. The host supplies persistence, retention, access control, and the decision about when to record an access. Creating a representation does not automatically record an access event.
+A minimal access event containing initialized profile and observer IDs plus a timestamp, and the boundary through which the host can receive that event. Constructor and init updates reject default IDs. The host supplies persistence, retention, access control, and the decision about when to record an access. Creating a representation does not automatically record an access event.
 
 ## Source and test navigation
 
