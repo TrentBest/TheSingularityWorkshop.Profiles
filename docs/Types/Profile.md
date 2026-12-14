@@ -5,7 +5,7 @@
 
 ## 01 — What
 
-`Profile` is a sealed reference type and the central in-memory aggregate for one ecosystem entity. It owns a stable `ProfileId`, an entity kind, an optional display name, claims, disclosure rules, groups, relationships, exclusions, and avatar selections. It can produce an observer-specific `ProfileRepresentation`.
+`Profile` is a sealed reference type and the central in-memory aggregate for one ecosystem entity. It owns a stable `ProfileId`, an entity kind, an optional display name, claims, disclosure rules, groups, relationships, exclusions, avatar selections, and an independent `ProfileDataLicensePolicy`. It can produce an observer-specific `ProfileRepresentation`.
 
 Source: [Profile.cs](../../Profile.cs).
 
@@ -21,7 +21,8 @@ The aggregate is intentionally not a user account or a database abstraction.
 
 - **Kind:** `public sealed class`.
 - **Construction:** `Profile(ProfileEntityKind kind, string? displayName = null)`; validates the enum and creates a new `ProfileId`.
-- **Owned mutable state:** claim/rule/avatar/group dictionaries, relationship list, and exclusion set.
+- **Owned mutable state:** claim/rule/avatar/group dictionaries, relationship list, exclusion set, and a per-profile `DataLicensePolicy` instance.
+- **Licensing boundary:** `DataLicensePolicy` is not part of `RepresentTo`; it does not disclose values or authorize a transaction. The host/marketplace must separately obtain transaction-specific consent and enforce purpose, price, settlement, revocation, and expiry.
 - **Read views:** `Claims`, `Groups`, and `Relationships` expose read-only wrappers over the aggregate's live collections; `ExcludedEntities` returns a new set snapshot. The wrappers prevent callers from changing collection structure through these properties, but do not make contained `ProfileClaim` or `ProfileGroup` objects deeply immutable.
 - **Mutation:** fluent methods update the aggregate and generally return `this`; `DefineGroup` returns the existing or newly created group.
 
@@ -30,6 +31,7 @@ The aggregate is intentionally not a user account or a database abstraction.
 | Member | Purpose |
 |---|---|
 | `Id`, `Kind` | Stable identity and entity classification |
+| `DataLicensePolicy` | This profile owner's independent opt-in allow-list for potential licensing of selected attributes |
 | `DisplayName` | Optional mutable name; disclosure is separately controlled |
 | `Claims`, `Groups`, `Relationships` | Read-only collection views |
 | `ExcludedEntities` | Snapshot of excluded observer IDs |
