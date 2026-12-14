@@ -481,6 +481,62 @@ public sealed class ProfileTests
     }
 
     [Fact]
+    public void RemovingClaimAlsoRemovesItsDisclosureRule()
+    {
+        var profile = CreateProfile();
+        var definition = ProfileAttributeDefinition.Create("language", typeof(string));
+        var observer = ProfileId.New();
+
+        profile.SetClaim(new ProfileClaim(definition, "en-US"));
+        profile.SetDisclosureRule(new DisclosureRule("language", DisclosureScope.Public));
+        Assert.Equal("en-US", profile.RepresentTo(observer).Claims["language"]);
+
+        Assert.True(profile.RemoveClaim("language"));
+        Assert.False(profile.Claims.ContainsKey("language"));
+        Assert.DoesNotContain("language", profile.RepresentTo(observer).Claims.Keys);
+
+        // Re-adding the same key must not inherit the removed public permission.
+        profile.SetClaim(new ProfileClaim(definition, "fr-FR"));
+        Assert.DoesNotContain("language", profile.RepresentTo(observer).Claims.Keys);
+        Assert.False(profile.RemoveClaim("language"));
+        Assert.Throws<ArgumentException>(() => profile.RemoveClaim(" "));
+    }
+
+    [Fact]
+    public void RemovingDisclosureRuleRetainsClaimButHidesItFromRepresentations()
+    {
+        var profile = CreateProfile();
+        var observer = ProfileId.New();
+        profile.SetClaim(new ProfileClaim(
+            ProfileAttributeDefinition.Create("language", typeof(string)),
+            "en-US"));
+        profile.SetDisclosureRule(new DisclosureRule("language", DisclosureScope.Public));
+
+        Assert.True(profile.RemoveDisclosureRule("language"));
+        Assert.False(profile.RemoveDisclosureRule("language"));
+        Assert.True(profile.Claims.ContainsKey("language"));
+        Assert.DoesNotContain("language", profile.RepresentTo(observer).Claims.Keys);
+        Assert.Throws<ArgumentException>(() => profile.RemoveDisclosureRule(""));
+    }
+
+    [Fact]
+    public void RemovingRelationshipRemovesOnlyTheExactOwnedRelationship()
+    {
+        var profile = CreateProfile();
+        var other = ProfileId.New();
+        var owns = new ProfileRelationship(profile.Id, other, "owns");
+        var follows = new ProfileRelationship(profile.Id, other, "follows");
+        profile.AddRelationship(owns).AddRelationship(follows);
+
+        Assert.True(profile.RemoveRelationship(owns));
+        Assert.False(profile.RemoveRelationship(owns));
+        Assert.Equal(new[] { follows }, profile.Relationships);
+        Assert.Throws<ArgumentException>(() => profile.RemoveRelationship(
+            new ProfileRelationship(other, profile.Id, "owns")));
+        Assert.Throws<ArgumentNullException>(() => profile.RemoveRelationship(null!));
+    }
+
+    [Fact]
     public void RelationshipsMustBelongToTheirSubject()
     {
         var profile = CreateProfile();
