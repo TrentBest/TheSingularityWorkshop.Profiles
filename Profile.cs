@@ -137,7 +137,7 @@ public sealed class Profile
             if (rule.Scope != DisclosureScope.Group || !rule.AllowedGroups.Contains(group.Id))
                 continue;
 
-            var remainingGroups = rule.AllowedGroups;
+            var remainingGroups = new HashSet<ProfileId>(rule.AllowedGroups);
             remainingGroups.Remove(group.Id);
             _rules[attributeKey] = new DisclosureRule(
                 rule.AttributeKey,
