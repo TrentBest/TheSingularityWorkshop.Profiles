@@ -17,7 +17,7 @@ This is a projection contract, not an authenticated session, authorization token
 
 ## 03 — How
 
-The constructor requires a non-null claims dictionary and copies its entries into a new dictionary using ordinal string-key comparison. It exposes that copy through `ReadOnlyDictionary`. Later changes to the caller's original dictionary do not change the representation, and callers cannot mutate its collection through `Claims`.
+The constructor rejects an uninitialized profile ID, requires a non-null claims dictionary, and copies its entries into a new dictionary using ordinal string-key comparison. It exposes that copy through `ReadOnlyDictionary`. Later changes to the caller's original dictionary do not change the representation, and callers cannot mutate its collection through `Claims`.
 
 The record exposes four get-only properties:
 
@@ -30,7 +30,7 @@ The record exposes four get-only properties:
 
 The copy is shallow. Values typed as `object?` are retained by reference; mutable objects inside the dictionary are not cloned or frozen. Prefer immutable claim values or treat them as immutable after publication. The record's read-only surface protects dictionary structure, not deep object graphs.
 
-The public constructor accepts any `ProfileId`, including the default value; callers constructing representations directly are responsible for supplying a meaningful identity. Normal profile projection obtains the ID from the source `Profile`.
+The public constructor enforces the same initialized-ID invariant as normal `Profile.RepresentTo` projection, including when callers construct a representation directly.
 
 ## 04 — See it in a minute
 
