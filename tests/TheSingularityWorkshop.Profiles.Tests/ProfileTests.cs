@@ -68,6 +68,13 @@ public sealed class ProfileTests
     }
 
     [Fact]
+    public void RepresentationRejectsUninitializedProfileIdentity()
+    {
+        Assert.Throws<ArgumentException>(() =>
+            new ProfileRepresentation(default, "Ari", null, new Dictionary<string, object?>()));
+    }
+
+    [Fact]
     public void AttributeDefinitionsValidateEveryPublicConstructionPath()
     {
         Assert.Throws<ArgumentException>(
@@ -886,6 +893,26 @@ public sealed class ProfileTests
         Assert.Equal(profile.Id, record.ProfileId);
         Assert.Equal(observer, record.Observer);
         Assert.Equal(time, record.AccessedAt);
+    }
+
+    [Fact]
+    public void AccessRecordRejectsUninitializedProfileAndObserverIds()
+    {
+        var profileId = ProfileId.New();
+        var observerId = ProfileId.New();
+        var time = DateTimeOffset.UtcNow;
+
+        Assert.Throws<ArgumentException>(() => new ProfileAccessRecord(default, observerId, time));
+        Assert.Throws<ArgumentException>(() => new ProfileAccessRecord(profileId, default, time));
+
+        var record = new ProfileAccessRecord(profileId, observerId, time);
+        Assert.Throws<ArgumentException>(() => record with { ProfileId = default });
+        Assert.Throws<ArgumentException>(() => record with { Observer = default });
+
+        var (deconstructedProfile, deconstructedObserver, deconstructedTime) = record;
+        Assert.Equal(profileId, deconstructedProfile);
+        Assert.Equal(observerId, deconstructedObserver);
+        Assert.Equal(time, deconstructedTime);
     }
 
     [Fact]
