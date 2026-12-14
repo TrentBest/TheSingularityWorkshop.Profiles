@@ -7,12 +7,11 @@
   ],
   "actual_branches": [
     "development",
-    "feature/ci-ai-profile-binding-store-contract",
     "master"
   ],
-  "branch_count": 3,
-  "status": "NON-COMPLIANT",
-  "evaluated_at": "2026-12-13T19:01:35Z",
-  "workflow_run": "https://github.com/TrentBest/TheSingularityWorkshop.Profiles/actions/runs/49150489491",
-  "triggering_commit": "55844751e4f1aa625835b398897a5c5450794d4e"
+  "branch_count": 2,
+  "status": "COMPLIANT",
+  "evaluated_at": "2026-12-14T03:27:59Z",
+  "workflow_run": "https://github.com/TrentBest/TheSingularityWorkshop.Profiles/actions/runs/49205494936",
+  "triggering_commit": "c95e415b06a290feeb888f626cb9eaff9190fe75"
 }
