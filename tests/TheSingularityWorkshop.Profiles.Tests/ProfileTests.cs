@@ -1027,6 +1027,27 @@ public sealed class ProfileTests
     }
 
     [Fact]
+    public void AssumptionResultsRejectInvalidKeysAndKindsAndRemainDeconstructable()
+    {
+        Assert.Throws<ArgumentException>(() =>
+            new AssumptionResult(" ", AssumptionResultKind.Satisfied));
+        Assert.Throws<ArgumentOutOfRangeException>(() =>
+            new AssumptionResult("age-21-plus", (AssumptionResultKind)int.MaxValue));
+
+        var result = new AssumptionResult("age-21-plus", AssumptionResultKind.Unknown, "insufficient-data");
+        Assert.Throws<ArgumentException>(() =>
+            _ = result with { AssumptionKey = " " });
+        Assert.Throws<ArgumentOutOfRangeException>(() =>
+            _ = result with { Kind = (AssumptionResultKind)int.MaxValue });
+
+        var (key, kind, proof) = result;
+        Assert.Equal("age-21-plus", key);
+        Assert.Equal(AssumptionResultKind.Unknown, kind);
+        Assert.Equal("insufficient-data", proof);
+        Assert.False(result.IsSatisfied);
+    }
+
+    [Fact]
     public void IdentityLinksRejectUninitializedIdsAndUnknownKinds()
     {
         var canonical = ProfileId.New();
