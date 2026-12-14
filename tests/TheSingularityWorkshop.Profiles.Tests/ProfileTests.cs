@@ -546,15 +546,20 @@ public sealed class ProfileTests
 
         profile.SetClaim(new ProfileClaim(definition, "en-US"));
         profile.SetDisclosureRule(new DisclosureRule("language", DisclosureScope.Public));
+        profile.DataLicensePolicy.Allow("language");
+        profile.DataLicensePolicy.Enabled = true;
         Assert.Equal("en-US", profile.RepresentTo(observer).Claims["language"]);
+        Assert.True(profile.DataLicensePolicy.CanLicense("language"));
 
         Assert.True(profile.RemoveClaim("language"));
         Assert.False(profile.Claims.ContainsKey("language"));
         Assert.DoesNotContain("language", profile.RepresentTo(observer).Claims.Keys);
+        Assert.False(profile.DataLicensePolicy.CanLicense("language"));
 
-        // Re-adding the same key must not inherit the removed public permission.
+        // Re-adding the same key must not inherit old disclosure or licensing permission.
         profile.SetClaim(new ProfileClaim(definition, "fr-FR"));
         Assert.DoesNotContain("language", profile.RepresentTo(observer).Claims.Keys);
+        Assert.False(profile.DataLicensePolicy.CanLicense("language"));
         Assert.True(profile.RemoveClaim("language"));
         Assert.False(profile.RemoveClaim("language"));
         Assert.Throws<ArgumentException>(() => profile.RemoveClaim(" "));
