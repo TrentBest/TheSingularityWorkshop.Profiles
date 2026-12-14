@@ -3,7 +3,7 @@
 
 # Profiles documentation audit
 
-> **Status:** Working inventory of the `development` branch, refreshed 2026-12-13. This is a documentation review, not a source-generated inventory or a CI verification report. The latest checked-in Profiles domain and documentation contracts remain source-backed; the murder-mystery Pages direction is an authored-work dependency, not an implemented runtime.
+> **Status:** Working inventory of the `development` branch, refreshed 2026-12-14. This is a documentation review, not a source-generated inventory or a CI verification report. The latest checked-in Profiles domain and documentation contracts remain source-backed; the murder-mystery Pages direction is an authored-work dependency, not an implemented runtime.
 
 ## 01 — What
 
@@ -118,3 +118,8 @@ A direct inspection of all 16 root-level C# implementation files on development 
 A follow-up Visualize source inventory found additional browser WebGPU examples beyond Starbase 01. The [Soldier Field runner](https://github.com/TrentBest/TheSingularityWorkshop.Visualize/tree/development/samples/SoldierField/WebGpuRunner) exposes a versioned same-origin host observer API with validated scene/observer identity, coordinate space, pose, perspective projection, and logical viewport; its scene is still procedural and the API does not provide collision-aware player locomotion. The [Array-First runner](https://github.com/TrentBest/TheSingularityWorkshop.Visualize/tree/development/samples/ArrayFirstWorkload/WebGpuRunner) consumes the shared binary workload dataset and accepts a versioned Renderer decision trace to gate near/far cohort uploads. The trace contract validates ordered frame decisions, but the sample README explicitly describes the trace as synthetic deterministic input with simulated refresh completion, not a live cross-process Renderer frame or scene.
 
 These findings strengthen the browser WebGPU and host-observer evidence without closing the central Profiles integration gap. Visualize's C# `RendererFrameAdapter` still has no verified browser WebGPU consumer that receives the adapted `VisualizerFrame`, logical resource catalog, and provenance sidecar. The host/Experience still needs collision-aware locomotion, interaction focus/range, accessibility, and lifecycle. `docs/PAGES_EXPERIENCE.md` now distinguishes the three WebGPU proofs and their exact evidence boundaries. No Profiles runtime/API implementation was added.
+
+
+## Pre-release contract identifier correction — 2026-12-14
+
+Profiles' own package-generated Pages fixture and build metadata now use neutral, unversioned identifiers. The previous numbered fixture label counted development iterations rather than published compatibility generations; the .NET producer, workflow validator, browser consumer, and Pages documentation have been corrected together. Exact source SHA remains separate from contract identity. The current StoryBuilder authored-scene/beat manifest still carries a numbered suffix in its upstream filename and identifier; Profiles has asked StoryBuilder to establish whether a real publication/compatibility obligation exists and, if not, correct the label in the owning repository. Profiles will not modify StoryBuilder-owned contracts. The external suffix is not treated here as proof of a released generation.
