@@ -98,6 +98,16 @@ var representation = person.RepresentTo(
 
 The `allowedGroups` argument contains group IDs, never observer IDs. Membership recorded in a group defined on this profile is included automatically when `RepresentTo` runs. The optional `observerGroups` argument is for additional memberships supplied by trusted host infrastructure; it must never be derived from untrusted observer input.
 
+## Retire a profile-owned disclosure group
+
+~~~csharp
+// Withdraw this Profile's membership, group avatar, and group-scoped
+// disclosure references for the retired group.
+bool removed = person.RemoveGroup("Family");
+~~~
+
+The method returns `false` when the exact group name is absent. Any other group IDs in the same disclosure rule remain allowed. A previously retained `ProfileGroup` reference is detached and no longer participates in this Profile's representations.
+
 ## Give different observers different avatars
 
 ~~~csharp
