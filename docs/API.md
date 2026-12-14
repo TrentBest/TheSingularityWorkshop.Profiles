@@ -17,7 +17,7 @@ The broad entity categories are Individual, Company, Group, Organization, Experi
 
 ### `Profile`
 
-The primary entity/profile boundary. It owns its entity kind, display name, micro-data claims, disclosure rules, groups, relationships, exclusions, avatar policy, and observer-specific representation.
+The primary entity/profile boundary. It owns its entity kind, display name, micro-data claims, disclosure rules, groups, relationships, exclusions, avatar policy, an independent `DataLicensePolicy`, and observer-specific representation.
 
 The profile is mutable. Its collection properties expose read-only wrappers or snapshots for structural protection; this does not deep-clone arbitrary claim values. `RemoveClaim` removes a claim and its associated disclosure rule, `RemoveDisclosureRule` withdraws audience policy while retaining the claim, and `RemoveRelationship` removes one exact owned relationship value. Removing a claim clears its rule so a later claim with the same key cannot inherit stale disclosure permission. `RemoveGroup` removes a profile-owned group, its group avatar, and that group's ID from group-scoped rules while preserving other allowed group IDs; previously returned references become detached.
 
@@ -87,7 +87,7 @@ A provider-qualified external identity reference and its mapping to a domain pro
 
 ### `ProfileDataLicensePolicy`
 
-Explicit opt-in allow-list for attributes eligible for licensing. It does not create a marketplace offer, obtain transactional consent, settle payment, or perform revocation/expiry workflows.
+Explicit opt-in allow-list owned by one `Profile` through `DataLicensePolicy`. It marks selected attribute keys as eligible for a separate licensing workflow; it does not create a marketplace offer, authorize a transaction, expose claim values, settle payment, or perform revocation/expiry workflows.
 
 ## Access transparency
 
