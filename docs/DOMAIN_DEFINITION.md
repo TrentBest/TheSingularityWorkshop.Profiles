@@ -42,7 +42,7 @@ Profiles owns the neutral semantics and in-process contracts for:
 5. **Assumptions** — proposition outcomes that preserve `Satisfied`, `NotSatisfied`, and `Unknown` as distinct states.
 6. **Identity sovereignty** — private canonical-to-persona/publisher/commercial profile links and provider-qualified external identity references.
 7. **Transparency metadata** — public exposure reporting and minimal access-record contracts.
-8. **Opt-in data-use policy** — a domain distinction between disclosure and permission for a defined use.
+8. **Opt-in data-use policy** — each Profile owns an independent `DataLicensePolicy` allow-list, distinct from disclosure and observer projection. It marks attributes eligible for a separate licensing workflow; it does not create an offer, authorize a transaction, or grant access to values.
 
 ## 4. How the domain behaves
 
