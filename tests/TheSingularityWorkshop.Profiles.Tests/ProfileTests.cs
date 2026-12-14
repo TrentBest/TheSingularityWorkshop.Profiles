@@ -798,6 +798,16 @@ public sealed class ProfileTests
     }
 
     [Fact]
+    public void IdentityLinkStoreRejectsUninitializedLookupIds()
+    {
+        var store = new ProfileIdentityLinkStore();
+        var valid = ProfileId.New();
+
+        Assert.Throws<ArgumentException>(() => store.IsLinked(default, valid));
+        Assert.Throws<ArgumentException>(() => store.IsLinked(valid, default));
+    }
+
+    [Fact]
     public void IdentityLinkStoreLinksViewIsReadOnlyAndLive()
     {
         var canonical = ProfileId.New();
