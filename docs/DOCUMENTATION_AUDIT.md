@@ -148,3 +148,8 @@ The same pass corrected a literal escaped newline in the `docs/Types/Profile.md`
 ## Public exposure report invariants — 2026-12-14
 
 A second direct-construction audit extended the same boundary discipline to `ProfilePublicDataReport`. The report now validates its profile identity on construction and `with` updates, validates every attribute key, and snapshots the supplied list into a read-only collection. This prevents a caller-owned mutable list from silently changing a previously created exposure report. The explicit record retains the established constructor/property names and deconstruction contract. Regression coverage and focused type/API/traceability documentation were updated together. Exact-head CI is pending for this increment; prior green workflow results do not validate these new commits.
+
+
+## Assumption outcome construction invariants — 2026-12-14
+
+`AssumptionResult` now rejects blank keys and undefined `AssumptionResultKind` values both at construction and through record `with` updates. Explicit deconstruction preserves the established consumer shape. The optional proof text remains descriptive rather than a cryptographic or independently verified proof. Regression tests, focused type documentation, the API map, test traceability, and the development pause point were aligned in the same increment. Exact-head CI is pending.
