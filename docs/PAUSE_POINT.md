@@ -347,3 +347,13 @@ The current StoryBuilder authored-scene/beat manifest is still named with a numb
 - This metadata change has not yet been validated on its exact final head. Do not treat the prior green build/pack runs as evidence for the new candidate until a new exact-head run succeeds.
 - No package publication, release, merge, deployment, `master` write, branch deletion, or credential/configuration change occurred.
 
+
+
+## 2026-12-14 — Profile claim and relationship removal lifecycle
+
+- Added `Profile.RemoveClaim(string)`: removes the claim and its matching disclosure rule. This prevents a future claim reusing the key from inheriting stale audience permission.
+- Added `Profile.RemoveDisclosureRule(string)`: retains the claim while withdrawing the policy that would allow it into observer representations. A missing rule remains fail-closed.
+- Added `Profile.RemoveRelationship(ProfileRelationship)`: removes one exact relationship record owned by the Profile; foreign-subject relationships are rejected and other relationship types remain intact.
+- Added regression tests for claim removal/rule cleanup, rule-only withdrawal, and exact owner-scoped relationship removal. Updated the API map, focused Profile and ProfileRelationship pages, consumer/how-to examples, and test traceability.
+- These are in-memory aggregate operations only. Persistence deletion, replica propagation, retention, and any authorization around mutation remain host responsibilities. Exact-head CI validation is pending.
+
