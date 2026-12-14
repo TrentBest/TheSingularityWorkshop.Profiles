@@ -274,7 +274,7 @@ Removing the rule alone retains the claim in the aggregate but stops it from app
 bool ruleRemoved = person.RemoveDisclosureRule("location");
 ~~~
 
-A missing disclosure rule is fail-closed. `RemoveClaim` also clears the matching rule so a later claim with the same key does not inherit old audience permission. These are in-memory aggregate operations; the host owns persistence, replication, and deletion across stored copies.
+A missing disclosure rule is fail-closed. `RemoveClaim` also clears the matching disclosure rule and data-license allow-list entry, so a later claim with the same key does not inherit old audience permission or owner opt-in. `RemoveDisclosureRule` retains the claim and its separate licensing policy. These are in-memory aggregate operations; the host owns persistence, replication, and deletion across stored copies.
 
 ## Remove an owned relationship
 
