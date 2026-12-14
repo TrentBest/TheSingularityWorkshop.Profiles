@@ -96,7 +96,7 @@ A direct inspection of all 17 root-level C# implementation files on development 
 2. Independently rescan public declarations and members; compare the result with `docs/UML/README.md`, `docs/API.md`, and the source-to-test traceability matrix.
 3. Add sequence/control-flow diagrams only for interactions whose behavior is useful and source-verifiable.
 4. Deliver the murder-mystery Pages experience only after StoryBuilder supplies canonical case/scene/clue IDs and an immutable authored-edition digest, Experiences supplies a validated unique-solution puzzle contract, and the owning host/Renderer/Visualize path proves actual browser-hosted 3D manifestation, locomotion, collision, and interaction. Do not add a Profiles-owned spatial engine or invent story canon.
-5. Validate the external identity-binding store seam in its existing draft PR against a real authenticated host integration before treating it as an accepted production capability.
+5. Validate the external identity-binding store seam now present on development against a real authenticated host integration before treating it as an accepted production capability. The former draft PR #9 is closed unmerged and its feature branch is absent; the current interface and in-memory test adapter are not proof of a production persistence or authentication integration.
 6. Strengthen CI for internal documentation links, required branding, public-type inventory drift, and executable examples where practical. Pages CI now also checks the arrival overlay's skip/replay affordances and the Hall wayfinding contract.
 7. Run the actual build/test workflow and report the exact revision and results. Do not claim green CI based on file presence or an unrun command.
 
