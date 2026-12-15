@@ -66,11 +66,22 @@ public sealed class Profile
     /// <summary>Whether a default public avatar has been selected.</summary>
     public bool HasPublicAvatar => _avatars.ContainsKey(ProfileAvatarKey);
 
-    /// <summary>Defines or replaces a micro-data claim.</summary>
+    /// <summary>Defines or replaces a micro-data claim without changing the declared type of an existing key.</summary>
+    /// <remarks>A key identifies a stable attribute contract. Use a new key for a different value type so existing disclosure and licensing permissions cannot silently transfer to a different kind of data.</remarks>
     public Profile SetClaim(ProfileClaim claim)
     {
         ArgumentNullException.ThrowIfNull(claim);
-        _claims[claim.Definition.Key] = claim;
+
+        var key = claim.Definition.Key;
+        if (_claims.TryGetValue(key, out var existing)
+            && existing.Definition.ValueType != claim.Definition.ValueType)
+        {
+            throw new ArgumentException(
+                $"Attribute '{key}' is already defined with value type '{existing.Definition.ValueType}'. Use a new attribute key for a different value type.",
+                nameof(claim));
+        }
+
+        _claims[key] = claim;
         return this;
     }
 
