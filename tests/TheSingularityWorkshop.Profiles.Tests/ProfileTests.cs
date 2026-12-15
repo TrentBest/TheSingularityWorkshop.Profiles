@@ -627,6 +627,28 @@ public sealed class ProfileTests
     }
 
     [Fact]
+    public void RemovedClaimKeyCanBeReintroducedWithDifferentTypeWithoutOldPermissions()
+    {
+        var profile = CreateProfile();
+        var observer = ProfileId.New();
+        profile.SetClaim(new ProfileClaim(
+            ProfileAttributeDefinition.Create("contact", typeof(int)),
+            42));
+        profile.SetDisclosureRule(new DisclosureRule("contact", DisclosureScope.Public));
+        profile.DataLicensePolicy.Enabled = true;
+        profile.DataLicensePolicy.Allow("contact");
+
+        Assert.True(profile.RemoveClaim("contact"));
+        profile.SetClaim(new ProfileClaim(
+            ProfileAttributeDefinition.Create("contact", typeof(string)),
+            "new semantic attribute"));
+
+        Assert.Equal("new semantic attribute", profile.Claims["contact"].Value);
+        Assert.DoesNotContain("contact", profile.RepresentTo(observer).Claims.Keys);
+        Assert.False(profile.DataLicensePolicy.CanLicense("contact"));
+    }
+
+    [Fact]
     public void RemovingDisclosureRuleRetainsClaimButHidesItFromRepresentations()
     {
         var profile = CreateProfile();
