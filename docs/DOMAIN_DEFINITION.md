@@ -103,7 +103,7 @@ The host is responsible for protecting the original Profile and for supplying tr
 - `NotSatisfied`: the resolver concluded that the proposition is not satisfied under its stated rules.
 - `Unknown`: the resolver reports that it cannot decide. The default in-process resolver returns this for `KeyNotFoundException` and `InvalidOperationException` thrown by the predicate; it does not catch every malformed-input or provider exception.
 
-The result is only as trustworthy as the resolver, inputs, and proof semantics. The neutral core must not imply that an in-process predicate establishes independent verification.
+`AssumptionResult.Proof` is a legacy property name for optional descriptive resolver text. The default resolver uses `predicate-returned-true` when its supplied predicate returns true; this records only the predicate outcome. It does not identify the inputs or evidence source, establish verification, or provide cryptographic proof. Trust depends on the resolver implementation and on host-established input and evidence semantics.
 
 ## 8. Domain boundaries to keep separate
 
