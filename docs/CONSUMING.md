@@ -65,7 +65,7 @@ var language = ProfileAttributeDefinition.Create(
 player.SetClaim(new ProfileClaim(language, "en-US"));
 ~~~
 
-The claim exists in the profile, but that does not make it public.
+The claim exists in the profile, but that does not make it public. A live attribute key also retains its declared CLR type: replacing the value under the same key with a different type is rejected before the aggregate changes. Use a new key for a different live attribute, or remove the old claim first; successful removal withdraws that key's disclosure and licensing permissions.
 
 ## Decide what an observer may see
 
@@ -123,6 +123,8 @@ Remove a claim when the aggregate should no longer retain that value. This also 
 ~~~csharp
 bool removed = player.RemoveClaim("language");
 ~~~
+
+`RemoveClaim` returns `true` only when a claim existed and was removed. If the key is absent, it returns `false` without changing any disclosure rule or licensing eligibility that may have been configured in advance for a future claim. When a claim is present, removal also withdraws its disclosure rule and data-license eligibility. This prevents a later claim reusing the key from silently inheriting old permissions.
 
 If the value should remain in the Profile but no observer should receive it, remove only the rule. A claim without a disclosure rule is not included in representations:
 
