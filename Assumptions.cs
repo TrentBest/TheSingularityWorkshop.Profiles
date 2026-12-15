@@ -105,6 +105,10 @@ public interface IProfileAssumptionResolver
 public sealed class ProfileAssumptionResolver : IProfileAssumptionResolver
 {
     /// <inheritdoc />
+    /// <remarks>
+    /// A true predicate produces the descriptive label <c>predicate-returned-true</c>.
+    /// The resolver cannot infer which claims, external evidence, or host facts the predicate used.
+    /// </remarks>
     public AssumptionResult Resolve(Profile profile, AssumptionDefinition assumption)
     {
         ArgumentNullException.ThrowIfNull(profile);
