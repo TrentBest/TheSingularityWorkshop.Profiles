@@ -44,7 +44,7 @@ The documentation separates consumer tasks, domain contracts, architecture, priv
 
 ## 04 — Enter the experience
 
-[**Begin the live Profiles experience ↗**](https://trentbest.github.io/TheSingularityWorkshop.Profiles/) — a cinematic introduction followed by an interactive observer chamber. Change who is looking and watch the representation change. This is a browser-side teaching simulation of the documented domain behavior, not a substitute for authentication or host-side authorization.
+**Current Pages status: staging, not a verified public deployment.** The checked-in [Profiles Pages source](../site/index.html) is the browser-native Hall of Many Selves/workbench. It is a teaching exhibit, not the selected end-state: the intended destination is a first-person murder mystery inside the Identity & Trust institution, with StoryBuilder owning canon and the shared Experience/Renderer/Visualize/host path owning the playable spatial runtime. See the [Pages experience brief](PAGES_EXPERIENCE.md) for the exact acceptance gates and the current limitations. A successful Pages artifact build is not a deployment; do not treat the historical public URL as verified until a separately authorized deployment is inspected.
 
 ### See it in code
 
