@@ -13,7 +13,7 @@ A public type having a focused reference page does not mean every behavior has a
 
 ## 03 — How: contract-to-test matrix
 
-**Scope inspected:** `tests/TheSingularityWorkshop.Profiles.Tests/ProfileTests.cs`, `ProfileIdentityProjectionTests.cs`, `ConsumerGuideExamplesTests.cs`, and `ProfileDataLicensePolicyTests.cs` on `development`, 2026-12-14. Test names below are present in source. This is a source inventory; execution status is reported separately by the exact-commit CI runs.
+**Scope inspected:** `tests/TheSingularityWorkshop.Profiles.Tests/ProfileTests.cs`, `ProfileIdentityProjectionTests.cs`, `ConsumerGuideExamplesTests.cs`, `ProfileDataLicensePolicyTests.cs`, and `ProfileExternalIdentityBindingStoreContractTests.cs` on `development`, 2026-12-15. Test names below are present in source. This is a source inventory; execution status is reported separately by the exact-commit CI runs.
 
 | Contract / behavior | Direct test evidence | Coverage assessment |
 |---|---|---|
