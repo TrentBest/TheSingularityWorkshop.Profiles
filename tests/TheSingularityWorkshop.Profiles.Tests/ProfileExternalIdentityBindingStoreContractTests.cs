@@ -116,6 +116,16 @@ public sealed class ProfileExternalIdentityBindingStoreContractTests
             () => store.RemoveAsync(external, cancellation.Token).AsTask());
     }
 
+    [Fact]
+    public void StoreRejectsNullBindingAndExternalIdentityArguments()
+    {
+        var store = new InMemoryBindingStore();
+
+        Assert.Throws<ArgumentNullException>(() => store.TryAddAsync(null!));
+        Assert.Throws<ArgumentNullException>(() => store.FindByExternalIdentityAsync(null!));
+        Assert.Throws<ArgumentNullException>(() => store.RemoveAsync(null!));
+    }
+
     private sealed class InMemoryBindingStore : IProfileExternalIdentityBindingStore
     {
         private readonly ConcurrentDictionary<ExternalIdentityReference, ProfileExternalIdentityBinding> _bindings = new();
