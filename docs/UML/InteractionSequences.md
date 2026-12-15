@@ -139,6 +139,86 @@ sequenceDiagram
 - A successful projection and a successfully recorded access event are separate outcomes; the host must define what happens if recording fails after a representation has already been produced.
 - The fixture's in-memory recorder demonstrates the handoff only. It is not a durable audit service.
 
+### SEQ-CLAIM-01 — Remove a claim without leaking stale policy
+
+**Entry point:** `Profile.RemoveClaim(string attributeKey)` in [Profile.cs](../../Profile.cs), with owner policy withdrawal through [ProfileDataLicensePolicy.Disallow](../../ProfileDataLicensePolicy.cs).
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant Consumer as Host / domain consumer
+    participant Profile as Profile
+    participant Claims as Profile claim collection
+    participant Rules as Disclosure rules
+    participant Licensing as DataLicensePolicy
+
+    Consumer->>Profile: RemoveClaim(attributeKey)
+    Profile->>Profile: Validate non-empty key
+    Profile->>Claims: Remove(attributeKey)
+    alt no claim existed
+        Claims-->>Profile: false
+        Note over Profile,Licensing: No disclosure or licensing state is changed
+        Profile-->>Consumer: false
+    else existing claim removed
+        Claims-->>Profile: true
+        Profile->>Rules: Remove(attributeKey)
+        Profile->>Licensing: Disallow(attributeKey)
+        Profile-->>Consumer: true
+    end
+```
+
+**Source-grounded behavior and alternatives**
+
+- The key is validated before the aggregate is touched.
+- A missing claim is a strict no-op: the method returns `false` and preserves any disclosure or licensing policy deliberately configured before the claim exists.
+- Successful removal withdraws the matching disclosure rule and licensing allow-list entry before the key can be reused.
+- `RemoveDisclosureRule` is a separate operation: it retains the claim and does not withdraw licensing eligibility.
+- `SetClaim` rejects a replacement that changes the declared CLR type while the original key is live. Removing the old claim first permits deliberate reintroduction with a different type and no inherited policy.
+
+**Regression evidence:** `RemovingClaimAlsoRemovesItsDisclosureRule`, `RemovingMissingClaimDoesNotWithdrawConfiguredFuturePermissions`, `ReplacingClaimWithDifferentValueTypeIsRejectedWithoutChangingPermissions`, and `RemovedClaimKeyCanBeReintroducedWithDifferentTypeWithoutOldPermissions` in [ProfileTests.cs](../../tests/TheSingularityWorkshop.Profiles.Tests/ProfileTests.cs).
+
+### SEQ-GROUP-01 — Retire a profile-owned disclosure group
+
+**Entry point:** `Profile.RemoveGroup(string name)` in [Profile.cs](../../Profile.cs).
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant Consumer as Host / domain consumer
+    participant Profile as Profile
+    participant Groups as Profile-owned groups
+    participant Avatars as Avatar selections
+    participant Rules as Disclosure rules
+
+    Consumer->>Profile: RemoveGroup(name)
+    Profile->>Profile: Validate non-empty name
+    Profile->>Groups: Remove(name, out group)
+    alt group did not exist
+        Groups-->>Profile: false
+        Profile-->>Consumer: false
+    else group existed
+        Groups-->>Profile: removed group and stable ID
+        Profile->>Avatars: Remove group avatar selection
+        loop Each current disclosure rule
+            opt Group rule allows removed group ID
+                Profile->>Rules: Replace rule without removed group ID
+                Note over Profile,Rules: Other allowed group IDs and rule override are retained
+            end
+        end
+        Profile-->>Consumer: true
+    end
+```
+
+**Source-grounded behavior and alternatives**
+
+- Removing a missing group returns `false` without changing avatar or disclosure state.
+- Removing an existing group also removes its group-avatar selection and withdraws that group's ID from each group-scoped rule owned by this Profile.
+- Other allowed group IDs and the rule's representation override are retained. If no allowed group remains, the rule remains a group rule that allows no observer.
+- A previously returned `ProfileGroup` reference becomes detached; mutating it no longer changes this Profile. Defining the same name later creates a new group identity.
+- Separately supplied host group context is not owned by this Profile and is not modified. It can satisfy a rule only if its ID remains in that rule's allow-list.
+
+**Regression evidence:** `RemovingGroupWithdrawsItsDisclosureAndAvatarConfiguration` and `DefiningAnExistingGroupPreservesItsMembership` in [ProfileTests.cs](../../tests/TheSingularityWorkshop.Profiles.Tests/ProfileTests.cs). The former asserts removal of the owned group ID and avatar while retaining unrelated allowed group IDs.
+
 ## 04 — See it in a minute
 
 | Workflow | Implementation | Test evidence |
