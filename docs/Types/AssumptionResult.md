@@ -5,7 +5,7 @@
 
 ## 01 — What
 
-`AssumptionResult` is a sealed record containing an `AssumptionKey`, an `AssumptionResultKind`, and an optional `Proof` string. Construction and `with` updates reject blank keys and undefined outcome values. Its computed `IsSatisfied` property is true only when `Kind == Satisfied`; explicit deconstruction is retained.
+`AssumptionResult` is a sealed record containing an `AssumptionKey`, an `AssumptionResultKind`, and an optional `Proof` string. `Proof` is the established property name for descriptive resolver text; it does not guarantee evidence provenance, verification, or cryptographic proof. Construction and `with` updates reject blank keys and undefined outcome values. Its computed `IsSatisfied` property is true only when `Kind == Satisfied`; explicit deconstruction is retained.
 
 Source: [Assumptions.cs](../../Assumptions.cs).
 
