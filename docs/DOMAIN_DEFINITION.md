@@ -50,7 +50,7 @@ The following points describe the package's behavioral boundaries. They are usef
 
 - **Identity is not presentation.** Two observers may receive different representations of one Profile without creating different canonical identities.
 - **Adding a claim does not publish it.** Disclosure is explicit; the absence of a rule must never accidentally broaden disclosure.
-- **A live attribute key keeps its declared type within one Profile.** Replacing a claim value under an existing key may not change its CLR type; a different kind of live data needs a new key so prior disclosure and licensing permissions do not transfer. Removing the claim withdraws its old disclosure and licensing permissions before that key can be reused.
+- **A live attribute key keeps its declared type within one Profile.** Replacing a claim value under an existing key may not change its CLR type; a different kind of live data needs a new key so prior disclosure and licensing permissions do not transfer. Removing an existing claim withdraws its disclosure and licensing permissions before that key can be reused; attempting to remove a missing claim is a no-op and preserves any policy deliberately configured for a future claim.
 - **Disclosure is per claim.** Permission to receive one claim does not imply permission to receive unrelated claims.
 - **Unknown is not false.** The default resolver maps `KeyNotFoundException` and `InvalidOperationException` from its predicate to `Unknown`; a returned `false` maps to `NotSatisfied`. Other exception types can propagate. A custom resolver must document its own handling of invalid or unresolved input.
 - **Assertions are not verification.** Stored values, provenance, and timestamps do not establish trust or legal authority on their own.
