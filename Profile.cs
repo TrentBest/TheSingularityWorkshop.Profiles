@@ -92,9 +92,12 @@ public sealed class Profile
     public bool RemoveClaim(string attributeKey)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(attributeKey);
+        if (!_claims.Remove(attributeKey))
+            return false;
+
         _rules.Remove(attributeKey);
         DataLicensePolicy.Disallow(attributeKey);
-        return _claims.Remove(attributeKey);
+        return true;
     }
 
     /// <summary>Defines or replaces disclosure for one micro-data attribute.</summary>
