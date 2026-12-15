@@ -5,7 +5,7 @@
 
 ## 01 — What
 
-This page describes two workflows that cross public Profiles contracts: observer-specific representation and assumption resolution. The diagrams are hand-authored from the current `development` source; they are not runtime traces or generated call graphs.
+This page describes three workflows that cross public Profiles contracts: observer-specific representation, assumption resolution, and explicit access-record handoff. The diagrams are hand-authored from the current `development` source; they are not runtime traces or generated call graphs.
 
 ## 02 — Why
 
@@ -107,14 +107,46 @@ sequenceDiagram
 - The `profile-claim` proof string is a descriptive label, not cryptographic evidence or independent verification.
 - Consumers needing a strict distinction must inspect `AssumptionResult.Kind`; `IsSatisfied` is true only for `Satisfied`.
 
+### SEQ-ACCESS-01 — Submit an explicit access record
+
+**Entry point:** the host composes `Profile.RepresentTo` with `IProfileAccessRecorder.Record(ProfileAccessRecord)`; the package does not automatically connect these operations. See [Profile.cs](../../Profile.cs) and [ProfileAccessLog.cs](../../ProfileAccessLog.cs).
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant Host as Trusted host / caller
+    participant Profile as Profile
+    participant Projection as ProfileRepresentation
+    participant Recorder as IProfileAccessRecorder
+    participant Store as Host-owned recorder implementation
+
+    Host->>Profile: RepresentTo(observer, trustedGroups)
+    Profile->>Profile: Evaluate disclosure and exclusion
+    Profile->>Projection: Construct copied projection
+    Projection-->>Host: ProfileRepresentation
+    Note over Host: Host decides whether this event meets its access-recording policy
+    Host->>Host: Create ProfileAccessRecord(profile.Id, observer, trustedTimestamp)
+    Host->>Recorder: Record(accessRecord)
+    Recorder->>Store: Host-defined handling / persistence
+    Note over Store: Durability, retention, ordering and tamper resistance are not provided by Profiles
+```
+
+**Source-grounded behavior and alternatives**
+
+- `Profile.RepresentTo` has no recorder dependency and emits no access event by itself.
+- The host explicitly constructs a record containing only the initialized profile ID, observer ID, and caller-supplied timestamp, then submits it to the recorder contract.
+- The recorder interface does not prescribe persistence, ordering, retention, retry, tamper resistance, or failure handling. Those are host-owned policies and implementation guarantees.
+- A successful projection and a successfully recorded access event are separate outcomes; the host must define what happens if recording fails after a representation has already been produced.
+- The fixture's in-memory recorder demonstrates the handoff only. It is not a durable audit service.
+
 ## 04 — See it in a minute
 
 | Workflow | Implementation | Test evidence |
 |---|---|---|
 | Observer-specific projection | [Profile.RepresentTo](../../Profile.cs), [DisclosureRule.Allows](../../Disclosure.cs), [ProfileRepresentation](../../ProfileRepresentation.cs) | [ProfileTests.cs](../../tests/TheSingularityWorkshop.Profiles.Tests/ProfileTests.cs) — disclosure, exclusion, overrides, display name, group membership |
-| Assumption resolution | [ProfileAssumptionResolver.Resolve](../../Assumptions.cs) | [ConsumerGuideExamplesTests.cs](../../tests/TheSingularityWorkshop.Profiles.Tests/ConsumerGuideExamplesTests.cs) — satisfied path; no dedicated resolver exception matrix was found in the inspected test project |
+| Assumption resolution | [ProfileAssumptionResolver.Resolve](../../Assumptions.cs) | [ConsumerGuideExamplesTests.cs](../../tests/TheSingularityWorkshop.Profiles.Tests/ConsumerGuideExamplesTests.cs) — satisfied path; no dedicated resolver exception matrix was found in the inspected test project |\n| Explicit access-record handoff | [ProfileAccessRecord](../../ProfileAccessLog.cs), [IProfileAccessRecorder](../../ProfileAccessLog.cs); host composes this with [Profile.RepresentTo](../../Profile.cs) | [ProfileTests.cs](../../tests/TheSingularityWorkshop.Profiles.Tests/ProfileTests.cs) — record identity invariants and explicit host submission; no production recorder is supplied |
 
-Test links identify existing assertions, not a claim that every branch in the sequence is tested. No tests were run while authoring this page.
+Test links identify existing assertions, not a claim that every branch in the sequence is tested. The access-record sequence is source-backed and its explicit-submission behavior is covered by the named test; no production recorder is supplied. No tests were run while authoring this page.
 
 ## 05 — Choose your next step
 
