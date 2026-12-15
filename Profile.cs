@@ -85,10 +85,10 @@ public sealed class Profile
         return this;
     }
 
-    /// <summary>Removes a claim and its associated disclosure rule.</summary>
+    /// <summary>Removes an existing claim and withdraws its associated disclosure and licensing policy.</summary>
     /// <param name="attributeKey">The exact attribute key to remove.</param>
     /// <returns><see langword="true"/> when a claim was removed; otherwise <see langword="false"/>.</returns>
-    /// <remarks>Removing the rule and licensing eligibility prevents a later claim with the same key from inheriting stale disclosure or data-use permission.</remarks>
+    /// <remarks>If no claim exists for the key, this operation returns <see langword="false"/> without changing any preconfigured disclosure or licensing policy. Removing an existing claim withdraws its rule and licensing eligibility before the key can be reused.</remarks>
     public bool RemoveClaim(string attributeKey)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(attributeKey);
