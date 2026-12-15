@@ -117,13 +117,16 @@ public sealed class ProfileExternalIdentityBindingStoreContractTests
     }
 
     [Fact]
-    public void StoreRejectsNullBindingAndExternalIdentityArguments()
+    public async Task StoreRejectsNullBindingAndExternalIdentityArguments()
     {
         var store = new InMemoryBindingStore();
 
-        Assert.Throws<ArgumentNullException>(() => store.TryAddAsync(null!).GetAwaiter().GetResult());
-        Assert.Throws<ArgumentNullException>(() => store.FindByExternalIdentityAsync(null!).GetAwaiter().GetResult());
-        Assert.Throws<ArgumentNullException>(() => store.RemoveAsync(null!).GetAwaiter().GetResult());
+        await Assert.ThrowsAsync<ArgumentNullException>(
+            async () => { await store.TryAddAsync(null!); });
+        await Assert.ThrowsAsync<ArgumentNullException>(
+            async () => { await store.FindByExternalIdentityAsync(null!); });
+        await Assert.ThrowsAsync<ArgumentNullException>(
+            async () => { await store.RemoveAsync(null!); });
     }
 
     private sealed class InMemoryBindingStore : IProfileExternalIdentityBindingStore
