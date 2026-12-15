@@ -3,7 +3,7 @@
 
 # Profiles documentation audit
 
-> **Status:** Working inventory of the `development` branch, refreshed 2026-12-14. This is a documentation review, not a source-generated inventory or a CI verification report. The latest checked-in Profiles domain and documentation contracts remain source-backed; the murder-mystery Pages direction is an authored-work dependency, not an implemented runtime.
+> **Status:** Working inventory of the `development` branch, refreshed 2026-12-15. This is a documentation review, not a source-generated inventory or a CI verification report. The latest checked-in Profiles domain and documentation contracts remain source-backed; the murder-mystery Pages direction is an authored-work dependency, not an implemented runtime.
 
 ## 01 — What
 
@@ -42,6 +42,7 @@ Profiles has a substantial documentation foundation. The next improvement should
 2. Keep one clear footer convention. Do not substitute a personal avatar or the SVG moniker for the canonical footer PNG.
 3. Several focused guides are intentionally concise and some lack the shared moniker/footer treatment. Align them as they are substantively edited rather than performing risky, blind mass replacements.
 4. The current Hall of Many Selves wayfinding shell improves narrative orientation, but it does not satisfy the spatial acceptance criterion: its six doorways link to browser sections and do not create connected rooms or a walkable environment. The owner has since selected a first-person murder mystery as the intended destination; `docs/PAGES_EXPERIENCE.md` records the non-canonical creative brief, ownership split, privacy/evidence rules, and explicit 3D integration gates. The README now describes that direction without implying it is implemented.
+5. The documentation index previously linked the historical public Pages URL as a live experience and described the older observer chamber as the current visitor destination. That overstated deployment evidence and obscured the selected mystery direction. The index now labels the checked-in browser experience as staging, links to the source artifact, and requires a separately authorized deployment plus inspection before treating the public route as verified.
 
 ### StoryBuilder manifest consumer boundary
 ### Browser 3D and hosted-viewport source inventory
