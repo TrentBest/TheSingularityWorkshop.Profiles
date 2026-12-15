@@ -497,3 +497,14 @@ The current StoryBuilder authored-scene/beat manifest is still named with a numb
 - Source commit: [cf09e5c](https://github.com/TrentBest/TheSingularityWorkshop.Profiles/commit/cf09e5cfea4525274b58d83c06d550ce0b0910ab). Regression test: [6b7c705](https://github.com/TrentBest/TheSingularityWorkshop.Profiles/commit/6b7c7053f71919ef0003c55dd95b87eb9cf9cf02). Documentation: [Profile type](https://github.com/TrentBest/TheSingularityWorkshop.Profiles/commit/47cc4b4490e99ab44e165a602451dd33a3c6255e), [How-To](https://github.com/TrentBest/TheSingularityWorkshop.Profiles/commit/37f91c61c25f78fb784bc1cb6d04100594927cf3), and [test traceability](https://github.com/TrentBest/TheSingularityWorkshop.Profiles/commit/cd575942a3e1a52cc3362bfff79a68dd662cbb3c).
 - Exact-head build/test/coverage/pack and Pages artifact validation are pending; no pass is claimed for this increment.
 - No public API shape changed. No Pages deployment, NuGet publication, merge, release, `master` write, branch deletion, or credential/provider-configuration change occurred.
+
+
+## 2026-12-14 exact-head validation and Pages artifact checkpoint
+
+- Exact source/documentation head: [add5fa6](https://github.com/TrentBest/TheSingularityWorkshop.Profiles/commit/add5fa610fdd1e345d76ad041b02d488e8fd018e) on `development`.
+- [Build/Test/Coverage/Pack #49227369335](https://github.com/TrentBest/TheSingularityWorkshop.Profiles/actions/runs/49227369335) completed successfully. The verification job passed; the NuGet publication job was skipped.
+- [Sith Policy #49227369422](https://github.com/TrentBest/TheSingularityWorkshop.Profiles/actions/runs/49227369422) passed the permanent-branch policy check.
+- [Profiles Pages #49227369982](https://github.com/TrentBest/TheSingularityWorkshop.Profiles/actions/runs/49227369982) completed successfully: static site assembly/validation, pinned CiAi repository/progress/AgentOnboarding contract validation, and artifact upload all passed. Artifact ID `16724925370`, 26,900 bytes, SHA-256 `729dec0af63663297e47aae496a1c7f63f3b61f75db482f17d11453aae227ef5`.
+- This Pages run was triggered by a development push. Its deploy job was skipped by design; the workflow requires a separate manual `workflow_dispatch` on `development` with explicit `deploy=true`. Artifact validation is not publication, and the public route remains unverified.
+- The exact branch inventory remains `development` + `master`. No release, NuGet publication, Pages deployment, merge, `master` write, branch deletion, credential change, or provider-configuration change occurred.
+- The experience acceptance gap is unchanged: the checked-in Hall/workbench is browser-native wayfinding, not a walkable first-person mystery. StoryBuilder's destination register still marks `profiles` as `unverified` with `canonicalRoute: null`; the canonical case/scene/beat handoff and verified shared browser 3D/FPS composition path remain outstanding.
