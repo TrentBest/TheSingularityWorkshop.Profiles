@@ -578,6 +578,27 @@ public sealed class ProfileTests
     }
 
     [Fact]
+    public void ReplacingClaimWithDifferentValueTypeIsRejectedWithoutChangingPermissions()
+    {
+        var profile = CreateProfile();
+        var observer = ProfileId.New();
+        var originalDefinition = ProfileAttributeDefinition.Create("status", typeof(int));
+        profile.SetClaim(new ProfileClaim(originalDefinition, 42));
+        profile.SetDisclosureRule(new DisclosureRule("status", DisclosureScope.Public));
+        profile.DataLicensePolicy.Enabled = true;
+        profile.DataLicensePolicy.Allow("status");
+
+        var replacement = new ProfileClaim(
+            ProfileAttributeDefinition.Create("status", typeof(string)),
+            "different semantic value");
+
+        Assert.Throws<ArgumentException>(() => profile.SetClaim(replacement));
+        Assert.Equal(42, profile.Claims["status"].Value);
+        Assert.Equal(42, profile.RepresentTo(observer).Claims["status"]);
+        Assert.True(profile.DataLicensePolicy.CanLicense("status"));
+    }
+
+    [Fact]
     public void RemovingClaimAlsoRemovesItsDisclosureRule()
     {
         var profile = CreateProfile();
