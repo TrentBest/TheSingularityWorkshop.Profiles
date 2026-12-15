@@ -17,7 +17,7 @@ It provides a simple default mapping from a profile predicate's boolean result t
 
 `Resolve` rejects null profile and assumption arguments, then invokes `assumption.Resolver(profile)` on the original profile:
 
-- `true` produces `Satisfied` with proof label `profile-claim`.
+- `true` produces `Satisfied` with the descriptive proof label `predicate-returned-true`. This records only the predicate's return value; the resolver cannot infer whether the predicate used profile claims, external evidence, or host policy.
 - `false` produces `NotSatisfied` with no proof.
 - `KeyNotFoundException` or `InvalidOperationException` produces `Unknown`.
 
