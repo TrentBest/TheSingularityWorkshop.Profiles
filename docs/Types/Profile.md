@@ -38,7 +38,7 @@ The aggregate is intentionally not a user account or a database abstraction.
 | `ExcludedEntities` | Snapshot of excluded observer IDs |
 | `PublicAttributeKeys`, `IsDisplayNamePublic`, `HasPublicAvatar` | Exposure metadata; public attribute keys include only existing claims with a matching `Public` rule |
 | `SetClaim`, `SetDisclosureRule` | Add/replace a claim with the same declared CLR type for an existing key, and configure its audience rule |
-| `RemoveClaim` | Remove a claim and its associated disclosure rule |
+| `RemoveClaim` | Remove an existing claim and withdraw its disclosure and licensing policy; a missing claim is a no-op |
 | `RemoveDisclosureRule` | Withdraw disclosure policy while retaining the claim; absent rules deny representation |
 | `DefineGroup`, `RemoveGroup` | Create/reuse a group or remove its owned membership, avatar, and disclosure references |
 | `AddRelationship`, `RemoveRelationship` | Add a relationship or remove one exact owned relationship value |
@@ -46,6 +46,10 @@ The aggregate is intentionally not a user account or a database abstraction.
 | `SetAvatar`, `SetPublicAvatar`, `SetGroupAvatar` | Configure observer, public, or group avatar selection |
 | `RemoveAvatar`, `RemovePublicAvatar`, `RemoveGroupAvatar` | Withdraw a selection and restore the next avatar fallback |
 | `RepresentTo` | Produce observer-specific projection |
+
+### Claim-removal lifecycle
+
+`RemoveClaim(key)` returns `false` without changing state when the Profile has no claim under that key. This matters because disclosure rules and the independent licensing allow-list may be configured before a claim is added. When a claim does exist, removal returns `true` and withdraws that key's disclosure rule and licensing eligibility; a later claim reusing the key does not inherit either permission.
 
 ### Representation behavior
 
