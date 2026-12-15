@@ -736,7 +736,23 @@ public sealed class ProfileTests
 
         Assert.Equal(AssumptionResultKind.Satisfied, result.Kind);
         Assert.True(result.IsSatisfied);
-        Assert.Equal("profile-claim", result.Proof);
+        Assert.Equal("predicate-returned-true", result.Proof);
+    }
+
+    [Fact]
+    public void SatisfiedAssumptionProofDoesNotClaimAnUnverifiedEvidenceSource()
+    {
+        var profile = CreateProfile();
+        var assumption = new AssumptionDefinition(
+            "host-policy",
+            "The supplied host policy predicate returns true.",
+            _ => true);
+
+        var result = new ProfileAssumptionResolver().Resolve(profile, assumption);
+
+        Assert.Equal(AssumptionResultKind.Satisfied, result.Kind);
+        Assert.Equal("predicate-returned-true", result.Proof);
+        Assert.Empty(profile.Claims);
     }
 
     [Fact]
