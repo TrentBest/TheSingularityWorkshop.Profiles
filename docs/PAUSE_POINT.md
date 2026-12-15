@@ -539,3 +539,16 @@ The current StoryBuilder authored-scene/beat manifest is still named with a numb
 - This Pages run was triggered by a development push. Its deploy job was skipped by design; the workflow requires a separate manual `workflow_dispatch` on `development` with explicit `deploy=true`. Artifact validation is not publication, and the public route remains unverified.
 - The exact branch inventory remains `development` + `master`. No release, NuGet publication, Pages deployment, merge, `master` write, branch deletion, credential change, or provider-configuration change occurred.
 - The experience acceptance gap is unchanged: the checked-in Hall/workbench is browser-native wayfinding, not a walkable first-person mystery. StoryBuilder's destination register still marks `profiles` as `unverified` with `canonicalRoute: null`; the canonical case/scene/beat handoff and verified shared browser 3D/FPS composition path remain outstanding.
+
+
+## 2026-12-15 exact-head validation — typed claim and assumption corrections
+
+The combined Profiles source, regression-test, and documentation checkpoint `79abf43c50051f8a9118678d71419fb4d82525ce` passed all three exact-head workflows:
+
+- [Build, Test, Coverage, and Pack #49443414264](https://github.com/TrentBest/TheSingularityWorkshop.Profiles/actions/runs/49443414264): verification succeeded; NuGet publication was skipped.
+- [Profiles Pages #49443414564](https://github.com/TrentBest/TheSingularityWorkshop.Profiles/actions/runs/49443414564): static site build and pinned CiAi repository/progress/AgentOnboarding validation succeeded; deploy was skipped. Artifact `16834808274`, 26,881 bytes, SHA-256 `3ed0c88efa35ca144c4df64d52d38d00f3ae69c2b0b331c946bac04ff9aa3ce3`.
+- [Sith Policy #49443414253](https://github.com/TrentBest/TheSingularityWorkshop.Profiles/actions/runs/49443414253): permanent-branch policy succeeded.
+
+The Sith workflow generated [`c65ea93`](https://github.com/TrentBest/TheSingularityWorkshop.Profiles/commit/c65ea93e10ae027094bb463eebdb03ae0a580691), refreshing `assets/sith-policy.json` with the exact successful run and triggering commit. This generated evidence commit is the current `development` head; it does not change the validated source or Pages artifact bytes. The Pages artifact is an uploaded static artifact, not a public deployment. The two permanent branches remain exactly `development` and `master`. No NuGet publication, deployment, release, merge, protected-branch write, or branch deletion occurred.
+
+StoryBuilder issue [#20](https://github.com/TrentBest/StoryBuilder/issues/20) still has no StoryBuilder-owner authored case/scene/beat handoff or explicit deferral. Issue [#21](https://github.com/TrentBest/StoryBuilder/issues/21) has no StoryBuilder-owner response resolving the Profiles destination register or authored continuity requirements. Profiles retains destination ID `profiles` and will not create narrative canon, mystery facts, or route IDs. The current site remains browser-native staging rather than the requested playable first-person investigation.
