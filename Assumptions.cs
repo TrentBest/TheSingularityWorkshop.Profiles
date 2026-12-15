@@ -113,7 +113,7 @@ public sealed class ProfileAssumptionResolver : IProfileAssumptionResolver
         try
         {
             return assumption.Resolver(profile)
-                ? new AssumptionResult(assumption.Key, AssumptionResultKind.Satisfied, "profile-claim")
+                ? new AssumptionResult(assumption.Key, AssumptionResultKind.Satisfied, "predicate-returned-true")
                 : new AssumptionResult(assumption.Key, AssumptionResultKind.NotSatisfied);
         }
         catch (KeyNotFoundException)
