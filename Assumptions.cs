@@ -79,7 +79,7 @@ public sealed record AssumptionResult
         }
     }
 
-    /// <summary>Optional explanatory proof/provenance text.</summary>
+    /// <summary>Optional descriptive resolver label; it does not establish evidence provenance or proof.</summary>
     public string? Proof { get; init; }
 
     /// <summary>Whether the assumption is satisfied.</summary>
@@ -97,7 +97,7 @@ public sealed record AssumptionResult
 /// <summary>Resolves experience assumptions against a profile.</summary>
 public interface IProfileAssumptionResolver
 {
-    /// <summary>Resolves an assumption and returns only its outcome/proof.</summary>
+    /// <summary>Resolves an assumption and returns its outcome with an optional descriptive label.</summary>
     AssumptionResult Resolve(Profile profile, AssumptionDefinition assumption);
 }
 
