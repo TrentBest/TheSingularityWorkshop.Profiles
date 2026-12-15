@@ -568,3 +568,12 @@ StoryBuilder issue [#20](https://github.com/TrentBest/StoryBuilder/issues/20) st
 - The group-retirement sequence records removal of the owned group avatar and group ID from group-scoped rules while preserving other allowed group IDs and representation overrides. It distinguishes detached old group references from separately supplied host group context.
 - Updated the UML inventory and documentation audit so sequence coverage is described accurately as selected, not complete. Diagrams are hand-authored from source and named tests; they are not generated call graphs or runtime traces.
 - Documentation-only change; no public API or runtime behavior changed. Exact-head build/test/coverage/pack, Pages artifact, and Sith policy validation are pending for the resulting development head. No NuGet publication, Pages deployment, release, merge, `master` write, branch deletion, or credential/provider configuration change occurred.
+
+
+## 2026-12-15 external identity store argument contract
+
+- Tightened the public `IProfileExternalIdentityBindingStore` XML contract: null `ProfileExternalIdentityBinding` and null `ExternalIdentityReference` inputs are rejected with `ArgumentNullException` before store access.
+- Added `StoreRejectsNullBindingAndExternalIdentityArguments` to the contract-test double suite. The test adapter already enforced these guards; this change makes them explicit, regression-tested interface behavior rather than an undocumented implementation detail.
+- Updated the focused interface reference and source-to-test traceability matrix. No public signatures or runtime implementation changed; the in-memory adapter remains test-only and does not establish production persistence, authentication, or authorization.
+- Test commit: b3324e6d89854a9b80abeb144b203a831e6765ee; interface contract commit: ae33231759c47fd4908be4eaf1935018e8274434; type reference: dbf80f3d78e9291400714b7fc3de8457be8d4e3a; traceability: 534221daeb532049d41b55eee5d119bf6c288a3e.
+- Exact-head build/test/coverage/pack, Pages artifact, and Sith policy validation are pending for the resulting development head. No NuGet publication, Pages deployment, release, merge, `master` write, branch deletion, or credential/provider-configuration change occurred.
