@@ -77,7 +77,7 @@ public sealed class Profile
             && existing.Definition.ValueType != claim.Definition.ValueType)
         {
             throw new ArgumentException(
-                $"Attribute '{key}' is already defined with value type '{existing.Definition.ValueType}'. Use a new attribute key for a different value type.",
+                $"Attribute '{key}' is already defined with value type '{existing.Definition.ValueType}'. Remove the existing claim first to withdraw its permissions, or use a new attribute key.",
                 nameof(claim));
         }
 
