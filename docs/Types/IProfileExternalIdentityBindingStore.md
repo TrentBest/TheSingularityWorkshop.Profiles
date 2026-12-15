@@ -21,6 +21,7 @@ The interface does not authenticate callers, prove ownership, authorize account 
 - `FindByExternalIdentityAsync` resolves one mapping or returns null.
 - `FindByProfileAsync` returns all mapped external identities, or an empty list. Ordering is implementation-defined. It rejects an uninitialized/default `ProfileId` with `ArgumentException`; malformed identity input must not be silently reported as an empty result.
 - `RemoveAsync` unlinks the mapping. The host owns revocation/audit history and any recovery policy.
+- Reference-type inputs (`binding` and `externalIdentity`) must be non-null. The store methods throw `ArgumentNullException` for null inputs before accessing the store.
 - All operations accept cancellation tokens. Implementations must honor cancellation before accessing the store and propagate cancellation and storage failures rather than treating failures as successful lookups.
 
 Production adapters must use durable storage and protect the mapping data with appropriate access controls. The contract itself is not a durable adapter and does not provide transaction coordination with other host or CiAi operations.
