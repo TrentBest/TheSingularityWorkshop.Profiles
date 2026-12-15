@@ -17,7 +17,7 @@ The result carries the minimum outcome information needed by a consuming experie
 
 The record exposes its constructor values and validates both the assumption key and the three-state outcome at construction and on `with` updates. `IsSatisfied` is a convenience boolean; it is false for both `NotSatisfied` and `Unknown`, so consumers that need to distinguish those outcomes must inspect `Kind`.
 
-The default resolver currently supplies the literal proof label `profile-claim` for a satisfied result and no proof for the other outcomes. This is descriptive provenance, not a cryptographic proof, verifier signature, or independently validated evidence artifact.
+The default resolver currently supplies the literal label `predicate-returned-true` for a satisfied result and no proof for the other outcomes. This records only that the supplied predicate returned true; it does not identify the evidence source or prove that the predicate used a profile claim. It is not a cryptographic proof, verifier signature, or independently validated evidence artifact.
 
 ## 04 — See it in a minute
 
@@ -32,7 +32,7 @@ else if (result.IsSatisfied)
 }
 ```
 
-The source tests assert the outcome kind, `IsSatisfied`, and satisfied proof label for the default resolver. See [ProfileTests.cs](../../tests/TheSingularityWorkshop.Profiles.Tests/ProfileTests.cs).
+The source tests assert the outcome kind, `IsSatisfied`, and evidence-neutral satisfied label for the default resolver, including a true predicate that reads no profile claims. See [ProfileTests.cs](../../tests/TheSingularityWorkshop.Profiles.Tests/ProfileTests.cs).
 
 ## 05 — Choose your next step
 
