@@ -25,11 +25,15 @@ public interface IProfileExternalIdentityBindingStore
     /// <see langword="true"/> when the mapping was added; otherwise <see langword="false"/>
     /// when the external identity already has a mapping, regardless of its target profile.
     /// </returns>
+    /// <exception cref="ArgumentNullException"><paramref name="binding"/> is null.</exception>
     ValueTask<bool> TryAddAsync(
         ProfileExternalIdentityBinding binding,
         CancellationToken cancellationToken = default);
 
     /// <summary>Finds the profile mapped to an external identity, or null when absent.</summary>
+    /// <param name="externalIdentity">Non-null provider-qualified external identity.</param>
+    /// <param name="cancellationToken">Cancellation request.</param>
+    /// <exception cref="ArgumentNullException"><paramref name="externalIdentity"/> is null.</exception>
     ValueTask<ProfileExternalIdentityBinding?> FindByExternalIdentityAsync(
         ExternalIdentityReference externalIdentity,
         CancellationToken cancellationToken = default);
@@ -50,6 +54,7 @@ public interface IProfileExternalIdentityBindingStore
     /// the responsibility of the host persistence layer.
     /// </summary>
     /// <returns><see langword="true"/> when a mapping was removed; otherwise false.</returns>
+    /// <exception cref="ArgumentNullException"><paramref name="externalIdentity"/> is null.</exception>
     ValueTask<bool> RemoveAsync(
         ExternalIdentityReference externalIdentity,
         CancellationToken cancellationToken = default);
