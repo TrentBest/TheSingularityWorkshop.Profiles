@@ -87,7 +87,7 @@ sequenceDiagram
     alt predicate returns true
         Profile-->>Definition: true
         Definition-->>Resolver: true
-        Resolver-->>Experience: Satisfied, proof "profile-claim"
+        Resolver-->>Experience: Satisfied, label "predicate-returned-true"
     else predicate returns false
         Profile-->>Definition: false
         Definition-->>Resolver: false
@@ -104,7 +104,7 @@ sequenceDiagram
 - The supplied predicate receives the original `Profile`, not a filtered `ProfileRepresentation`; it may inspect raw claims.
 - `KeyNotFoundException` and `InvalidOperationException` map to `Unknown`.
 - Other exception types propagate; the resolver does not catch every failure.
-- The `profile-claim` proof string is a descriptive label, not cryptographic evidence or independent verification.
+- The `predicate-returned-true` label records only the predicate result. The resolver cannot infer whether the predicate used profile claims, external evidence, or host policy; the label is not evidence provenance or independent verification.
 - Consumers needing a strict distinction must inspect `AssumptionResult.Kind`; `IsSatisfied` is true only for `Satisfied`.
 
 ### SEQ-ACCESS-01 — Submit an explicit access record
