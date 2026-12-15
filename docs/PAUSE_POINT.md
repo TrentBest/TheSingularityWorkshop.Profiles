@@ -1,3 +1,10 @@
+## 2026-12-15 missing-claim removal no-op correction
+
+- A follow-up lifecycle audit found `Profile.RemoveClaim` previously removed disclosure and data-license policy even when the claim did not exist, while returning `false`. Because policy can be configured before a future claim is added, this silently mutated state despite a failed removal result.
+- `RemoveClaim` now returns `false` immediately when the claim key is absent. Only successful removal of an existing claim withdraws that key's disclosure rule and licensing eligibility. Policy-first configuration remains supported.
+- Regression: `RemovingMissingClaimDoesNotWithdrawConfiguredFuturePermissions` proves the failed removal preserves both policies and that a subsequently added claim receives the deliberately configured behavior.
+- Test-first commit [d05a961](https://github.com/TrentBest/TheSingularityWorkshop.Profiles/commit/d05a961b664c4633726ed0c45468d3dd354a0a8a); implementation commit [14ae7cb](https://github.com/TrentBest/TheSingularityWorkshop.Profiles/commit/14ae7cb0c3487b307e040359cdb02559386d9d44). Exact-head validation is pending; no workflow result is claimed yet.
+
 ## 2026-12-15 typed claim-key permission inheritance correction
 
 - Source review found that `Profile.SetClaim` replaced a claim by exact key without checking whether the declared CLR type changed. Because disclosure and data-license eligibility are keyed separately, a replacement of a different type could inherit the prior claim's permissions.
