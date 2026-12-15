@@ -67,7 +67,7 @@ Describes a proposition using a stable key, human-readable description, and appl
 
 ### `AssumptionResult` and `AssumptionResultKind`
 
-The result carries the assumption key, outcome, and optional proof text. Construction and `with` updates reject blank keys and undefined enum values. Outcomes are `Satisfied`, `NotSatisfied`, or `Unknown`; Unknown is not equivalent to false.
+The result carries the assumption key, outcome, and optional descriptive label in the `Proof` property (a legacy member name, not a guarantee of proof). The default resolver's `predicate-returned-true` label records only that its supplied predicate returned true; it does not identify an evidence source or establish verification. Construction and `with` updates reject blank keys and undefined enum values. Outcomes are `Satisfied`, `NotSatisfied`, or `Unknown`; Unknown is not equivalent to false.
 
 ### `IProfileAssumptionResolver` and `ProfileAssumptionResolver`
 
