@@ -617,3 +617,14 @@ This section supersedes older historical snapshots elsewhere in this file where 
 - The remaining production experience gate is a verified revision-pinned Profiles scene composed through the shared Renderer → Visualize browser manifestation path and Experiences/host/Physics-owned collision-aware movement, interaction, accessibility, and lifecycle. Profiles will consume those seams rather than implement a competing renderer, physics engine, or FPS host.
 - No Pages deployment, NuGet publication, release, merge, `master` write, branch deletion, or credential/provider-configuration change occurred.
 
+## 2026-12-15 assumption-result label documentation and exact-head validation
+
+- The source resolver's established public property remains named `AssumptionResult.Proof`, but its default success value is only the descriptive label `predicate-returned-true`. It records the predicate outcome; it does not establish evidence provenance, independent verification, or cryptographic proof.
+- Aligned the source XML remarks and the domain definition, API map, and focused type references to this exact boundary. No public API shape or runtime behavior changed in this documentation-only increment.
+- Exact development head: [035d5dd2146cc96c9e73036408dd7fafab213954](https://github.com/TrentBest/TheSingularityWorkshop.Profiles/commit/035d5dd2146cc96c9e73036408dd7fafab213954).
+- [Build/Test/Coverage/Pack #49495133083](https://github.com/TrentBest/TheSingularityWorkshop.Profiles/actions/runs/49495133083): `verify` passed; NuGet publication was skipped.
+- [Sith Policy #49495133072](https://github.com/TrentBest/TheSingularityWorkshop.Profiles/actions/runs/49495133072): passed.
+- [Profiles Pages #49495133625](https://github.com/TrentBest/TheSingularityWorkshop.Profiles/actions/runs/49495133625): static site build and pinned CiAi repository/progress/AgentOnboarding validation passed; artifact [16857107399](https://github.com/TrentBest/TheSingularityWorkshop.Profiles/actions/runs/49495133625/artifacts/16857107399), 26,910 bytes, SHA-256 `00bb6caa907aba54a560f2ccc29c1e3fb733a757bf515f61cf6ea6cad0476f17`. The deploy job was skipped; this is a validated artifact, not a public Pages deployment.
+- StoryBuilder remains the canon and journey authority. Its Profiles destination still requires an authored canonical route/scene/beat and case handoff; the shared Renderer/Visualize browser manifestation and host/Physics locomotion/interaction path also remain unverified. No canon, StoryBuilder register, or neighboring repository was modified.
+- No package publication, release, deployment, merge, `master` write, branch deletion, or credential/provider-configuration change occurred.
+
