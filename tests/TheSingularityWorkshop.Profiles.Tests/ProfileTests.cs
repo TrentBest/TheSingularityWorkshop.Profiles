@@ -627,6 +627,27 @@ public sealed class ProfileTests
     }
 
     [Fact]
+    public void RemovingMissingClaimDoesNotWithdrawConfiguredFuturePermissions()
+    {
+        var profile = CreateProfile();
+        var observer = ProfileId.New();
+        profile.SetDisclosureRule(new DisclosureRule("future-claim", DisclosureScope.Public));
+        profile.DataLicensePolicy.Enabled = true;
+        profile.DataLicensePolicy.Allow("future-claim");
+
+        Assert.False(profile.RemoveClaim("future-claim"));
+
+        Assert.Contains("future-claim", profile.DataLicensePolicy.AttributeKeys);
+        Assert.True(profile.DataLicensePolicy.CanLicense("future-claim"));
+        profile.SetClaim(new ProfileClaim(
+            ProfileAttributeDefinition.Create("future-claim", typeof(string)),
+            "configured after policy"));
+        Assert.Equal(
+            "configured after policy",
+            profile.RepresentTo(observer).Claims["future-claim"]);
+    }
+
+    [Fact]
     public void RemovedClaimKeyCanBeReintroducedWithDifferentTypeWithoutOldPermissions()
     {
         var profile = CreateProfile();
