@@ -628,3 +628,14 @@ This section supersedes older historical snapshots elsewhere in this file where 
 - StoryBuilder remains the canon and journey authority. Its Profiles destination still requires an authored canonical route/scene/beat and case handoff; the shared Renderer/Visualize browser manifestation and host/Physics locomotion/interaction path also remain unverified. No canon, StoryBuilder register, or neighboring repository was modified.
 - No package publication, release, deployment, merge, `master` write, branch deletion, or credential/provider-configuration change occurred.
 
+
+
+## 2026-12-16 documentation cleanup and exact-head validation
+
+- Current development source/documentation head before this pause-point entry: [`bf2f3fd86f0491e60cb0fe68216739965c86cad3`](https://github.com/TrentBest/TheSingularityWorkshop.Profiles/commit/bf2f3fd86f0491e60cb0fe68216739965c86cad3). The only change in that commit removes a duplicated provenance sentence from `docs/UML/InteractionSequences.md`; it does not change package source or public API.
+- Exact-head [Build, Test, Coverage, and Pack #49714595280](https://github.com/TrentBest/TheSingularityWorkshop.Profiles/actions/runs/49714595280) passed. The verification job succeeded; NuGet publication was skipped.
+- Exact-head [Sith Policy #49714595766](https://github.com/TrentBest/TheSingularityWorkshop.Profiles/actions/runs/49714595766) passed.
+- Exact-head [Profiles Pages #49714595848](https://github.com/TrentBest/TheSingularityWorkshop.Profiles/actions/runs/49714595848) passed site build and pinned CiAi repository/progress contract validation. Its deploy job was skipped; this is artifact validation, not a public Pages deployment.
+- The current browser-native Hall/workbench remains staging rather than the requested walkable first-person mystery. StoryBuilder #20 still requires the canonical Profiles destination/place, selected scene/revision/ordered beats, authored-edition byte pin, and case/clue/cast/chronology/observer-knowledge/solution handoff or explicit deferral. StoryBuilder #21 remains the shared destination/continuity authority. The destination register still needs an owner-authored update; Profiles will not mint canon or edit StoryBuilder-owned records.
+- The shared 3D path remains gated on Visualize's browser backend consuming the Renderer-adapted frame/resource/provenance submission and the Experiences/host/Physics-owned locomotion, collision, interaction, accessibility, and lifecycle seams. Profiles will consume the verified contracts rather than implement a competing runtime.
+- No NuGet publication, Pages deployment, merge, release, `master` write, branch deletion, credential change, or provider-configuration change occurred.
