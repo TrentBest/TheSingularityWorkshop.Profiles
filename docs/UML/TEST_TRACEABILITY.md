@@ -53,7 +53,7 @@ Start with [ProfileTests.cs](../../tests/TheSingularityWorkshop.Profiles.Tests/P
 ## 05 — Choose your next step
 
 - [UML inventory](README.md) for structural, sequence, and documentation coverage.
-- [Interaction sequences](InteractionSequences.md) for source-backed representation and assumption flows.
+- [Interaction sequences](InteractionSequences.md) for source-backed representation, assumption, claim/group lifecycle, private identity-link, and external identity-binding flows.
 - [Type reference index](../Types/README.md) for all 26 inventoried public declarations.
 - [Architecture](../ARCHITECTURE.md) and [privacy model](../PRIVACY.md) for ownership and trust boundaries.
 
