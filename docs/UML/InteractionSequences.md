@@ -5,7 +5,7 @@
 
 ## 01 — What
 
-This page describes three workflows that cross public Profiles contracts: observer-specific representation, assumption resolution, and explicit access-record handoff. The diagrams are hand-authored from the current `development` source; they are not runtime traces or generated call graphs.
+This page describes selected workflows across public Profiles contracts: observer-specific representation, assumption resolution, explicit access-record handoff, claim/group lifecycle, private identity links, and external identity mapping. The diagrams are hand-authored from current `development` source; they are not runtime traces or generated call graphs. The diagrams are hand-authored from the current `development` source; they are not runtime traces or generated call graphs.
 
 ## 02 — Why
 
@@ -219,6 +219,98 @@ sequenceDiagram
 
 **Regression evidence:** `RemovingGroupWithdrawsItsDisclosureAndAvatarConfiguration` and `DefiningAnExistingGroupPreservesItsMembership` in [ProfileTests.cs](../../tests/TheSingularityWorkshop.Profiles.Tests/ProfileTests.cs). The former asserts removal of the owned group ID and avatar while retaining unrelated allowed group IDs.
 
+
+### SEQ-IDENTITY-LINK-01 — Maintain a private profile-to-profile association
+
+**Entry point:** `ProfileIdentityLinkStore.Add`, `IsLinked`, and `Remove` in [ProfileIdentityLinkStore.cs](../../ProfileIdentityLinkStore.cs).
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant Host as Trusted identity host
+    participant Store as ProfileIdentityLinkStore
+    participant Link as ProfileIdentityLink
+
+    Host->>Link: Construct(canonicalId, linkedId, kind)
+    Link->>Link: Validate initialized IDs, distinct endpoints, known kind
+    Link-->>Host: Private link value
+    Host->>Store: Add(link)
+    Store->>Store: Reject null or self-link
+    alt exact link already exists
+        Store-->>Host: no-op
+    else link is new
+        Store->>Store: Append exact link
+        Store-->>Host: return
+    end
+    Host->>Store: IsLinked(firstId, secondId)
+    Store->>Store: Search both endpoint orientations
+    Store-->>Host: true if any kind links the pair
+    Host->>Store: Remove(exactLink)
+    Store->>Store: Remove exact direction and kind
+    Store-->>Host: true if removed; otherwise false
+```
+
+**Source-grounded behavior and alternatives**
+
+- `ProfileIdentityLink` validates initialized, distinct profile IDs and a defined link kind; the store repeats its self-link guard.
+- Adding an exact duplicate is idempotent. Different link kinds or canonical/linked directions are distinct stored values.
+- `IsLinked` is symmetric and intentionally does not filter by kind; callers needing a specific semantic association must inspect the link values.
+- `Remove` removes only the exact value, including endpoint direction and kind. It does not remove every association between the pair.
+- `Links` is a read-only wrapper over the live backing list, not a frozen snapshot. The store is mutable and not thread-safe; trusted callers must serialize concurrent access.
+- The store does not establish ownership, common control, verification, authentication, or authorization. Links remain private infrastructure data and are not included in ordinary profile representations.
+
+**Regression evidence:** `IdentityLinkStoreRejectsSelfLink`, `IdentityLinkStoreDoesNotDuplicateLinks`, `IdentityLinkStoreResolvesPairsSymmetricallyWithoutKindFiltering`, `IdentityLinkStoreLinksViewIsReadOnlyAndLive`, `IdentityLinkStoreCanRemoveExactLinkKindWithoutRemovingOtherAssociations`, `IdentityLinksRejectUninitializedIdsAndUnknownKinds`, and `OrdinaryRepresentationsDoNotExposePrivateIdentityLinks` in [ProfileTests.cs](../../tests/TheSingularityWorkshop.Profiles.Tests/ProfileTests.cs).
+
+### SEQ-EXTERNAL-BINDING-01 — Resolve a provider-qualified identity mapping
+
+**Entry point:** `IProfileExternalIdentityBindingStore` in [IProfileExternalIdentityBindingStore.cs](../../IProfileExternalIdentityBindingStore.cs). The authenticated host is responsible for principal authentication, link authorization, and provider-specific issuer/subject canonicalization before invoking this contract.
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant Host as Authenticated / authorized host
+    participant Store as IProfileExternalIdentityBindingStore
+    participant Persistence as Host-owned durable store
+
+    Note over Host: Validate authentication and authorize this link operation
+    Host->>Host: Canonicalize issuer and subject for provider
+    Host->>Store: TryAddAsync(binding)
+    Store->>Persistence: Atomically insert unique issuer/subject mapping
+    alt external identity is unbound
+        Persistence-->>Store: inserted
+        Store-->>Host: true
+    else mapping already exists
+        Persistence-->>Store: uniqueness conflict
+        Note over Persistence: Existing mapping must not be overwritten
+        Store-->>Host: false
+    end
+    Host->>Store: FindByExternalIdentityAsync(reference)
+    Store->>Persistence: Lookup exact issuer/subject pair
+    Persistence-->>Store: binding or absent
+    Store-->>Host: binding or null
+    Host->>Store: FindByProfileAsync(profileId)
+    Store->>Persistence: Find all mappings for profile
+    Persistence-->>Store: zero or more mappings
+    Store-->>Host: read-only result (ordering unspecified)
+    Host->>Store: RemoveAsync(reference)
+    Store->>Persistence: Remove active mapping
+    Persistence-->>Store: removed or absent
+    Store-->>Host: true or false
+    Note over Host,Persistence: Revocation history, provenance, and audit retention remain host-owned
+```
+
+**Source-grounded behavior and alternatives**
+
+- The external identity is the provider-qualified issuer/subject pair; the same subject string from different issuers represents distinct identities.
+- `TryAddAsync` must enforce uniqueness atomically across concurrent callers and must not overwrite an existing mapping. The contract permits multiple external identities to map to one Profile.
+- Lookup by external identity returns a binding or null; lookup by Profile returns all matching bindings and leaves ordering implementation-defined.
+- Removal unlinks the active mapping. The contract does not return a revocation record or preserve verification provenance/audit history.
+- The interface is a host persistence seam, not an implementation. The test project's `InMemoryBindingStore` uses a concurrent dictionary to exercise the contract; it is not production durable storage.
+- Profiles does not normalize issuer/subject values or authenticate callers. A successful lookup is not proof of current authentication, account ownership, or continuing authorization.
+
+**Regression evidence:** `ExternalIdentityCanBeBoundToOnlyOneProfile`, `OneProfileCanHaveMultipleExternalIdentities`, `SameSubjectFromDifferentIssuersAreDistinctExternalIdentities`, `ConcurrentAddsCannotOverwriteTheWinningBinding`, `RemovingBindingUnlinksItWithoutImplyingAuditRetention`, `FindByProfileRejectsUninitializedProfileId`, `OperationsHonorCancellationBeforeAccessingTheStore`, and `StoreRejectsNullBindingAndExternalIdentityArguments` in [ProfileExternalIdentityBindingStoreContractTests.cs](../../tests/TheSingularityWorkshop.Profiles.Tests/ProfileExternalIdentityBindingStoreContractTests.cs).
+
+
 ## 04 — See it in a minute
 
 | Workflow | Implementation | Test evidence |
@@ -226,6 +318,8 @@ sequenceDiagram
 | Observer-specific projection | [Profile.RepresentTo](../../Profile.cs), [DisclosureRule.Allows](../../Disclosure.cs), [ProfileRepresentation](../../ProfileRepresentation.cs) | [ProfileTests.cs](../../tests/TheSingularityWorkshop.Profiles.Tests/ProfileTests.cs) — disclosure, exclusion, overrides, display name, group membership |
 | Assumption resolution | [ProfileAssumptionResolver.Resolve](../../Assumptions.cs) | [ConsumerGuideExamplesTests.cs](../../tests/TheSingularityWorkshop.Profiles.Tests/ConsumerGuideExamplesTests.cs) — satisfied path; no dedicated resolver exception matrix was found in the inspected test project |
 | Explicit access-record handoff | [ProfileAccessRecord](../../ProfileAccessLog.cs), [IProfileAccessRecorder](../../ProfileAccessLog.cs); host composes this with [Profile.RepresentTo](../../Profile.cs) | [ProfileTests.cs](../../tests/TheSingularityWorkshop.Profiles.Tests/ProfileTests.cs) — record identity invariants and explicit host submission; no production recorder is supplied |
+| Private identity-link lifecycle | [ProfileIdentityLinkStore](../../ProfileIdentityLinkStore.cs), [ProfileIdentityLink](../../ProfileIdentityLink.cs) | [ProfileTests.cs](../../tests/TheSingularityWorkshop.Profiles.Tests/ProfileTests.cs) — exact link identity/removal, symmetric pair lookup, duplicate suppression, private representation boundary |
+| External identity mapping | [IProfileExternalIdentityBindingStore](../../IProfileExternalIdentityBindingStore.cs), [ProfileExternalIdentityBinding](../../ExternalIdentityBinding.cs) | [ProfileExternalIdentityBindingStoreContractTests.cs](../../tests/TheSingularityWorkshop.Profiles.Tests/ProfileExternalIdentityBindingStoreContractTests.cs) — uniqueness, concurrent add, multi-issuer, lookup, unlink, cancellation and null contracts |
 
 Test links identify existing assertions, not a claim that every branch in the sequence is tested. The access-record sequence is source-backed and its explicit-submission behavior is covered by the named test; no production recorder is supplied. No tests were run while authoring this page.
 
