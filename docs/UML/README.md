@@ -24,7 +24,7 @@ A single aggregate diagram cannot answer every question. Type pages explain indi
 | Per-type pages | Complete (26/26) | [Type reference index](../Types/README.md) links a focused page for every inventoried top-level public declaration; this does not imply complete UML or test traceability |
 | Per-type target-centered neighborhoods | Partial | [Profile](ProfileTypeUML.md) and [ProfileClaim](ProfileClaimUML.md) are hand-authored/source-checked; remaining types are not yet covered |
 | Per-type use cases | Partial | Profile use cases are documented in [ProfileTypeUML.md](ProfileTypeUML.md); claim workflows are documented in [ProfileClaimUML.md](ProfileClaimUML.md); remaining types are not yet covered |
-| Sequence diagrams | Selected source-backed coverage | [InteractionSequences.md](InteractionSequences.md) documents representation, assumption resolution, explicit access-record handoff, claim-removal policy withdrawal, and profile-owned group retirement; this is not yet a complete workflow set |
+| Sequence diagrams | Selected source-backed coverage | [InteractionSequences.md](InteractionSequences.md) documents representation, assumption resolution, explicit access-record handoff, claim/group lifecycle, private identity-link lifecycle, and external identity mapping; this is not yet a complete workflow set |
 | Activity/control-flow diagrams | Planned | No systematic branch/loop/exception inventory |
 | State/lifecycle diagrams | Not applicable / limited | Current library has no central runtime state machine; revisit if lifecycle contracts emerge |
 | Deployment/runtime topology | Not applicable | This is a domain library; deployment belongs to consuming hosts |
@@ -70,7 +70,7 @@ The public surface is intentionally concentrated in the root-level files. Severa
 - `Profile.RepresentTo` creates an observer-specific projection. Exclusion returns a minimal pseudonymous representation with no claims and the stable ProfileId; ordinary disclosure rules govern claims and the special `display-name` key.
 - `DisclosureRule` separates observer IDs from group IDs and validates scope-specific inputs. Group membership held by the profile itself participates in its projection logic.
 - `ProfileAssumptionResolver` maps `KeyNotFoundException` and `InvalidOperationException` to `Unknown`; other exception types are not swallowed. The predicate receives the original `Profile`.
-- `ProfileIdentityLinkStore` is an in-memory domain implementation, not a persistence adapter. Links are intended for trusted identity infrastructure and are not included in ordinary representations.
+- `ProfileIdentityLinkStore` is an in-memory domain implementation, not a persistence adapter. Its read-only `Links` view is live, exact removal includes direction and kind, pair lookup is symmetric and kind-agnostic, and the mutable store is not thread-safe. Links are intended for trusted identity infrastructure and are not included in ordinary representations.
 - `ExternalIdentityReference` and `ProfileExternalIdentityBinding` carry a mapping contract, not credentials or proof of authentication. `IProfileExternalIdentityBindingStore` defines atomic external-identity uniqueness and lookup/unlink operations; the in-memory test adapter is not a production persistence implementation.
 - `ProfilePublicDataReporter` reports configured public exposure metadata; it does not resolve every observer's eventual representation.
 
