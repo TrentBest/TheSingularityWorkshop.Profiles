@@ -5,7 +5,7 @@
 
 ## 01 — What
 
-This page describes selected workflows across public Profiles contracts: observer-specific representation, assumption resolution, explicit access-record handoff, claim/group lifecycle, private identity links, and external identity mapping. The diagrams are hand-authored from current `development` source; they are not runtime traces or generated call graphs. The diagrams are hand-authored from the current `development` source; they are not runtime traces or generated call graphs.
+This page describes selected workflows across public Profiles contracts: observer-specific representation, assumption resolution, explicit access-record handoff, claim/group lifecycle, private identity links, and external identity mapping. The diagrams are hand-authored from the current `development` source; they are not runtime traces or generated call graphs.
 
 ## 02 — Why
 
