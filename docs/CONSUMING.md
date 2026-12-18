@@ -281,6 +281,35 @@ Profiles is intentionally not a user database, authentication provider, identity
 
 Keep the Profiles package small. Add application-specific adapters rather than turning the domain package into the application.
 
+## Responsibility and consumer integration matrix
+
+Profiles is a domain dependency, not an application-wide identity or security service. Keep each integration at the narrowest boundary that needs it.
+
+| Component / consumer | Owns | Profiles handoff | Must not be delegated to Profiles |
+|---|---|---|---|
+| Profiles | Stable opaque `ProfileId`, entity/profile semantics, claims, disclosure rules, relationships, private identity-link and external-binding contracts, observer projections, assumption outcomes, exposure metadata, access-record shape, opt-in data-license eligibility | The provider-neutral domain types and explicitly requested `ProfileRepresentation` | Authentication, authorization enforcement, durable storage, trusted observer/group context, transport, rendering, legal authority, transactions |
+| Application host / AnyApp | Authenticated principal, session, account-link authorization, persona selection, trusted observer and group context, operation authorization, persistence adapters, lifecycle and audit retention | Resolve a trusted provider subject to a `ProfileId`; create the selected observer projection; pass a purpose-specific DTO onward | Treating a ProfileId or binding as a credential; passing a raw Profile or private links to a consumer |
+| CiAi | Licensee entitlement, ADP admission, capacity and repository-enrollment policy | Receive only the stable licensee `ProfileId` or the minimum explicitly allowlisted identity projection required by its own contract | Receiving a full Profile, unrelated claims, provider credentials, or deciding authentication |
+| FSM_Execution | Workflow acceptance, scheduling, execution lifecycle, and authoritative run outcomes | Consume only host-approved workflow configuration or identity context required by the run | Becoming an identity provider, profile database, or authorization authority merely because a workflow has a user |
+| StoryBuilder | Canonical authored story, scene/beat records, narrative continuity, and authored-edition provenance | Use a publisher/author attribution projection only where an explicit authored contract calls for it | Treating fictional characters as real account identities or making Profiles the story-canon store |
+| Experiences / Renderer / Visualize / GUI | Experience artifacts and runtime interaction; rendering and presentation of approved semantic data | Render an approved immutable DTO or observer representation supplied by the host | Owning canonical identity, authenticating users, inferring private links, or treating disclosure as operation authorization |
+| CreatorNetwork / publication services | Publication workflow, rights and serving policy, audience authorization, and platform lifecycle | Use a minimal publisher/persona attribution projection where required | Treating public disclosure as permission to publish, monetize, or serve content |
+
+The names above describe responsibility boundaries, not automatic package integrations. Consumer repositories own their adapters and acceptance tests; Profiles remains independently usable and does not acquire dependencies on those consumers.
+
+### Trusted host flow
+
+A typical request should follow this order. The application host supplies the trust decisions and persistence; Profiles supplies the domain mapping and projection primitives.
+
+1. **Authenticate first.** The host validates the credential with its chosen identity provider and establishes an authenticated principal. A caller-supplied `ExternalIdentityReference` is not authentication.
+2. **Resolve the mapping.** After authorizing account-link access, the host looks up the provider-qualified issuer/subject in its durable `IProfileExternalIdentityBindingStore` implementation. The store contract requires atomic uniqueness for an external identity; the host remains responsible for canonicalization, authenticated writes, provenance, revocation history, and audit retention.
+3. **Select the context.** The host chooses the applicable persona and establishes trusted observer and group IDs. Do not accept observer identity or group membership from an untrusted request body.
+4. **Project deliberately.** Call `Profile.RepresentTo(observerId, trustedObserverGroups)` only after the host has loaded the intended Profile and selected the trusted context. Map only the fields needed by the receiving consumer into a purpose-specific DTO. Do not serialize the raw Profile, private identity links, external bindings, arbitrary claims, or access records.
+5. **Authorize the operation independently.** The host or owning service checks whether this principal may perform the requested operation. A successful representation only describes what information the projection contains; it does not grant access to an endpoint, tool, workflow, or resource.
+6. **Record and persist explicitly.** If the application requires an access event, create a `ProfileAccessRecord` and pass it to the host's `IProfileAccessRecorder` implementation. Persist profile changes, mappings, access records, and lifecycle/audit information through host-owned infrastructure.
+
+This is an integration recipe, not a bundled authentication or authorization pipeline. The package deliberately cannot prove that the host performed these steps correctly.
+
 ## Composing with HeadlessAi
 
 A host may use [TheSingularityWorkshop.HeadlessAi](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi) for headless agent execution and Profiles for domain identity or observer-specific persona representation. Keep the packages independently usable: HeadlessAi core need not depend on Profiles. The host can pass only the profile representation needed for a task, then separately enforce tool access, data access, and other permissions. Profile claims are descriptive input, not authorization grants.
