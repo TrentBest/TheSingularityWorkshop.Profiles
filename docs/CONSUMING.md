@@ -310,6 +310,37 @@ A typical request should follow this order. The application host supplies the tr
 
 This is an integration recipe, not a bundled authentication or authorization pipeline. The package deliberately cannot prove that the host performed these steps correctly.
 
+### Provider-neutral host example
+
+The following is intentionally **host pseudocode**, not a Profiles API or a required host interface. The `host.*` operations are implemented by the consuming application; their provider, database, and authorization technology are deliberately unspecified. The example shows the order and the narrow data handoff:
+
+~~~csharp
+// Host authenticates the request and resolves its trusted provider mapping.
+var principal = await host.AuthenticateAsync(request);
+var profileId = await host.ResolveAuthorizedProfileIdAsync(principal);
+var profile = await host.LoadProfileAsync(profileId);
+
+// Host supplies trusted observer/group context and selects the persona.
+var observerId = host.GetTrustedObserverId(principal);
+var trustedGroups = host.GetTrustedObserverGroups(principal);
+var representation = profile.RepresentTo(observerId, trustedGroups);
+
+// Construct an allow-listed DTO for this one consumer and purpose.
+var dto = new PublisherSummary(
+    profileId,
+    representation.DisplayName,
+    representation.Avatar);
+
+// Disclosure does not authorize the operation. Check it independently.
+await host.AuthorizeAsync(principal, "publisher-summary.read", profileId);
+await host.RecordProfileAccessAsync(new ProfileAccessRecord(
+    profileId, observerId, DateTimeOffset.UtcNow));
+
+return dto;
+~~~
+
+The DTO fields above are illustrative; choose only fields actually present in the representation and required by the receiving contract. The host must also define failure handling, concurrency, persistence, and audit retention. In particular, do not treat this example as proof that the caller may access the profile merely because a mapping was found or a representation was created.
+
 ## Composing with HeadlessAi
 
 A host may use [TheSingularityWorkshop.HeadlessAi](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi) for headless agent execution and Profiles for domain identity or observer-specific persona representation. Keep the packages independently usable: HeadlessAi core need not depend on Profiles. The host can pass only the profile representation needed for a task, then separately enforce tool access, data access, and other permissions. Profile claims are descriptive input, not authorization grants.
