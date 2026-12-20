@@ -22,6 +22,14 @@ The entity can be:
 
 Your application decides what persistence, authentication, networking, UI, or business rules sit around these abstractions.
 
+## Anonymous Workshop Visitor Passport is not a Profile
+
+The Workshop Visitor Passport defined by [Experiences #87](https://github.com/TrentBest/TheSingularityWorkshop.Experiences/issues/87) is deliberately separate from Profiles. Its first version is visitor-controlled, browser-local journey memory: stable semantic Experience IDs, visit timestamps, and a bounded visit count. It makes no network request and contains no account ID, personal profile, fingerprint, or trusted identity claim.
+
+Do not convert a passport, its storage key, or a visit stamp into a `Profile`, `ProfileId`, external identity binding, authentication signal, authorization input, entitlement, or analytics record. A visit stamp is only a presentation hint. A first-time, paused, unavailable-storage, or cleared passport must not be interpreted as a negative identity assertion.
+
+Experiences owns the passport vocabulary and browser contract; each Experience owns its visit stamp; the destination Experience decides whether a prior trace is presented; the host owns storage, consent, synchronization, and lifecycle. Profiles remains the owner of stable profile identity and private identity links only if a future host introduces an explicitly consented identity relationship. Such a future link would require its own authenticated, authorized, and persisted host flow; it must not be inferred from local journey history.
+
 ## Install
 
 Add the package to a .NET 10 project:
