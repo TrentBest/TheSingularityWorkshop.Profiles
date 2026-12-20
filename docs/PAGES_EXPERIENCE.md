@@ -140,7 +140,7 @@ Serve the `site/` directory with a static HTTP server. The package-backed Pages 
 dotnet run --project tools/PagesFixture/PagesFixture.csproj --configuration Release -- --output site/data/package-fixture.json
 ```
 
-The public route remains unverified until a separately authorized deployment succeeds and the live site is inspected.
+The latest exact-head `development` Pages deployment job succeeded for [ec2e921](https://github.com/TrentBest/TheSingularityWorkshop.Profiles/commit/ec2e92180f1e327ae080f3860d7cab0b8cd9edc6) in [run 50593162380](https://github.com/TrentBest/TheSingularityWorkshop.Profiles/actions/runs/50593162380). The live public route has not yet been independently inspected, so deployment-job success is not represented as a verified visitor experience.
 
 
 ## Fixture identifier correction — 2026-12-14
