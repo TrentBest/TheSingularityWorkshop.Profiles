@@ -121,8 +121,10 @@ The current six-door browser-native corridor is **not** this vertical slice. A s
 - Pushes and pull requests targeting `development` build and validate the static `site/` experience and package-backed fixture.
 - The artifact includes `build.json`, `repository.json`, and `progress.json`.
 - CiAi validates the repository manifest and weighted progress declaration.
-- Publication requires a manual `workflow_dispatch` on `development` with explicit `deploy=true`.
+- Every successful push to `development` that matches the Pages workflow path filters publishes automatically after both the static build and CiAi repository/progress contract checks pass. Pull-request runs build and validate but never publish.
+- A manual `workflow_dispatch` on `development` with `deploy=true` remains available for an explicitly requested republish; the default `deploy=false` does not publish.
 - The deploy job calls CiAi's reusable workflow pinned to `1f47f5b2a3e806ba0ab70fcc2d5ca53e48bdabdf`.
+- This automatic `development` publication behavior was explicitly authorized by the repository owner on 2026-12-19. It does not authorize NuGet publication, releases, `master` changes, or deployments from other branches.
 
 A successful artifact build proves the static exhibit and its fixture checks passed. It does not prove production authentication, external authorization enforcement, durable access recording, or a live Pages deployment.
 
